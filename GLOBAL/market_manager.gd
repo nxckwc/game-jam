@@ -6,17 +6,10 @@ signal prices_changed
 
 const ALL_CATEGORIES := -1
 
-const QUALITY_MULT := {
-	Item.ItemQuality.MINT: 1.5,
-	Item.ItemQuality.GOOD: 1.0,
-	Item.ItemQuality.FAIR: 0.7,
-	Item.ItemQuality.POOR: 0.4,
-}
-
 var _modifiers: Dictionary = {} # id -> { category, multiplier }
 
 func get_price(item: Item) -> int:
-	var price: float = item.item_base_value * QUALITY_MULT[item.item_quality]
+	var price: float = item.item_base_value * Item.QUALITY_MULT[item.item_quality]
 	for mod in _modifiers.values():
 		if mod.category == ALL_CATEGORIES or mod.category == item.item_category:
 			price *= mod.multiplier
