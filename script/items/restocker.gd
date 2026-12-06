@@ -1,0 +1,40 @@
+class_name Restocker
+extends Node
+
+signal restock_requested
+
+@export_range(0.1, 3600.0, 0.1) var base_restock_time: float = 30.0
+@export_range(0.0, 50.0, 0.1) var restock_variation_percent: float = 5.0
+
+var _timer: Timer
+var _is_active: bool = true
+
+func _ready() -> void:
+	_timer = Timer.new()
+	_timer.one_shot = true
+	_timer.timeout.connect(_on_timer_timeout)
+	add_child(_timer)
+	_schedule_next_restock()
+
+func start_restocking() -> void:
+	_is_active = true
+	_schedule_next_restock()
+
+func stop_restocking() -> void:
+	_is_active = false
+	if _timer != null:
+		_timer.stop()
+
+func _on_timer_timeout() -> void:
+	if not _is_active:
+		return
+
+	restock_requested.emit()
+	_schedule_next_restock()
+
+func _schedule_next_restock() -> void:
+	if not _is_active or _timer == null:
+		return
+
+	var variation := base_restock_time * restock_variation_percent / 100.0
+	_timer.start(randf_range(base_restock_time - variation, base_restock_time + variation))
