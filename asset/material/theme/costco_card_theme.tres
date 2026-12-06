@@ -147,6 +147,25 @@ content_margin_top = 2.0
 content_margin_right = 8.0
 content_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="sb_hover_panel"]
+bg_color = Color(1, 0.9, 0, 1)
+border_color = Color(0.07, 0.07, 0.07, 1)
+border_width_left = 4
+content_margin_left = 14.0
+border_width_right = 4
+content_margin_right = 14.0
+border_width_top = 4
+content_margin_top = 14.0
+border_width_bottom = 4
+content_margin_bottom = 14.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0.07, 0.07, 0.07, 1)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
 [resource]
 ListingPanel/base_type = &"PanelContainer"
 ListingPanel/styles/panel = SubResource("sb_card")
@@ -189,3 +208,23 @@ ListingBadgeText/colors/font_color = Color(1, 1, 1, 1)
 ListingBadgeText/colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
 ListingBadgeText/constants/outline_size = 8
 ListingBadgeText/font_sizes/font_size = 22
+
+ListingHoverPanel/base_type = &"PanelContainer"
+ListingHoverPanel/styles/panel = SubResource("sb_hover_panel")
+ListingHoverRows/base_type = &"VBoxContainer"
+ListingHoverRows/constants/separation = 3
+ListingHoverWarning/base_type = &"Label"
+ListingHoverWarning/colors/font_color = Color(1, 1, 1, 1)
+ListingHoverWarning/colors/font_outline_color = Color(0.9, 0, 0, 1)
+ListingHoverWarning/constants/outline_size = 6
+ListingHoverWarning/font_sizes/font_size = 15
+ListingHoverTitle/base_type = &"ListingTitle"
+ListingHoverTitle/font_sizes/font_size = 22
+ListingHoverPrice/base_type = &"ListingPrice"
+ListingHoverPrice/colors/font_color = Color(0.9, 0, 0, 1)
+ListingHoverMeta/base_type = &"Label"
+ListingHoverMeta/colors/font_color = Color(0.07, 0.07, 0.07, 1)
+ListingHoverMeta/font_sizes/font_size = 15
+ListingHoverDescription/base_type = &"Label"
+ListingHoverDescription/colors/font_color = Color(0.25, 0.25, 0.25, 1)
+ListingHoverDescription/font_sizes/font_size = 14
