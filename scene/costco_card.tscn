@@ -7,7 +7,7 @@
 [node name="CostcoCard" unique_id=738831405 instance=ExtResource("1_base")]
 pivot_offset = Vector2(100, 156.5)
 theme = ExtResource("2_theme")
-item_texture = ExtResource("3_gw32v")
+item_texture = ExtResource("1_s118n")
 item_name = "Pant (used)"
 item_price = 5.0
 old_price = 499.0
@@ -15,7 +15,7 @@ stock = 2
 badge_text = "-99%"
 
 [node name="ItemButton" parent="Content" parent_id_path=PackedInt32Array(1500000001) index="0" unique_id=2138604893]
-icon = ExtResource("3_gw32v")
+icon = ExtResource("1_s118n")
 
 [node name="ItemName" parent="Content" parent_id_path=PackedInt32Array(1500000001) index="1" unique_id=847999488]
 text = "Pant (used)"

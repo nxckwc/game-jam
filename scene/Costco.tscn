@@ -261,14 +261,14 @@ columns = 4
 
 [node name="ListingCard1" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=344835335 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 base_rotation = -2.5
 seller_name = "Grandpa Gus"
 description = "Slightly crusty. Still has pockets."
 
 [node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=445176377 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Mystery Pant"
 item_price = 12.0
 old_price = 899.0
@@ -281,7 +281,7 @@ description = "Do not ask where it has been."
 
 [node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1823723687 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Pant of Power"
 item_price = 99.0
 old_price = 9999.0
@@ -293,7 +293,7 @@ description = "+10 swagger. Glows faintly."
 
 [node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1268004161 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Pant Deluxe"
 item_price = 25.0
 old_price = 250.0
@@ -306,7 +306,7 @@ description = "Barely worn. Mostly admired."
 
 [node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1754479972 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Pant (budget)"
 item_price = 3.0
 old_price = 300.0
@@ -318,7 +318,7 @@ description = "It is technically a pant."
 
 [node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=820279694 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Pant of Speed"
 item_price = 45.0
 old_price = 450.0
@@ -330,7 +330,7 @@ description = "Makes you run 5% faster."
 
 [node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=2116341558 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Royal Pant"
 item_price = 150.0
 old_price = 1500.0
@@ -343,7 +343,7 @@ description = "Fit for royalty. Or a raccoon."
 
 [node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=131612424 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("3_nj8ms")
+item_texture = ExtResource("2_tex")
 item_name = "Pant (haunted)"
 item_price = 7.0
 old_price = 777.0
