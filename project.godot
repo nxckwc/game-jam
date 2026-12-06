@@ -16,7 +16,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MarketManager="*uid://dowber5ac87bw"
+MarketManager="*uid://y568ycwyvi48"
 
 [display]
 
