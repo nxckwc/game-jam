@@ -7,9 +7,6 @@ enum Condition { NEW, LIKE_NEW, GOOD, FAIR, POOR }
 const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
 const HOVER_SCALE := Vector2(1.08, 1.08)
 const HOVER_IMAGE_SCALE := Vector2(1.05, 1.05)
-const BLACK := Color(0.07, 0.07, 0.07)
-const YELLOW := Color(1, 0.9, 0)
-const RED := Color(0.9, 0, 0)
 
 @export var item_texture: Texture2D:
 	set(value):
@@ -139,41 +136,32 @@ func _build_tooltip() -> void:
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.custom_minimum_size = Vector2(260, 0)
 
-	var style := StyleBoxFlat.new()
-	style.bg_color = YELLOW
-	style.set_border_width_all(4)
-	style.border_color = BLACK
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(14)
-	style.shadow_color = BLACK
-	style.shadow_size = 1
-	style.shadow_offset = Vector2(6, 6)
-	_tip.add_theme_stylebox_override("panel", style)
+	_tip.theme_type_variation = &"ListingHoverPanel"
+	add_child(_tip)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 3)
+	box.theme_type_variation = &"ListingHoverRows"
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.add_child(box)
 
-	_tip_warn = _make_label(box, 15, Color(1, 1, 1))
-	_tip_warn.add_theme_color_override("font_outline_color", RED)
-	_tip_warn.add_theme_constant_override("outline_size", 6)
-	_tip_title = _make_label(box, 22, BLACK)
-	_tip_price = _make_label(box, 28, RED)
-	_tip_seller = _make_label(box, 15, BLACK)
-	_tip_condition = _make_label(box, 15, BLACK)
-	_tip_desc = _make_label(box, 14, Color(0.25, 0.25, 0.25))
+	_tip_warn = _make_label(box, &"ListingHoverWarning")
+	_tip_title = _make_label(box, &"ListingHoverTitle")
+	_tip_price = _make_label(box, &"ListingHoverPrice")
+	_tip_seller = _make_label(box, &"ListingHoverMeta")
+	_tip_condition = _make_label(box, &"ListingHoverMeta")
+	_tip_desc = _make_label(box, &"ListingHoverDescription")
+	# Measure the first line using the active theme's horizontal panel margins.
+	var padding := _tip.get_theme_stylebox(&"panel").get_minimum_size().x
+	_tip_desc.size.x = maxf(1.0, _tip.custom_minimum_size.x - padding)
 	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip.minimum_size_changed.connect(_tip.reset_size)
 
-	add_child(_tip)
-
-func _make_label(parent: Node, size: int, color: Color) -> Label:
-	var l := Label.new()
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(l)
-	return l
+func _make_label(parent: Node, variation: StringName) -> Label:
+	var label := Label.new()
+	label.theme_type_variation = variation
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
 
 func _process(_delta: float) -> void:
 	if _tip == null:
@@ -211,7 +199,7 @@ func _process(_delta: float) -> void:
 		pos.x = mouse.x - _tip.size.x - 18
 	if pos.y + _tip.size.y > screen.y:
 		pos.y = mouse.y - _tip.size.y - 18
-	_tip.global_position = pos
+	_tip.global_position = pos.clamp(Vector2.ZERO, (screen - _tip.size).max(Vector2.ZERO))
 
 func _set_hovered(value: bool) -> void:
 	if value == _hovered:

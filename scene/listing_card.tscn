@@ -1,159 +1,10 @@
 [gd_scene format=3 uid="uid://dk07xuac82hd0"]
-
-[ext_resource type="Texture2D" uid="uid://w4plrrkaxqv2" path="res://scene/test/images (1).jpg" id="1_s118n"]
 [ext_resource type="Script" uid="uid://0k3ncjkt464t" path="res://script/listing_card.gd" id="2_script"]
 
-[sub_resource type="StyleBoxFlat" id="sb_card"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-shadow_color = Color(0.07, 0.07, 0.07, 1)
-shadow_size = 1
-shadow_offset = Vector2(6, 6)
-
-[sub_resource type="StyleBoxFlat" id="sb_img"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="sb_img_hover"]
-bg_color = Color(1, 0.97, 0.7, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxEmpty" id="sb_empty"]
-
-[sub_resource type="StyleBoxFlat" id="sb_price"]
-bg_color = Color(1, 0.9, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-content_margin_left = 8.0
-content_margin_top = 2.0
-content_margin_right = 8.0
-content_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="sb_buy"]
-bg_color = Color(1, 0.12, 0.12, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-shadow_color = Color(0.07, 0.07, 0.07, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="sb_buy_hover"]
-bg_color = Color(1, 0.5, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-shadow_color = Color(0.07, 0.07, 0.07, 1)
-shadow_size = 1
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="sb_buy_pressed"]
-bg_color = Color(0.7, 0.05, 0.05, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxFlat" id="sb_buy_disabled"]
-bg_color = Color(0.6, 0.6, 0.6, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="sb_badge"]
-bg_color = Color(1, 0.18, 0.58, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.07, 0.07, 0.07, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 8.0
-content_margin_top = 2.0
-content_margin_right = 8.0
-content_margin_bottom = 2.0
-
 [node name="ListingCard" type="PanelContainer" unique_id=2087918406]
+theme_type_variation = &"ListingPanel"
 custom_minimum_size = Vector2(200, 0)
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("sb_card")
 script = ExtResource("2_script")
 
 [node name="Content" type="VBoxContainer" parent="." unique_id=1500000001]
@@ -161,42 +12,35 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="ItemButton" type="Button" parent="Content" unique_id=2138604893]
+theme_type_variation = &"ListingImage"
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-theme_override_styles/focus = SubResource("sb_empty")
-theme_override_styles/hover = SubResource("sb_img_hover")
-theme_override_styles/pressed = SubResource("sb_img_hover")
-theme_override_styles/normal = SubResource("sb_img")
-icon = ExtResource("1_s118n")
 icon_alignment = 1
 expand_icon = true
 
 [node name="ItemName" type="Label" parent="Content" unique_id=847999488]
+theme_type_variation = &"ListingTitle"
 layout_mode = 2
-theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
-theme_override_font_sizes/font_size = 20
-text = "Pant (used)"
+text = "Item name"
 text_overrun_behavior = 3
 
 [node name="InfoRow" type="HBoxContainer" parent="Content"]
 layout_mode = 2
 
 [node name="OldPrice" type="RichTextLabel" parent="Content/InfoRow"]
+theme_type_variation = &"ListingOldPrice"
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-theme_override_colors/default_color = Color(0.45, 0.45, 0.45, 1)
-theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
-text = "[s]$499[/s]"
+text = ""
 fit_content = true
 scroll_active = false
 
 [node name="StockLabel" type="Label" parent="Content/InfoRow"]
+theme_type_variation = &"ListingStock"
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.12, 0.12, 1)
-theme_override_font_sizes/font_size = 16
-text = "ONLY 2 LEFT!"
+text = "In stock"
 horizontal_alignment = 2
 
 [node name="BottomRow" type="HBoxContainer" parent="Content"]
@@ -204,39 +48,28 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="PriceTag" type="PanelContainer" parent="Content/BottomRow"]
+theme_type_variation = &"ListingPriceTag"
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("sb_price")
 
 [node name="ItemPrice" type="Label" parent="Content/BottomRow/PriceTag" unique_id=45075849]
+theme_type_variation = &"ListingPrice"
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0, 0, 1)
-theme_override_font_sizes/font_size = 28
-text = "$5"
+text = "$0"
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="Content/BottomRow"]
+theme_type_variation = &"ListingBuyButton"
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 19
-theme_override_styles/focus = SubResource("sb_empty")
-theme_override_styles/disabled = SubResource("sb_buy_disabled")
-theme_override_styles/hover = SubResource("sb_buy_hover")
-theme_override_styles/pressed = SubResource("sb_buy_pressed")
-theme_override_styles/normal = SubResource("sb_buy")
-text = "GRAB IT!"
+text = "Buy"
 
 [node name="Overlay" type="Control" parent="."]
 layout_mode = 2
 mouse_filter = 2
 
 [node name="Badge" type="PanelContainer" parent="Overlay"]
+theme_type_variation = &"ListingBadge"
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -246,17 +79,12 @@ offset_top = -14.0
 offset_right = 6.0
 offset_bottom = 30.0
 grow_horizontal = 0
-rotation = 0.209
-pivot_offset = Vector2(45, 22)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("sb_badge")
+visible = false
 
 [node name="BadgeLabel" type="Label" parent="Overlay/Badge"]
+theme_type_variation = &"ListingBadgeText"
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 22
-text = "-99%"
+text = ""
 horizontal_alignment = 1
 vertical_alignment = 1

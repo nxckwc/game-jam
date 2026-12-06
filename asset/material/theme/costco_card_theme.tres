@@ -1,0 +1,230 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="sb_card"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+shadow_color = Color(0.07, 0.07, 0.07, 1)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="sb_img"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="sb_img_hover"]
+bg_color = Color(1, 0.97, 0.7, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxFlat" id="sb_price"]
+bg_color = Color(1, 0.9, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="sb_buy"]
+bg_color = Color(1, 0.12, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+shadow_color = Color(0.07, 0.07, 0.07, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="sb_buy_hover"]
+bg_color = Color(1, 0.5, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+shadow_color = Color(0.07, 0.07, 0.07, 1)
+shadow_size = 1
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="sb_buy_pressed"]
+bg_color = Color(0.7, 0.05, 0.05, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="sb_buy_disabled"]
+bg_color = Color(0.6, 0.6, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="sb_badge"]
+bg_color = Color(1, 0.18, 0.58, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="sb_hover_panel"]
+bg_color = Color(1, 0.9, 0, 1)
+border_color = Color(0.07, 0.07, 0.07, 1)
+border_width_left = 4
+content_margin_left = 14.0
+border_width_right = 4
+content_margin_right = 14.0
+border_width_top = 4
+content_margin_top = 14.0
+border_width_bottom = 4
+content_margin_bottom = 14.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0.07, 0.07, 0.07, 1)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[resource]
+ListingPanel/base_type = &"PanelContainer"
+ListingPanel/styles/panel = SubResource("sb_card")
+ListingImage/base_type = &"Button"
+ListingImage/styles/focus = SubResource("sb_empty")
+ListingImage/styles/hover = SubResource("sb_img_hover")
+ListingImage/styles/pressed = SubResource("sb_img_hover")
+ListingImage/styles/normal = SubResource("sb_img")
+ListingTitle/base_type = &"Label"
+ListingTitle/colors/font_color = Color(0.07, 0.07, 0.07, 1)
+ListingTitle/font_sizes/font_size = 20
+ListingOldPrice/base_type = &"RichTextLabel"
+ListingOldPrice/colors/default_color = Color(0.45, 0.45, 0.45, 1)
+ListingOldPrice/font_sizes/normal_font_size = 17
+ListingStock/base_type = &"Label"
+ListingStock/colors/font_color = Color(1, 0.12, 0.12, 1)
+ListingStock/font_sizes/font_size = 16
+ListingPriceTag/base_type = &"PanelContainer"
+ListingPriceTag/styles/panel = SubResource("sb_price")
+ListingPrice/base_type = &"Label"
+ListingPrice/colors/font_color = Color(0.85, 0, 0, 1)
+ListingPrice/font_sizes/font_size = 28
+ListingBuyButton/base_type = &"Button"
+ListingBuyButton/colors/font_disabled_color = Color(0.25, 0.25, 0.25, 1)
+ListingBuyButton/colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
+ListingBuyButton/colors/font_color = Color(1, 1, 1, 1)
+ListingBuyButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+ListingBuyButton/colors/font_hover_color = Color(1, 1, 1, 1)
+ListingBuyButton/constants/outline_size = 6
+ListingBuyButton/font_sizes/font_size = 19
+ListingBuyButton/styles/focus = SubResource("sb_empty")
+ListingBuyButton/styles/disabled = SubResource("sb_buy_disabled")
+ListingBuyButton/styles/hover = SubResource("sb_buy_hover")
+ListingBuyButton/styles/pressed = SubResource("sb_buy_pressed")
+ListingBuyButton/styles/normal = SubResource("sb_buy")
+ListingBadge/base_type = &"PanelContainer"
+ListingBadge/styles/panel = SubResource("sb_badge")
+ListingBadgeText/base_type = &"Label"
+ListingBadgeText/colors/font_color = Color(1, 1, 1, 1)
+ListingBadgeText/colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
+ListingBadgeText/constants/outline_size = 8
+ListingBadgeText/font_sizes/font_size = 22
+
+ListingHoverPanel/base_type = &"PanelContainer"
+ListingHoverPanel/styles/panel = SubResource("sb_hover_panel")
+ListingHoverRows/base_type = &"VBoxContainer"
+ListingHoverRows/constants/separation = 3
+ListingHoverWarning/base_type = &"Label"
+ListingHoverWarning/colors/font_color = Color(1, 1, 1, 1)
+ListingHoverWarning/colors/font_outline_color = Color(0.9, 0, 0, 1)
+ListingHoverWarning/constants/outline_size = 6
+ListingHoverWarning/font_sizes/font_size = 15
+ListingHoverTitle/base_type = &"ListingTitle"
+ListingHoverTitle/font_sizes/font_size = 22
+ListingHoverPrice/base_type = &"ListingPrice"
+ListingHoverPrice/colors/font_color = Color(0.9, 0, 0, 1)
+ListingHoverMeta/base_type = &"Label"
+ListingHoverMeta/colors/font_color = Color(0.07, 0.07, 0.07, 1)
+ListingHoverMeta/font_sizes/font_size = 15
+ListingHoverDescription/base_type = &"Label"
+ListingHoverDescription/colors/font_color = Color(0.25, 0.25, 0.25, 1)
+ListingHoverDescription/font_sizes/font_size = 14
