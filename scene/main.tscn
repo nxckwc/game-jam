@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bl51ags1sdl6o"]
 
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/Costco.tscn" id="2_v0l8b"]
 
 [node name="Main" type="Node2D" unique_id=1141848018]
 
@@ -9,5 +10,9 @@ script = ExtResource("1_itxqv")
 metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
+
+[node name="Costco" parent="." unique_id=592517756 instance=ExtResource("2_v0l8b")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
