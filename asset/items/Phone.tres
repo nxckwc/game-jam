@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://dyccvuvgv4kun"]
 
-[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_s06bx"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_7ugwp"]
 
 [resource]
-script = ExtResource("1_s06bx")
+script = ExtResource("1_7ugwp")
+item_name = "Phone 12"
+item_category = 3
+item_quality = 2
+item_base_value = 10000
 metadata/_custom_type_script = "uid://douidrhumyjry"
