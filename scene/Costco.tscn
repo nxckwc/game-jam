@@ -123,15 +123,19 @@ script = ExtResource("3_script")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=1634876595]
 script = ExtResource("2_vabxa")
+item_pool = Array[ExtResource("5_svam3")]([ExtResource("6_lpic6")])
 metadata/_custom_type_script = "uid://jrvyyigaveup"
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=1843963803]
 script = ExtResource("3_hexdb")
+bot_count = 2
+purchase_interval = 15.0
 metadata/_custom_type_script = "uid://ct73o4debcmij"
 
 [node name="Seller" type="Node" parent="SiteInventory" unique_id=247113413]
 script = ExtResource("4_svam3")
-item_pool = Array[ExtResource("5_svam3")]([ExtResource("6_lpic6")])
+bot_count = 10
+listing_interval = 5.0
 
 [node name="Background" type="ColorRect" parent="." unique_id=1841420857]
 material = SubResource("ShaderMaterial_bg")

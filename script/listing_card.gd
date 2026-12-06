@@ -167,9 +167,9 @@ func _build_tooltip() -> void:
 
 	add_child(_tip)
 
-func _make_label(parent: Node, size: int, color: Color) -> Label:
+func _make_label(parent: Node, _size: int, color: Color) -> Label:
 	var l := Label.new()
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", _size)
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)

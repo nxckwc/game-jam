@@ -1,55 +1,50 @@
 class_name Seller
 extends Node
 
-signal listing_requested(item: Item)
+signal listing_requested(seller_name: String)
 
-@export var item_pool: Array[Item] = []
+@export_range(1, 15, 1) var bot_count: int = 1
 @export_range(0.1, 60.0, 0.1) var listing_interval: float = 3.0
 
-var _listing_timer: Timer
-var _available_items: Array[Item] = []
+var _listing_timers: Array[Timer] = []
+var _is_selling: bool = false
 
 func _ready() -> void:
-	for item: Item in item_pool:
-		if item != null and not _available_items.has(item):
-			_available_items.append(item)
-
-	_listing_timer = Timer.new()
-	_listing_timer.wait_time = listing_interval
-	_listing_timer.timeout.connect(_on_listing_timer_timeout)
-	add_child(_listing_timer)
+	for index in range(bot_count):
+		var seller_name := _seller_name(index)
+		var timer := Timer.new()
+		timer.wait_time = listing_interval
+		timer.timeout.connect(_on_listing_timer_timeout.bind(seller_name))
+		add_child(timer)
+		_listing_timers.append(timer)
 
 func start_selling() -> void:
-	if _listing_timer == null:
-		push_error("Seller timer has not been initialized.")
-		return
-	if not _listing_timer.is_stopped():
-		return
-	if _available_items.is_empty():
+	if _is_selling:
 		return
 
-	_request_next_listing()
-	if _available_items.is_empty():
-		return
-	_listing_timer.start()
+	_is_selling = true
+	_request_next_listing(_seller_name(0))
+	for index in range(_listing_timers.size()):
+		var initial_delay := listing_interval
+		if index > 0:
+			initial_delay = randf_range(0.1, listing_interval)
+		_listing_timers[index].start(initial_delay)
 
 func stop_selling() -> void:
-	if _listing_timer != null:
-		_listing_timer.stop()
+	_is_selling = false
+	for timer: Timer in _listing_timers:
+		timer.stop()
 
-func on_listing_result(item: Item, _succeeded: bool) -> void:
-	_available_items.erase(item)
-	if _available_items.is_empty():
-		stop_selling()
-
-func _on_listing_timer_timeout() -> void:
-	if _available_items.is_empty():
-		stop_selling()
+func _on_listing_timer_timeout(seller_name: String) -> void:
+	if not _is_selling:
 		return
 
-	_request_next_listing()
+	_request_next_listing(seller_name)
 
-func _request_next_listing() -> void:
-	if _available_items.is_empty():
+func _request_next_listing(seller_name: String) -> void:
+	if not _is_selling:
 		return
-	listing_requested.emit(_available_items.pick_random())
+	listing_requested.emit(seller_name)
+
+func _seller_name(index: int) -> String:
+	return "Seller %02d" % (index + 1)

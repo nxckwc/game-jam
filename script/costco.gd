@@ -51,8 +51,7 @@ func _ready() -> void:
 		push_error("Costco requires child nodes named SiteInventory, Seller, and Buyer.")
 		return
 
-	seller.listing_requested.connect(site_inventory.list_item)
-	site_inventory.listing_result.connect(seller.on_listing_result)
+	seller.listing_requested.connect(site_inventory.list_random_available_item)
 	buyer.purchase_requested.connect(site_inventory.remove_item)
 	site_inventory.item_listed.connect(buyer.on_item_listed)
 	site_inventory.item_removed.connect(buyer.on_item_removed)
@@ -60,8 +59,9 @@ func _ready() -> void:
 	site_inventory.item_removed.connect(_on_item_removed)
 	site_inventory.removal_result.connect(_on_removal_result)
 	for item: Item in site_inventory.get_listed_items():
-		buyer.on_item_listed(item)
-		_on_item_listed(item)
+		var seller_name := site_inventory.get_seller_name(item)
+		buyer.on_item_listed(item, seller_name)
+		_on_item_listed(item, seller_name)
 	seller.start_selling()
 
 func _process(delta: float) -> void:
@@ -127,12 +127,12 @@ func _on_buy_pressed(card: PanelContainer, item: Item = null) -> void:
 			return
 		_pending_manual_purchases[item] = item_price
 		_pending_purchase_total += item_price
-		buyer.request_purchase(item)
+		buyer.request_purchase(item, "Player")
 		return
 
 	_update_balance()
 
-func _on_item_listed(item: Item) -> void:
+func _on_item_listed(item: Item, seller_name: String) -> void:
 	if _listing_cards.has(item):
 		return
 
@@ -145,14 +145,14 @@ func _on_item_listed(item: Item) -> void:
 	card.set("item_name", item.item_name)
 	card.set("item_price", MarketManager.get_price(item))
 	card.set("stock", 1)
-	card.set("seller_name", "Marketplace seller")
+	card.set("seller_name", seller_name)
 	card.set("condition", _condition_for_quality(item.item_quality))
 	card.set("description", item.item_description)
 	card.connect("buy_pressed", _on_buy_pressed.bind(item))
 	grid.add_child(card)
 	_listing_cards[item] = card
 
-func _on_item_removed(item: Item) -> void:
+func _on_item_removed(item: Item, _buyer_name: String) -> void:
 	if not _listing_cards.has(item):
 		return
 
@@ -160,7 +160,9 @@ func _on_item_removed(item: Item) -> void:
 	_listing_cards.erase(item)
 	card.queue_free()
 
-func _on_removal_result(item: Item, succeeded: bool) -> void:
+func _on_removal_result(item: Item, buyer_name: String, succeeded: bool) -> void:
+	if buyer_name != "Player":
+		return
 	if not _pending_manual_purchases.has(item):
 		return
 
