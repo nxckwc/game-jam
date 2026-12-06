@@ -14,6 +14,9 @@ var _pending_items: Array[Listing] = []
 var _pending_quantities: Array[int] = []
 
 func _ready() -> void:
+	_start_bots()
+
+func _start_bots() -> void:
 	for index in range(bot_count):
 		var timer := Timer.new()
 		timer.one_shot = true
@@ -47,7 +50,8 @@ func on_item_purchased(item: Listing, _quantity: int, buyer_name: String) -> voi
 		return
 	for index in range(_pending_items.size()):
 		if _pending_items[index] == item:
-			_cancel_pending_purchase(index)
+			_pending_quantities[index] = mini(_pending_quantities[index], item.quantity)
+			item.pending_quantity = _pending_quantities[index]
 
 func _on_purchase_timer_timeout(index: int) -> void:
 	var pending_item := _pending_items[index]
@@ -70,7 +74,7 @@ func _on_purchase_timer_timeout(index: int) -> void:
 		_schedule_bot(index, _randomized_warning_time())
 		return
 
-	var item := available_items.pick_random()
+	var item: Listing = available_items.pick_random()
 	var quantity := randi_range(1, item.quantity)
 	var countdown := _randomized_warning_time()
 	_pending_items[index] = item

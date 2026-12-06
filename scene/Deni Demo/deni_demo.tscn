@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://jrvyyigaveup" path="res://script/items/site_inventory.gd" id="1_hlb8o"]
 [ext_resource type="Script" uid="uid://dpn3f1mtrqgsl" path="res://script/items/restocker.gd" id="2_2gm4t"]
 [ext_resource type="Script" uid="uid://ct73o4debcmij" path="res://script/items/buyer.gd" id="3_so6m7"]
+[ext_resource type="Script" uid="uid://cv5sm0lec5jb7" path="res://script/deni_demo_store.gd" id="4_demo_store"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0pfi"]
 content_margin_left = 36.0
@@ -23,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_demo_store")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=2000318607]
 script = ExtResource("1_hlb8o")
@@ -30,10 +32,13 @@ metadata/_custom_type_script = "uid://jrvyyigaveup"
 
 [node name="Restocker" type="Node" parent="SiteInventory" unique_id=1654041293]
 script = ExtResource("2_2gm4t")
+base_restock_time = 10.0
 metadata/_custom_type_script = "uid://dpn3f1mtrqgsl"
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=292246706]
 script = ExtResource("3_so6m7")
+bot_count = 3
+warning_variation_percent = 25.0
 metadata/_custom_type_script = "uid://ct73o4debcmij"
 
 [node name="Page" type="VBoxContainer" parent="." unique_id=1284018456]

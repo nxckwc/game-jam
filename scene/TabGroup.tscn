@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/UI/Websites/GenericWebIcon.png" id="1_n605t"]
 [ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/Costco.tscn" id="2_aabq7"]
 [ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/UI/Websites/Mega Dealz.png" id="2_n605t"]
+[ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/Deni Demo/deni_demo.tscn" id="4_6t4oj"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -75,7 +76,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("browser_tabs")
-current_tab = 1
+current_tab = 0
 tab_0/icon = ExtResource("1_n605t")
 tab_1/title = "Morrow & Finch"
 tab_1/icon = ExtResource("1_03vhr")
@@ -83,14 +84,14 @@ tab_2/title = "Mega Dealz"
 tab_2/icon = ExtResource("2_n605t")
 
 [node name="Deni\'s Demo" type="TabBar" parent="." unique_id=1941722831]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Demo" parent="Deni\'s Demo" unique_id=592517756 instance=ExtResource("2_aabq7")]
+[node name="Deni\'s Demo" parent="Deni\'s Demo" unique_id=320194901 instance=ExtResource("4_6t4oj")]
 layout_mode = 1
 
 [node name="TabBar" type="TabBar" parent="." unique_id=432482786]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "Morrow & Finch"

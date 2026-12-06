@@ -47,6 +47,22 @@ theme_type_variation = &"ListingStock"
 text = "ONLY 0 LEFT!"
 horizontal_alignment = 2
 
+[node name="BuyerWarning" type="VBoxContainer" parent="Content" unique_id=1967640503]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="WarningLabel" type="Label" parent="Content/BuyerWarning" unique_id=1774587859]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Buyer will purchase soon"
+text_overrun_behavior = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Content/BuyerWarning" unique_id=1616058592]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
 [node name="BottomRow" type="HBoxContainer" parent="Content" unique_id=2104192740]
 layout_mode = 2
 theme_override_constants/separation = 8

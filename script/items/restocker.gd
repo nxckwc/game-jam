@@ -5,6 +5,7 @@ signal restock_requested
 
 @export_range(0.1, 3600.0, 0.1) var base_restock_time: float = 30.0
 @export_range(0.0, 50.0, 0.1) var restock_variation_percent: float = 5.0
+@export_range(1, 999, 1) var minimum_items_per_restock: int = 2
 
 var _timer: Timer
 var _is_active: bool = true
@@ -24,6 +25,11 @@ func stop_restocking() -> void:
 	_is_active = false
 	if _timer != null:
 		_timer.stop()
+
+func get_restock_batch_size(available_item_count: int) -> int:
+	if available_item_count <= 0:
+		return 0
+	return randi_range(mini(minimum_items_per_restock, available_item_count), available_item_count)
 
 func _on_timer_timeout() -> void:
 	if not _is_active:

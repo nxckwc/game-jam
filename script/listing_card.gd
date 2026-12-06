@@ -1,4 +1,5 @@
 @tool
+class_name ListingCard
 extends PanelContainer
 
 signal buy_pressed(card: PanelContainer)
@@ -58,9 +59,15 @@ const HOVER_IMAGE_SCALE := Vector2(1.05, 1.05)
 @onready var buy_button: Button = $Content/BottomRow/BuyButton
 @onready var badge: PanelContainer = $Overlay/Badge
 @onready var badge_label: Label = $Overlay/Badge/BadgeLabel
+@onready var buyer_warning: VBoxContainer = $Content/BuyerWarning
+@onready var warning_label: Label = $Content/BuyerWarning/WarningLabel
+@onready var warning_progress: ProgressBar = $Content/BuyerWarning/ProgressBar
 
 var sold := false
 
+var _warning_remaining: float = 0.0
+var _warning_buyer_name: String = ""
+var _warning_quantity: int = 0
 var _hovered := false
 var _tween: Tween
 var _pulse: Tween
@@ -99,6 +106,7 @@ func _refresh() -> void:
 # ---- Called by the shop ----
 
 func mark_sold() -> void:
+	clear_buyer_warning()
 	sold = true
 	buy_button.disabled = true
 	buy_button.text = "SOLD OUT"
@@ -108,6 +116,36 @@ func mark_sold() -> void:
 	if _pulse:
 		_pulse.kill()
 	buy_button.scale = Vector2.ONE
+
+func mark_available() -> void:
+	clear_buyer_warning()
+	sold = false
+	buy_button.disabled = false
+	buy_button.text = "Buy"
+	modulate = Color.WHITE
+	_refresh()
+	_start_pulse()
+
+func show_buyer_warning(buyer_name: String, quantity: int, countdown: float) -> void:
+	_warning_remaining = maxf(countdown, 0.01)
+	_warning_buyer_name = buyer_name
+	_warning_quantity = quantity
+	warning_progress.max_value = _warning_remaining
+	warning_progress.value = _warning_remaining
+	warning_label.text = _buyer_warning_text(_warning_remaining)
+	buyer_warning.visible = true
+
+func clear_buyer_warning() -> void:
+	_warning_remaining = 0.0
+	_warning_buyer_name = ""
+	_warning_quantity = 0
+	buyer_warning.visible = false
+
+func update_buyer_warning_quantity(quantity: int) -> void:
+	if _warning_remaining <= 0.0:
+		return
+	_warning_quantity = quantity
+	warning_label.text = _buyer_warning_text(_warning_remaining)
 
 func shake() -> void:
 	# "Can't afford it" wiggle.
@@ -164,6 +202,7 @@ func _make_label(parent: Node, variation: StringName) -> Label:
 	return label
 
 func _process(_delta: float) -> void:
+	_update_buyer_warning(_delta)
 	if _tip == null:
 		return
 
@@ -200,6 +239,23 @@ func _process(_delta: float) -> void:
 	if pos.y + _tip.size.y > screen.y:
 		pos.y = mouse.y - _tip.size.y - 18
 	_tip.global_position = pos.clamp(Vector2.ZERO, (screen - _tip.size).max(Vector2.ZERO))
+
+func _update_buyer_warning(delta: float) -> void:
+	if _warning_remaining <= 0.0:
+		return
+
+	_warning_remaining = maxf(0.0, _warning_remaining - delta)
+	warning_progress.value = _warning_remaining
+	warning_label.text = _buyer_warning_text(_warning_remaining)
+
+func _buyer_warning_text(seconds_remaining: float) -> String:
+	if seconds_remaining <= 0.0:
+		return "%s is buying now!" % _warning_buyer_name
+	return "%s will buy %d in %.1fs" % [
+		_warning_buyer_name,
+		_warning_quantity,
+		seconds_remaining
+	]
 
 func _set_hovered(value: bool) -> void:
 	if value == _hovered:

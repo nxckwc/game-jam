@@ -9,16 +9,13 @@ signal removal_result(item: Item, buyer_name: String, succeeded: bool)
 signal purchase_result(item: Listing, quantity: int, buyer_name: String, succeeded: bool)
 
 @export var item_pool: Array[Item] = []
-@export_range(0.1, 3600.0, 0.1) var base_restock_time: float = 30.0
-@export_range(0.0, 50.0, 0.1) var restock_variation_percent: float = 5.0
-@export_range(1, 15, 1) var bot_count: int = 3
-@export_range(0.1, 3600.0, 0.1) var base_warning_time: float = 5.0
-@export_range(0.0, 50.0, 0.1) var warning_variation_percent: float = 5.0
 
 var _inventory: Array[Listing] = []
 var _listing_sellers: Dictionary = {}
 var _listing_item_types: Dictionary = {}
 var _seller_listed_types: Dictionary = {}
+var _cached_listings: Dictionary = {}
+var _cached_max_quantities: Dictionary = {}
 var _restocker: Restocker
 var _buyer: Buyer
 
@@ -28,24 +25,19 @@ func _ready() -> void:
 	_on_restock_requested()
 
 func list_random_available_item(seller_name: String) -> bool:
-	var seller_types: Array = _seller_listed_types.get(seller_name, [])
-	var available_items: Array[Item] = []
-	for item: Item in item_pool:
-		if item != null \
-		and not _has_item_type(seller_types, item) \
-		and not _has_item_type(available_items, item):
-			available_items.append(item)
+	var available_items := _get_available_item_types(seller_name)
 
 	if available_items.is_empty():
 		listing_result.emit(null, seller_name, false)
 		return false
 
 	var item_type: Item = available_items.pick_random()
-	var item := _create_listing(item_type)
+	var item := _create_listing(item_type, seller_name)
 	if item == null:
 		listing_result.emit(null, seller_name, false)
 		return false
 
+	var seller_types: Array = _seller_listed_types.get(seller_name, [])
 	seller_types.append(item_type)
 	_seller_listed_types[seller_name] = seller_types
 	_inventory.append(item)
@@ -54,6 +46,17 @@ func list_random_available_item(seller_name: String) -> bool:
 	item_listed.emit(item, seller_name)
 	listing_result.emit(item, seller_name, true)
 	return true
+
+func _get_available_item_types(seller_name: String) -> Array[Item]:
+	var seller_types: Array = _seller_listed_types.get(seller_name, [])
+	var available_items: Array[Item] = []
+	for item: Item in item_pool:
+		if item != null \
+		and not _has_item_type(seller_types, item) \
+		and not _has_item_type(available_items, item):
+			available_items.append(item)
+
+	return available_items
 
 func remove_item(item: Item, buyer_name: String) -> bool:
 	if item == null or not _inventory.has(item):
@@ -106,9 +109,6 @@ func _setup_buyer() -> void:
 		_buyer = Buyer.new()
 		_buyer.name = "Buyer"
 
-	_buyer.bot_count = bot_count
-	_buyer.base_warning_time = base_warning_time
-	_buyer.warning_variation_percent = warning_variation_percent
 	if not item_listed.is_connected(_buyer.on_item_listed):
 		item_listed.connect(_buyer.on_item_listed)
 	if not item_removed.is_connected(_buyer.on_item_removed):
@@ -126,29 +126,47 @@ func _setup_restocker() -> void:
 		_restocker = Restocker.new()
 		_restocker.name = "Restocker"
 
-	_restocker.base_restock_time = base_restock_time
-	_restocker.restock_variation_percent = restock_variation_percent
 	if not _restocker.restock_requested.is_connected(_on_restock_requested):
 		_restocker.restock_requested.connect(_on_restock_requested)
 	if not _restocker.is_inside_tree():
 		add_child(_restocker)
 
 func _on_restock_requested() -> void:
-	list_random_available_item("Restocker")
+	var available_item_count := _get_available_item_types("Restocker").size()
+	var batch_size := _restocker.get_restock_batch_size(available_item_count)
+	if batch_size == 0:
+		list_random_available_item("Restocker")
+		return
+
+	for _index in range(batch_size):
+		if not list_random_available_item("Restocker"):
+			return
 
 func _on_bot_purchase_requested(item: Listing, quantity: int, buyer_name: String) -> void:
 	purchase_item(item, quantity, buyer_name)
 
-func _create_listing(item_type: Item) -> Listing:
+func _create_listing(item_type: Item, seller_name: String) -> Listing:
+	var cache_key := "%s:%d" % [seller_name, item_type.get_instance_id()]
+	if _cached_listings.has(cache_key):
+		var cached_listing := _cached_listings[cache_key] as Listing
+		cached_listing.quantity = int(_cached_max_quantities[cache_key])
+		cached_listing.pending_buyer_name = ""
+		cached_listing.pending_quantity = 0
+		return cached_listing
+
+	var listing: Listing
 	if item_type is Listing:
-		var duplicate := item_type.duplicate(true) as Listing
-		if duplicate == null:
+		listing = item_type.duplicate(true) as Listing
+		if listing == null:
 			push_error("SiteInventory could not duplicate a Listing resource.")
 			return null
-		duplicate.pending_buyer_name = ""
-		duplicate.pending_quantity = 0
-		return duplicate
-	return Listing.from_item(item_type)
+	else:
+		listing = Listing.from_item(item_type)
+	listing.pending_buyer_name = ""
+	listing.pending_quantity = 0
+	_cached_listings[cache_key] = listing
+	_cached_max_quantities[cache_key] = listing.quantity
+	return listing
 
 func _has_item_type(items: Array, candidate: Item) -> bool:
 	var candidate_name := candidate.item_name.strip_edges().to_lower()
