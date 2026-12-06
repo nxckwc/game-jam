@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3ovslnnwcs7t"]
 
 [ext_resource type="PackedScene" path="res://scene/costco_card.tscn" id="1_nw3ku"]
-[ext_resource type="Texture2D" uid="uid://w4plrrkaxqv2" path="res://scene/test/images (1).jpg" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://bg7wyn4mbjtyo" path="res://scene/test/gamebox-2.png" id="3_nj8ms"]
 [ext_resource type="Script" uid="uid://de2ol5eqged82" path="res://script/costco.gd" id="3_script"]
 
 [sub_resource type="Shader" id="Shader_bg"]
@@ -23,8 +23,15 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
 shader = SubResource("Shader_bg")
+shader_parameter/color_a = Color(1, 0.9, 0, 1)
+shader_parameter/color_b = Color(1, 0.12, 0.12, 1)
+shader_parameter/rays = 22.0
 
 [sub_resource type="StyleBoxFlat" id="sb_marquee"]
+content_margin_left = 0.0
+content_margin_top = 2.0
+content_margin_right = 0.0
+content_margin_bottom = 2.0
 bg_color = Color(1, 0.12, 0.12, 1)
 border_width_left = 4
 border_width_top = 4
@@ -35,12 +42,12 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
-content_margin_left = 0.0
-content_margin_top = 2.0
-content_margin_right = 0.0
-content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="sb_header"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
 bg_color = Color(0.07, 0.07, 0.07, 1)
 border_width_left = 5
 border_width_top = 5
@@ -51,15 +58,15 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
 shadow_color = Color(1, 0.18, 0.58, 1)
 shadow_size = 1
 shadow_offset = Vector2(6, 6)
 
 [sub_resource type="StyleBoxFlat" id="sb_pill"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
 bg_color = Color(0.22, 1, 0.08, 1)
 border_width_left = 4
 border_width_top = 4
@@ -70,10 +77,6 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxFlat" id="sb_coin"]
 bg_color = Color(1, 0.9, 0, 1)
@@ -88,6 +91,10 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="sb_footer"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(1, 0.9, 0, 1)
 border_width_left = 4
 border_width_top = 4
@@ -98,10 +105,6 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
 shadow_color = Color(0.07, 0.07, 0.07, 1)
 shadow_size = 1
 shadow_offset = Vector2(5, 5)
@@ -115,7 +118,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=929916251]
 material = SubResource("ShaderMaterial_bg")
 layout_mode = 1
 anchors_preset = 15
@@ -126,7 +129,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.9, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1892986167]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -138,20 +141,20 @@ theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 14
 
-[node name="MainLayout" type="VBoxContainer" parent="MarginContainer"]
+[node name="MainLayout" type="VBoxContainer" parent="MarginContainer" unique_id=1027052645]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Marquee" type="PanelContainer" parent="MarginContainer/MainLayout"]
+[node name="Marquee" type="PanelContainer" parent="MarginContainer/MainLayout" unique_id=1241663128]
 layout_mode = 2
 theme_override_styles/panel = SubResource("sb_marquee")
 
-[node name="MarqueeClip" type="Control" parent="MarginContainer/MainLayout/Marquee"]
-clip_contents = true
+[node name="MarqueeClip" type="Control" parent="MarginContainer/MainLayout/Marquee" unique_id=592248352]
 custom_minimum_size = Vector2(0, 32)
+clip_contents = true
 layout_mode = 2
 
-[node name="MarqueeLabel" type="Label" parent="MarginContainer/MainLayout/Marquee/MarqueeClip"]
+[node name="MarqueeLabel" type="Label" parent="MarginContainer/MainLayout/Marquee/MarqueeClip" unique_id=1742893528]
 layout_mode = 0
 theme_override_colors/font_color = Color(1, 0.9, 0, 1)
 theme_override_colors/font_outline_color = Color(0.07, 0.07, 0.07, 1)
@@ -159,20 +162,20 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 22
 text = "!!! MEGA CLEARANCE !!!"
 
-[node name="Header" type="PanelContainer" parent="MarginContainer/MainLayout"]
+[node name="Header" type="PanelContainer" parent="MarginContainer/MainLayout" unique_id=826779008]
 layout_mode = 2
 theme_override_styles/panel = SubResource("sb_header")
 
-[node name="HeaderRow" type="HBoxContainer" parent="MarginContainer/MainLayout/Header"]
+[node name="HeaderRow" type="HBoxContainer" parent="MarginContainer/MainLayout/Header" unique_id=56860455]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="TitleBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow"]
+[node name="TitleBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow" unique_id=407087702]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="SiteName" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/TitleBox"]
+[node name="SiteName" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/TitleBox" unique_id=902894903]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 0.12, 0.12, 1)
@@ -180,18 +183,18 @@ theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 46
 text = "MEGA DEALZ!!!"
 
-[node name="Tagline" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/TitleBox"]
+[node name="Tagline" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/TitleBox" unique_id=2147435601]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 1, 0.08, 1)
 theme_override_font_sizes/font_size = 15
 text = "*100% LEGIT*  TRUSTED BY MILLIONS (of bots)"
 
-[node name="StatsBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow"]
+[node name="StatsBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow" unique_id=36112380]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 2
 
-[node name="CountdownLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/StatsBox"]
+[node name="CountdownLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/StatsBox" unique_id=303451308]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.12, 0.12, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
@@ -200,28 +203,28 @@ theme_override_font_sizes/font_size = 26
 text = "SALE ENDS IN 04:59"
 horizontal_alignment = 1
 
-[node name="ViewersLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/StatsBox"]
+[node name="ViewersLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/StatsBox" unique_id=1409464140]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 14
 text = "1,337 PEOPLE VIEWING THIS RIGHT NOW!!!"
 horizontal_alignment = 1
 
-[node name="BalancePill" type="PanelContainer" parent="MarginContainer/MainLayout/Header/HeaderRow"]
+[node name="BalancePill" type="PanelContainer" parent="MarginContainer/MainLayout/Header/HeaderRow" unique_id=559560589]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("sb_pill")
 
-[node name="BalanceRow" type="HBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill"]
+[node name="BalanceRow" type="HBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill" unique_id=259757302]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Coin" type="PanelContainer" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow"]
+[node name="Coin" type="PanelContainer" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow" unique_id=866359320]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 theme_override_styles/panel = SubResource("sb_coin")
 
-[node name="CoinLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow/Coin"]
+[node name="CoinLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow/Coin" unique_id=1617086278]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
 theme_override_font_sizes/font_size = 24
@@ -229,19 +232,19 @@ text = "$"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BalanceLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow"]
+[node name="BalanceLabel" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/BalancePill/BalanceRow" unique_id=192244414]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
 theme_override_font_sizes/font_size = 32
 text = "999"
 vertical_alignment = 1
 
-[node name="ListingScroll" type="ScrollContainer" parent="MarginContainer/MainLayout"]
+[node name="ListingScroll" type="ScrollContainer" parent="MarginContainer/MainLayout" unique_id=1867612886]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ScrollMargin" type="MarginContainer" parent="MarginContainer/MainLayout/ListingScroll"]
+[node name="ScrollMargin" type="MarginContainer" parent="MarginContainer/MainLayout/ListingScroll" unique_id=737735719]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 20
@@ -249,29 +252,23 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 30
 
-[node name="ListingGrid" type="GridContainer" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin"]
+[node name="ListingGrid" type="GridContainer" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin" unique_id=51727540]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 38
 columns = 4
 
-[node name="ListingCard1" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard1" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=344835335 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
-item_name = "Pant (used)"
-item_price = 5.0
-old_price = 499.0
-stock = 2
-badge_text = "-99%"
+item_texture = ExtResource("3_nj8ms")
 base_rotation = -2.5
 seller_name = "Grandpa Gus"
-condition = 2
 description = "Slightly crusty. Still has pockets."
 
-[node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=445176377 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Mystery Pant"
 item_price = 12.0
 old_price = 899.0
@@ -282,22 +279,21 @@ seller_name = "Sketchy Sam"
 condition = 3
 description = "Do not ask where it has been."
 
-[node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1823723687 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Pant of Power"
 item_price = 99.0
 old_price = 9999.0
 stock = 3
-badge_text = "-99%"
 base_rotation = -1.5
 seller_name = "Wizard Wendy"
 condition = 0
 description = "+10 swagger. Glows faintly."
 
-[node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1268004161 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Pant Deluxe"
 item_price = 25.0
 old_price = 250.0
@@ -308,35 +304,33 @@ seller_name = "Fancy Fran"
 condition = 1
 description = "Barely worn. Mostly admired."
 
-[node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1754479972 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Pant (budget)"
 item_price = 3.0
 old_price = 300.0
 stock = 7
-badge_text = "-99%"
 base_rotation = -3.0
 seller_name = "Broke Bob"
 condition = 4
 description = "It is technically a pant."
 
-[node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=820279694 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Pant of Speed"
 item_price = 45.0
 old_price = 450.0
-stock = 2
 badge_text = "-90%"
 base_rotation = 1.5
 seller_name = "Zippy Zed"
 condition = 1
 description = "Makes you run 5% faster."
 
-[node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=2116341558 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Royal Pant"
 item_price = 150.0
 old_price = 1500.0
@@ -347,28 +341,27 @@ seller_name = "Queen Quinn"
 condition = 0
 description = "Fit for royalty. Or a raccoon."
 
-[node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" instance=ExtResource("1_nw3ku")]
+[node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=131612424 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+item_texture = ExtResource("3_nj8ms")
 item_name = "Pant (haunted)"
 item_price = 7.0
 old_price = 777.0
 stock = 4
-badge_text = "-99%"
 base_rotation = 2.5
 seller_name = "Ghost Gary"
 condition = 3
 description = "Whispers at night. Cheap though."
 
-[node name="Footer" type="PanelContainer" parent="MarginContainer/MainLayout"]
+[node name="Footer" type="PanelContainer" parent="MarginContainer/MainLayout" unique_id=238217664]
 layout_mode = 2
 theme_override_styles/panel = SubResource("sb_footer")
 
-[node name="FooterBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Footer"]
+[node name="FooterBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Footer" unique_id=1659460520]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TestimonialLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox"]
+[node name="TestimonialLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox" unique_id=2027741724]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
 theme_override_font_sizes/font_size = 18
@@ -376,7 +369,7 @@ text = "\"Best pants ever!!!\" - Definitely Real Person"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
-[node name="DisclaimerLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox"]
+[node name="DisclaimerLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox" unique_id=693099586]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
 theme_override_font_sizes/font_size = 11

@@ -10,7 +10,9 @@ const TESTIMONIALS := [
 	"\"10/10 would get scammed again.\" - Honest Harry",
 ]
 
-var balance: float = 999.0
+var balance: float:
+	get:
+		return PlayerStats.Money
 var time_left: float = 299.0
 
 var _t := 0.0
@@ -85,10 +87,9 @@ func _process(delta: float) -> void:
 func _on_buy_pressed(card) -> void:
 	if card.sold:
 		return
-	if card.item_price > balance:
+	if not GameManager.try_remove_money(card.item_price):
 		card.shake()
 		return
-	balance -= card.item_price
 	card.mark_sold()
 	_update_balance()
 

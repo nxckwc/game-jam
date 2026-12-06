@@ -6,7 +6,6 @@
 
 [node name="GameManager" type="Node" parent="." unique_id=1565540333]
 script = ExtResource("1_itxqv")
-metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
 

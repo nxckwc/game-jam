@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 MarketManager="*uid://y568ycwyvi48"
+PlayerStats="*res://GLOBAL/player_stats.gd"
+GameManager="*res://script/gameLoop/gameManager.gd"
 
 [display]
 
