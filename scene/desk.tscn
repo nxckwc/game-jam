@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://ca2nawkchotmk" path="res://asset/game/environment/Main scene.png" id="1_room"]
+[ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
+
+[ext_resource type="PackedScene" path="res://scene/TabGroup.tscn" id="3_tabs"]
+
+[node name="Desk" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.125, 0.11, 0.16, 1)
+
+[node name="Room" type="AspectRatioContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+ratio = 1.7777778
+
+[node name="Artwork" type="TextureRect" parent="Room"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_room")
+expand_mode = 1
+
+[node name="Monitor" type="TextureButton" parent="Room/Artwork"]
+layout_mode = 1
+anchor_left = 0.35625
+anchor_top = 0.21527778
+anchor_right = 0.64296875
+anchor_bottom = 0.49305556
+tooltip_text = "Open website (Esc returns to desk)"
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="OpenSite" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PageViewport" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(1280, 720)
+gui_disable_input = true
+render_target_update_mode = 2
+
+[node name="TabGroup" parent="PageViewport" instance=ExtResource("3_tabs")]

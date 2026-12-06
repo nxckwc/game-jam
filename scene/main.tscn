@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bl51ags1sdl6o"]
 
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="1_itxqv"]
+[ext_resource type="PackedScene" path="res://scene/desk.tscn" id="2_desk"]
 
 [node name="Main" type="Node2D" unique_id=1141848018]
 
@@ -8,5 +9,9 @@
 script = ExtResource("1_itxqv")
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Desk" parent="Screen" instance=ExtResource("2_desk")]
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]

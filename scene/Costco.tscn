@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3ovslnnwcs7t"]
 
 [ext_resource type="PackedScene" path="res://scene/costco_card.tscn" id="1_nw3ku"]
-[ext_resource type="Texture2D" uid="uid://bg7wyn4mbjtyo" path="res://scene/test/gamebox-2.png" id="3_nj8ms"]
+[ext_resource type="Texture2D" uid="uid://cu5glesidtteb" path="res://icon.svg" id="2_tex"]
 [ext_resource type="Script" uid="uid://de2ol5eqged82" path="res://script/costco.gd" id="3_script"]
 
 [sub_resource type="Shader" id="Shader_bg"]
