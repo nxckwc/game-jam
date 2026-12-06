@@ -1,11 +1,5 @@
 class_name AdManager
 extends Control
-## Spawns popup ads over the browser at random times / places.
-## Put this on a full-rect Control ABOVE the tabs, with mouse_filter = Ignore
-## so clicks pass through everywhere except on the ads themselves.
-##
-## Difficulty ramps with GameManager.game_duration: ads come faster and the
-## nastier patterns (pile / cluster / delayed-close) become more likely.
 
 enum Pattern { SCATTER, CLUSTER, PILE, SPREAD }
 
@@ -42,6 +36,12 @@ const AD_POOL: Array[Dictionary] = [
 @export var edge_margin: float = 8.0
 ## Extra ads spawned next to an ad when the player clicks its bait button.
 @export var bait_spawn_count: int = 2
+
+@export_category("Formats")
+## Relative chance of each ad shape. BIG gets more likely as the game goes on.
+@export var format_weights := {
+	AdPopup.Format.WIDE: 4.0, AdPopup.Format.BANNER: 2.0, AdPopup.Format.SQUARE: 3.0,
+	AdPopup.Format.SKYSCRAPER: 1.5, AdPopup.Format.BIG: 1.0, AdPopup.Format.TINY: 2.0}
 
 @export_category("Patterns")
 ## Chance weights at the start of the game and at the end (lerped between).
@@ -108,6 +108,20 @@ func _pick_pattern() -> Pattern:
 	return Pattern.SCATTER
 
 
+func _pick_format() -> AdPopup.Format:
+	var weights := format_weights.duplicate()
+	weights[AdPopup.Format.BIG] = float(weights[AdPopup.Format.BIG]) * lerpf(0.5, 2.5, progress())
+	var total := 0.0
+	for key in weights:
+		total += float(weights[key])
+	var roll := randf() * total
+	for key in weights:
+		roll -= float(weights[key])
+		if roll <= 0.0:
+			return key
+	return AdPopup.Format.WIDE
+
+
 func _get_ads() -> Array[AdPopup]:
 	var ads: Array[AdPopup] = []
 	for child in get_children():
@@ -167,6 +181,7 @@ func _spawn_burst(pattern: Pattern) -> void:
 func _spawn_ad_at(center: Vector2) -> AdPopup:
 	var ad: AdPopup = ad_scene.instantiate()
 	ad.data = AD_POOL[randi() % AD_POOL.size()]
+	ad.format = _pick_format()
 	if randf() < delayed_close_chance_end * progress():
 		ad.close_delay = randf_range(1.5, 3.5)
 	ad.bait_clicked.connect(_on_bait_clicked)

@@ -3,10 +3,24 @@ extends PanelContainer
 ## One annoying popup ad. Built from a data Dictionary (see AdManager.AD_POOL).
 ## Set `data` BEFORE add_child() so _ready() can apply it.
 
+enum Format { WIDE, BANNER, SQUARE, SKYSCRAPER, BIG, TINY }
+
+## w = base width, vertical = stack text above button, head/blurb/cta = font sizes,
+## cta_w = button width (side-by-side layouts only).
+const FORMATS := {
+	Format.WIDE: {"w": 400, "vertical": false, "head": 20, "blurb": 13, "cta": 15, "cta_w": 110, "show_blurb": true},
+	Format.BANNER: {"w": 540, "vertical": false, "head": 17, "blurb": 12, "cta": 14, "cta_w": 130, "show_blurb": false},
+	Format.SQUARE: {"w": 250, "vertical": true, "head": 24, "blurb": 14, "cta": 16, "cta_w": 0, "show_blurb": true},
+	Format.SKYSCRAPER: {"w": 170, "vertical": true, "head": 20, "blurb": 13, "cta": 14, "cta_w": 0, "show_blurb": true},
+	Format.BIG: {"w": 460, "vertical": true, "head": 34, "blurb": 16, "cta": 20, "cta_w": 0, "show_blurb": true},
+	Format.TINY: {"w": 230, "vertical": false, "head": 14, "blurb": 11, "cta": 12, "cta_w": 80, "show_blurb": false},
+}
+
 signal closed(ad: AdPopup)
 signal bait_clicked(ad: AdPopup)
 
 var data: Dictionary = {}
+var format: Format = Format.WIDE
 ## Seconds before the close button works (it shows a countdown meanwhile).
 var close_delay: float = 0.0
 
@@ -17,6 +31,8 @@ var _drag_offset := Vector2.ZERO
 @onready var _title_bar: PanelContainer = $Content/TitleBar
 @onready var _title_label: Label = $Content/TitleBar/Row/TitleLabel
 @onready var _close_button: Button = $Content/TitleBar/Row/CloseButton
+@onready var _body: BoxContainer = $Content/Body
+@onready var _text: VBoxContainer = $Content/Body/Text
 @onready var _headline: Label = $Content/Body/Text/Headline
 @onready var _blurb: Label = $Content/Body/Text/Blurb
 @onready var _cta: Button = $Content/Body/CtaButton
@@ -56,11 +72,31 @@ func _ready() -> void:
 	_blurb.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
 
 	_title_bar.gui_input.connect(_on_title_input)
+	_apply_format()
+
 	_close_button.pressed.connect(_on_close_pressed)
 	_cta.pressed.connect(func(): bait_clicked.emit(self))
 
 	_refresh_close_button()
 	set_process(close_delay > 0.0)
+
+
+func _apply_format() -> void:
+	var f: Dictionary = FORMATS[format]
+	var width: float = f.w * randf_range(0.92, 1.12)  # a little random size on top
+	var vertical: bool = f.vertical
+	custom_minimum_size.x = width
+	_body.vertical = vertical
+	_cta.custom_minimum_size.x = f.cta_w
+	# Give the wrapping text a stable width (panel margins 12 + body gap 10).
+	_text.custom_minimum_size.x = width - 12 - (0.0 if vertical else f.cta_w + 10.0)
+	var align := HORIZONTAL_ALIGNMENT_CENTER if vertical else HORIZONTAL_ALIGNMENT_LEFT
+	_headline.horizontal_alignment = align
+	_blurb.horizontal_alignment = align
+	_headline.add_theme_font_size_override("font_size", f.head)
+	_blurb.add_theme_font_size_override("font_size", f.blurb)
+	_cta.add_theme_font_size_override("font_size", f.cta)
+	_blurb.visible = f.show_blurb
 
 
 func _process(delta: float) -> void:
