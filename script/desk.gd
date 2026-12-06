@@ -2,7 +2,7 @@ extends Control
 
 @onready var room: AspectRatioContainer = $Room
 @onready var monitor: TextureButton = $Room/Artwork/Monitor
-@onready var browser: TabContainer = $PageViewport/TabGroup
+@onready var browser: Control = $PageViewport/Browser  # tabs + ad layer, moved together
 @onready var open_site: Control = $OpenSite
 @onready var page_view: SubViewport = $PageViewport
 

@@ -163,6 +163,15 @@ func _make_label(parent: Node, variation: StringName) -> Label:
 	parent.add_child(label)
 	return label
 
+## True when a popup ad is on top of the mouse, so the card underneath shouldn't react.
+func _covered_by_ad() -> bool:
+	var c: Control = get_viewport().gui_get_hovered_control()
+	while c != null:
+		if c.is_in_group(&"ad_popup"):
+			return true
+		c = c.get_parent() as Control
+	return false
+
 func _process(_delta: float) -> void:
 	if _tip == null:
 		return
@@ -174,7 +183,7 @@ func _process(_delta: float) -> void:
 	var mouse := get_global_mouse_position()
 	# Hit-test in the card's own (rotated/scaled) space.
 	var local := get_global_transform().affine_inverse() * mouse
-	var hovering := is_visible_in_tree() and Rect2(Vector2.ZERO, size).has_point(local)
+	var hovering := is_visible_in_tree() and not _covered_by_ad() and Rect2(Vector2.ZERO, size).has_point(local)
 	_set_hovered(hovering)
 	if not hovering:
 		_tip.visible = false
