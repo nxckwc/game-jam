@@ -3,3 +3,9 @@
 /android/
 # manual ignores
 /scene/test/
+
+# Ignore Visual Studio Code settings
+./vscode/
+
+# Ignore Mac system files
+.DS_Store
