@@ -10,8 +10,9 @@ script = ExtResource("1_itxqv")
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
 
-[node name="Screen" type="CanvasLayer" parent="."]
+[node name="Screen" type="CanvasLayer" parent="." unique_id=1115692047]
 
-[node name="Desk" parent="Screen" instance=ExtResource("2_desk")]
+[node name="Desk" parent="Screen" unique_id=668629196 instance=ExtResource("2_desk")]
+layout_mode = 3
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
