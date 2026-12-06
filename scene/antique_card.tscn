@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dk07xuac82hd0" path="res://scene/listing_card.tscn" id="1_base"]
+[ext_resource type="Theme" path="res://asset/material/theme/antique_card_theme.tres" id="2_theme"]
+
+[node name="AntiqueCard" instance=ExtResource("1_base")]
+theme = ExtResource("2_theme")
+
+[node name="BuyButton" parent="Content/BottomRow" index="1"]
+text = "Acquire"

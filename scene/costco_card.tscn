@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dk07xuac82hd0" path="res://scene/listing_card.tscn" id="1_base"]
+[ext_resource type="Theme" path="res://asset/material/theme/costco_card_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://scene/test/images (1).jpg" id="1_s118n"]
+
+[node name="CostcoCard" instance=ExtResource("1_base")]
+theme = ExtResource("2_theme")
+item_texture = ExtResource("1_s118n")
+item_name = "Pant (used)"
+item_price = 5.0
+old_price = 499.0
+stock = 2
+badge_text = "-99%"
+
+[node name="BuyButton" parent="Content/BottomRow" index="1"]
+text = "GRAB IT!"
+
+[node name="Badge" parent="Overlay" index="0"]
+rotation = 0.209
+pivot_offset = Vector2(45, 22)
+visible = true
