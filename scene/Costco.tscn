@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://b3ovslnnwcs7t"]
+
+[ext_resource type="PackedScene" uid="uid://dk07xuac82hd0" path="res://scene/listing_card.tscn" id="1_vabxa"]
+[ext_resource type="Texture2D" uid="uid://ck4ftve80l4c2" path="res://scene/test/images (2).jpg" id="2_hexdb"]
+[ext_resource type="Texture2D" uid="uid://c5ge5yo3oh35m" path="res://scene/test/images (3).jpg" id="3_svam3"]
+[ext_resource type="Texture2D" uid="uid://w4plrrkaxqv2" path="res://scene/test/images (1).jpg" id="4_lpic6"]
+
+[node name="Costco" type="Control" unique_id=592517756]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1111971690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9193582, 0.82415533, 0.88302255, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=989431949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="MainLayout" type="VBoxContainer" parent="MarginContainer" unique_id=1173710178]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/MainLayout" unique_id=1809283587]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="SiteName" type="Label" parent="MarginContainer/MainLayout/Header" unique_id=600851548]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.09, 0.22, 1)
+theme_override_font_sizes/font_size = 36
+text = "Costco"
+vertical_alignment = 1
+
+[node name="BalanceLabel" type="Label" parent="MarginContainer/MainLayout/Header" unique_id=1143948846]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.14, 0.19, 1)
+theme_override_font_sizes/font_size = 26
+text = "$999"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/MainLayout" unique_id=1157322333]
+layout_mode = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="MarginContainer/MainLayout" unique_id=1151760942]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainLayout/ListingScroll" unique_id=775896197]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ListingGrid" type="GridContainer" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer" unique_id=509151151]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 4
+
+[node name="ListingCard" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=2087918406 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+item_texture = ExtResource("2_hexdb")
+item_name = "Petant (used)"
+item_price = 5.0
+seller_name = "jonny"
+condition = 3
+description = "might include some white solution "
+
+[node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=1378081751 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+item_texture = ExtResource("3_svam3")
+item_name = "Elepant (used)"
+item_price = 10.0
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=1594772757 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+item_texture = ExtResource("4_lpic6")
+item_name = "Normapant (used)"
+item_price = 1.0
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=92306860 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=759095763 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=462907215 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+item_texture = ExtResource("2_hexdb")
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=648796708 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+seller_name = null
+condition = null
+description = null
+
+[node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/MarginContainer/ListingGrid" unique_id=2006652548 instance=ExtResource("1_vabxa")]
+layout_mode = 2
+seller_name = null
+condition = null
+description = null

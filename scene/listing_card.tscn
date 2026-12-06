@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dk07xuac82hd0"]
+
+[ext_resource type="Script" uid="uid://bi0d1nwtllrlu" path="res://script/listing_card.gd" id="1_iyqp8"]
+[ext_resource type="Texture2D" uid="uid://w4plrrkaxqv2" path="res://scene/test/images (1).jpg" id="2_6oko0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.89, 0.9, 0.92, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.08)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_img"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_img_hover"]
+bg_color = Color(0.95, 0.96, 0.98, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="ListingCard" type="PanelContainer" unique_id=2087918406]
+custom_minimum_size = Vector2(200, 0)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_iyqp8")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1500000001]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ItemButton" type="Button" parent="Content" unique_id=2138604893]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_img")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_img_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_img_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+icon = ExtResource("2_6oko0")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ItemName" type="Label" parent="Content" unique_id=847999488]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.38, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pant (used)"
+text_overrun_behavior = 5
+
+[node name="ItemPrice" type="Label" parent="Content" unique_id=45075849]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.09, 0.22, 1)
+theme_override_font_sizes/font_size = 26
+text = "$5"
