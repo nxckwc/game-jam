@@ -1,8 +1,15 @@
 @tool
 extends PanelContainer
 
+signal buy_pressed(card: PanelContainer)
+
 enum Condition { NEW, LIKE_NEW, GOOD, FAIR, POOR }
 const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
+const HOVER_SCALE := Vector2(1.08, 1.08)
+const HOVER_IMAGE_SCALE := Vector2(1.05, 1.05)
+const BLACK := Color(0.07, 0.07, 0.07)
+const YELLOW := Color(1, 0.9, 0)
+const RED := Color(0.9, 0, 0)
 
 @export var item_texture: Texture2D:
 	set(value):
@@ -19,6 +26,28 @@ const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
 		item_price = value
 		_refresh()
 
+@export_group("Sketchy sales tactics")
+## Fake "original" price shown crossed out. 0 hides it.
+@export var old_price: float = 0.0:
+	set(value):
+		old_price = value
+		_refresh()
+## Shows "ONLY N LEFT!". 0 hides it.
+@export var stock: int = 0:
+	set(value):
+		stock = value
+		_refresh()
+## Text on the pink sticker, e.g. "-99%". Empty hides it.
+@export var badge_text: String = "":
+	set(value):
+		badge_text = value
+		_refresh()
+## Resting tilt of the card in degrees.
+@export var base_rotation: float = 0.0:
+	set(value):
+		base_rotation = value
+		rotation_degrees = value
+
 @export_group("Details (shown on hover)")
 @export var seller_name: String = "Unknown seller"
 @export var condition: Condition = Condition.GOOD
@@ -26,19 +55,35 @@ const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
 
 @onready var button: Button = $Content/ItemButton
 @onready var name_label: Label = $Content/ItemName
-@onready var price_label: Label = $Content/ItemPrice
+@onready var old_price_label: RichTextLabel = $Content/InfoRow/OldPrice
+@onready var stock_label: Label = $Content/InfoRow/StockLabel
+@onready var price_label: Label = $Content/BottomRow/PriceTag/ItemPrice
+@onready var buy_button: Button = $Content/BottomRow/BuyButton
+@onready var badge: PanelContainer = $Overlay/Badge
+@onready var badge_label: Label = $Overlay/Badge/BadgeLabel
 
+var sold := false
+
+var _hovered := false
+var _tween: Tween
+var _pulse: Tween
 var _tip: PanelContainer
 var _tip_title: Label
 var _tip_price: Label
 var _tip_seller: Label
 var _tip_condition: Label
 var _tip_desc: Label
+var _tip_warn: Label
 
 func _ready() -> void:
+	rotation_degrees = base_rotation
+	pivot_offset = size / 2.0
+	resized.connect(func(): pivot_offset = size / 2.0)
 	_refresh()
 	if not Engine.is_editor_hint():
+		buy_button.pressed.connect(func(): buy_pressed.emit(self))
 		_build_tooltip()
+		_start_pulse()
 
 func _refresh() -> void:
 	# Setters can run before the node is in the tree.
@@ -46,7 +91,45 @@ func _refresh() -> void:
 		return
 	button.icon = item_texture
 	name_label.text = item_name
-	price_label.text = "$%s" % item_price
+	price_label.text = "$" + String.num(item_price)
+	old_price_label.visible = old_price > 0.0
+	old_price_label.text = "[s]$%s[/s]" % String.num(old_price)
+	stock_label.visible = stock > 0 and not sold
+	stock_label.text = "LAST ONE!!!" if stock == 1 else "ONLY %d LEFT!" % stock
+	badge.visible = badge_text != ""
+	badge_label.text = badge_text
+
+# ---- Called by the shop ----
+
+func mark_sold() -> void:
+	sold = true
+	buy_button.disabled = true
+	buy_button.text = "SOLD OUT"
+	stock_label.visible = false
+	badge.visible = false
+	modulate = Color(0.65, 0.65, 0.65)
+	if _pulse:
+		_pulse.kill()
+	buy_button.scale = Vector2.ONE
+
+func shake() -> void:
+	# "Can't afford it" wiggle.
+	var t := create_tween()
+	for angle in [-5.0, 5.0, -4.0, 4.0, 0.0]:
+		t.tween_property(self, "rotation_degrees", base_rotation + angle, 0.05)
+
+# ---- Buy button pulse ----
+
+func _start_pulse() -> void:
+	await get_tree().create_timer(randf() * 0.8).timeout
+	if sold:
+		return
+	buy_button.pivot_offset = buy_button.size / 2.0
+	_pulse = create_tween().set_loops()
+	_pulse.tween_property(buy_button, "scale", Vector2(1.08, 1.08), 0.35).set_trans(Tween.TRANS_SINE)
+	_pulse.tween_property(buy_button, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_SINE)
+
+# ---- Hover tooltip ----
 
 func _build_tooltip() -> void:
 	_tip = PanelContainer.new()
@@ -54,26 +137,32 @@ func _build_tooltip() -> void:
 	_tip.z_index = 100
 	_tip.visible = false
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.custom_minimum_size = Vector2(240, 0)
+	_tip.custom_minimum_size = Vector2(260, 0)
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.11, 0.15, 0.97)
-	style.set_corner_radius_all(10)
+	style.bg_color = YELLOW
+	style.set_border_width_all(4)
+	style.border_color = BLACK
+	style.set_corner_radius_all(6)
 	style.set_content_margin_all(14)
-	style.shadow_color = Color(0, 0, 0, 0.35)
-	style.shadow_size = 10
+	style.shadow_color = BLACK
+	style.shadow_size = 1
+	style.shadow_offset = Vector2(6, 6)
 	_tip.add_theme_stylebox_override("panel", style)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
+	box.add_theme_constant_override("separation", 3)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.add_child(box)
 
-	_tip_title = _make_label(box, 18, Color.WHITE)
-	_tip_price = _make_label(box, 22, Color(1, 0.35, 0.45))
-	_tip_seller = _make_label(box, 14, Color(0.75, 0.78, 0.85))
-	_tip_condition = _make_label(box, 14, Color(0.75, 0.78, 0.85))
-	_tip_desc = _make_label(box, 14, Color(0.6, 0.63, 0.7))
+	_tip_warn = _make_label(box, 15, Color(1, 1, 1))
+	_tip_warn.add_theme_color_override("font_outline_color", RED)
+	_tip_warn.add_theme_constant_override("outline_size", 6)
+	_tip_title = _make_label(box, 22, BLACK)
+	_tip_price = _make_label(box, 28, RED)
+	_tip_seller = _make_label(box, 15, BLACK)
+	_tip_condition = _make_label(box, 15, BLACK)
+	_tip_desc = _make_label(box, 14, Color(0.25, 0.25, 0.25))
 	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	add_child(_tip)
@@ -89,16 +178,26 @@ func _make_label(parent: Node, size: int, color: Color) -> Label:
 func _process(_delta: float) -> void:
 	if _tip == null:
 		return
+
+	# Flashing stock warning.
+	var t := Time.get_ticks_msec() / 1000.0
+	stock_label.modulate.a = 0.45 + 0.55 * absf(sin(t * 5.0))
+
 	var mouse := get_global_mouse_position()
-	var hovering := is_visible_in_tree() and get_global_rect().has_point(mouse)
+	# Hit-test in the card's own (rotated/scaled) space.
+	var local := get_global_transform().affine_inverse() * mouse
+	var hovering := is_visible_in_tree() and Rect2(Vector2.ZERO, size).has_point(local)
+	_set_hovered(hovering)
 	if not hovering:
 		_tip.visible = false
 		return
 
 	if not _tip.visible:
+		_tip_warn.visible = stock > 0 and not sold
+		_tip_warn.text = "!!! SELLING FAST !!!"
 		_tip_title.text = item_name
-		_tip_price.text = "$%s" % item_price
-		_tip_seller.text = "Seller: %s" % seller_name
+		_tip_price.text = "$" + String.num(item_price)
+		_tip_seller.text = "Seller: %s (VERIFIED*)" % seller_name
 		_tip_condition.text = "Condition: %s" % CONDITION_NAMES[condition]
 		_tip_desc.text = description
 		_tip_desc.visible = description != ""
@@ -113,3 +212,19 @@ func _process(_delta: float) -> void:
 	if pos.y + _tip.size.y > screen.y:
 		pos.y = mouse.y - _tip.size.y - 18
 	_tip.global_position = pos
+
+func _set_hovered(value: bool) -> void:
+	if value == _hovered:
+		return
+	_hovered = value
+	# Straighten up and pop forward, drawn above neighbours.
+	pivot_offset = size / 2.0
+	button.pivot_offset = button.size / 2.0
+	z_index = 10 if value else 0
+	if _tween:
+		_tween.kill()
+	_tween = create_tween().set_parallel(true)
+	_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "scale", HOVER_SCALE if value else Vector2.ONE, 0.15)
+	_tween.tween_property(self, "rotation_degrees", 0.0 if value else base_rotation, 0.15)
+	_tween.tween_property(button, "scale", HOVER_IMAGE_SCALE if value else Vector2.ONE, 0.15)
