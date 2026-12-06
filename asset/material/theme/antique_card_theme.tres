@@ -1,0 +1,54 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.94, 0.91, 0.84, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.46, 0.36, 0.24, 1)
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.32, 0.25, 0.17, 1)
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.45, 0.35, 0.24, 1)
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+ListingPanel/base_type = &"PanelContainer"
+ListingImage/base_type = &"Button"
+ListingTitle/base_type = &"Label"
+ListingTitle/colors/font_color = Color(0.25, 0.19, 0.13, 1)
+ListingOldPrice/base_type = &"RichTextLabel"
+ListingStock/base_type = &"Label"
+ListingStock/colors/font_color = Color(0.25, 0.19, 0.13, 1)
+ListingPriceTag/base_type = &"PanelContainer"
+ListingPrice/base_type = &"Label"
+ListingPrice/colors/font_color = Color(0.25, 0.19, 0.13, 1)
+ListingBuyButton/base_type = &"Button"
+ListingBadge/base_type = &"PanelContainer"
+ListingBadgeText/base_type = &"Label"
+ListingBadgeText/colors/font_color = Color(0.25, 0.19, 0.13, 1)
+ListingPanel/styles/panel = SubResource("panel")
+ListingImage/styles/normal = SubResource("panel")
+ListingPriceTag/styles/panel = SubResource("empty")
+ListingTitle/font_sizes/font_size = 20
+ListingPrice/font_sizes/font_size = 23
+ListingOldPrice/colors/default_color = Color(0.45, 0.36, 0.25, 1)
+ListingBuyButton/styles/normal = SubResource("button")
+ListingBuyButton/styles/hover = SubResource("hover")
+ListingBuyButton/styles/pressed = SubResource("button")

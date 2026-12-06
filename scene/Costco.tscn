@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3ovslnnwcs7t"]
 
-[ext_resource type="PackedScene" uid="uid://dk07xuac82hd0" path="res://scene/listing_card.tscn" id="1_nw3ku"]
+[ext_resource type="PackedScene" path="res://scene/costco_card.tscn" id="1_nw3ku"]
 [ext_resource type="Texture2D" uid="uid://w4plrrkaxqv2" path="res://scene/test/images (1).jpg" id="2_tex"]
 [ext_resource type="Script" uid="uid://de2ol5eqged82" path="res://script/costco.gd" id="3_script"]
 

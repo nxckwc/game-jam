@@ -163,8 +163,11 @@ func _build_tooltip() -> void:
 	_tip_seller = _make_label(box, 15, BLACK)
 	_tip_condition = _make_label(box, 15, BLACK)
 	_tip_desc = _make_label(box, 14, Color(0.25, 0.25, 0.25))
+	# Give wrapping a usable width before the first container layout.
+	_tip_desc.size.x = _tip.custom_minimum_size.x - style.get_minimum_size().x
 	_tip_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
+	_tip.minimum_size_changed.connect(_tip.reset_size)
 	add_child(_tip)
 
 func _make_label(parent: Node, size: int, color: Color) -> Label:
@@ -211,7 +214,7 @@ func _process(_delta: float) -> void:
 		pos.x = mouse.x - _tip.size.x - 18
 	if pos.y + _tip.size.y > screen.y:
 		pos.y = mouse.y - _tip.size.y - 18
-	_tip.global_position = pos
+	_tip.global_position = pos.clamp(Vector2.ZERO, (screen - _tip.size).max(Vector2.ZERO))
 
 func _set_hovered(value: bool) -> void:
 	if value == _hovered:
