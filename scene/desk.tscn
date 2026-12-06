@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
 
 [ext_resource type="PackedScene" path="res://scene/TabGroup.tscn" id="3_tabs"]
+[ext_resource type="Script" path="res://script/ads/ad_manager.gd" id="4_ads"]
 
 [node name="Desk" type="Control"]
 anchors_preset = 15
@@ -55,4 +56,23 @@ size = Vector2i(1280, 720)
 gui_disable_input = true
 render_target_update_mode = 2
 
-[node name="TabGroup" parent="PageViewport" instance=ExtResource("3_tabs")]
+[node name="Browser" type="Control" parent="PageViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TabGroup" parent="PageViewport/Browser" instance=ExtResource("3_tabs")]
+
+[node name="AdLayer" type="Control" parent="PageViewport/Browser"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_ads")
