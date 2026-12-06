@@ -10,7 +10,9 @@ const TESTIMONIALS := [
 	"\"10/10 would get scammed again.\" - Honest Harry",
 ]
 
-var balance: float = 999.0
+var balance: float:
+	get:
+		return PlayerStats.Money
 var time_left: float = 299.0
 
 var _t := 0.0
@@ -29,6 +31,8 @@ var _stock_timer := 0.0
 
 func _ready() -> void:
 	randomize()
+	if not PlayerStats.money_changed.is_connected(_update_balance):
+		PlayerStats.money_changed.connect(_update_balance)
 	marquee.text = MARQUEE_CHUNK.repeat(6)   # two identical halves for a seamless loop
 	_update_balance()
 	for card in grid.get_children():
@@ -85,10 +89,9 @@ func _process(delta: float) -> void:
 func _on_buy_pressed(card) -> void:
 	if card.sold:
 		return
-	if card.item_price > balance:
+	if not GameManager.try_remove_money(card.item_price):
 		card.shake()
 		return
-	balance -= card.item_price
 	card.mark_sold()
 	_update_balance()
 
