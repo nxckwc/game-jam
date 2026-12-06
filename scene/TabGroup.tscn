@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dum1l445faq0r"]
 
-[ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/UI/GenericWebIcon.png" id="1_a8n6o"]
+[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/UI/Websites/MorrowFinch.png" id="1_03vhr"]
 [ext_resource type="PackedScene" uid="uid://ce2265an55ebr" path="res://scene/Antique.tscn" id="1_lxt45"]
 [ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/Costco.tscn" id="2_aabq7"]
+[ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/UI/Websites/Mega Dealz.png" id="2_n605t"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -66,9 +67,6 @@ TabContainer/styles/tab_selected = SubResource("selected")
 TabContainer/styles/tab_unselected = SubResource("unselected")
 TabContainer/styles/tabbar_background = SubResource("rail")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8n6o"]
-load_path = "res://.godot/imported/GenericWebIcon.png-a1d7a06ad985f0fa24b9e0481ebe42a4.ctex"
-
 [node name="TabGroup" type="TabContainer" unique_id=1480051054]
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,9 +76,9 @@ grow_vertical = 2
 theme = SubResource("browser_tabs")
 current_tab = 0
 tab_0/title = "Morrow & Finch"
-tab_0/icon = SubResource("CompressedTexture2D_a8n6o")
+tab_0/icon = ExtResource("1_03vhr")
 tab_1/title = "Mega Dealz"
-tab_1/icon = ExtResource("1_a8n6o")
+tab_1/icon = ExtResource("2_n605t")
 
 [node name="TabBar" type="TabBar" parent="." unique_id=432482786]
 layout_mode = 2
