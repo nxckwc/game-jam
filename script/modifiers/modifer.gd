@@ -11,6 +11,5 @@ extends Resource
 @export var modifier_category: Item.ItemCategory = Item.ItemCategory.ALL
 
 @export_category("Modifier Price Range")
-@export var base_value_modifier: int
 @export var min_value_modifier: float = 1
 @export var max_value_modifier: float = 1.5
