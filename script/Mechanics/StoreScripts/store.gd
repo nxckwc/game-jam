@@ -1,7 +1,7 @@
 class_name Store	
 extends Control
 
-const LISTING_CARD_SCENE: PackedScene = preload("res://scene/listing_card.tscn")
+const LISTING_CARD_SCENE: PackedScene = preload("res://scene/webpages/listing_card.tscn")
 
 var site_inventory: SiteInventory
 var _listing_grid: GridContainer

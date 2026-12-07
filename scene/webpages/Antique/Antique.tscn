@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ce2265an55ebr"]
 
-[ext_resource type="Script" uid="uid://bkvnwtlvdbqo0" path="res://script/antique/antique_site.gd" id="1_shop"]
-[ext_resource type="PackedScene" path="res://scene/antique_card.tscn" id="2_card"]
+[ext_resource type="Script" uid="uid://i7ffn0xpex2i" path="res://script/StoreFronts/Antique/antique_site.gd" id="1_shop"]
+[ext_resource type="PackedScene" path="res://scene/webpages/Antique/antique_card.tscn" id="2_card"]
 
 [sub_resource type="StyleBoxFlat" id="Paper"]
 bg_color = Color(0.96, 0.94, 0.89, 1)
@@ -17,6 +17,7 @@ border_color = Color(0.67, 0.55, 0.34, 1)
 
 [sub_resource type="SystemFont" id="Serif"]
 font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
+subpixel_positioning = 0
 
 [node name="Antique" type="PanelContainer" unique_id=2025102415]
 anchors_preset = 15

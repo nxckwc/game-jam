@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dum1l445faq0r"]
 
-[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/UI/Websites/MorrowFinch.png" id="1_03vhr"]
-[ext_resource type="PackedScene" uid="uid://ce2265an55ebr" path="res://scene/Antique.tscn" id="1_lxt45"]
-[ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/UI/Websites/GenericWebIcon.png" id="1_n605t"]
-[ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/Costco.tscn" id="2_aabq7"]
-[ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/UI/Websites/Mega Dealz.png" id="2_n605t"]
-[ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/Deni Demo/deni_demo.tscn" id="4_6t4oj"]
+[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="1_03vhr"]
+[ext_resource type="PackedScene" uid="uid://ce2265an55ebr" path="res://scene/webpages/Antique/Antique.tscn" id="1_lxt45"]
+[ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/game/Websites/GenericWebIcon.png" id="1_n605t"]
+[ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/webpages/MegaDealz/Costco.tscn" id="2_aabq7"]
+[ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
+[ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/webpages/DeniDemo/deni_demo.tscn" id="4_6t4oj"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0

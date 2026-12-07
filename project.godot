@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 MarketManager="*uid://y568ycwyvi48"
 GameManager="*res://script/gameLoop/gameManager.gd"
-PlayerStats="*uid://ldmqf3v60j35"
+PlayerStats="*uid://dgfv0qh4rfo30"
 
 [display]
 

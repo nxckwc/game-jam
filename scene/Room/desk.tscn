@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://ca2nawkchotmk" path="res://asset/game/environment/Main scene.png" id="1_room"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
-[ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/TabGroup.tscn" id="3_tabs"]
-[ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/ads/ad_manager.gd" id="4_ads"]
-[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="5_8vu8e"]
+[ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
+[ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/Mechanics/ads/ad_manager.gd" id="4_ads"]
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
 
 [sub_resource type="Resource" id="Resource_nvq18"]
 script = ExtResource("5_8vu8e")

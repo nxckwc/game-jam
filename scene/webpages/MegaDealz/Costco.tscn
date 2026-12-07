@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b3ovslnnwcs7t"]
 
-[ext_resource type="PackedScene" path="res://scene/costco_card.tscn" id="1_nw3ku"]
-[ext_resource type="Texture2D" uid="uid://cu5glesidtteb" path="res://icon.svg" id="2_tex"]
-[ext_resource type="Script" uid="uid://de2ol5eqged82" path="res://script/costco.gd" id="3_script"]
+[ext_resource type="PackedScene" uid="uid://d22qbmg8o1r1o" path="res://scene/webpages/MegaDealz/costco_card.tscn" id="1_nw3ku"]
+[ext_resource type="Script" uid="uid://7jiy1atvgmt" path="res://script/StoreFronts/MegaDealz/costco.gd" id="1_rrat8"]
+[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="3_vdomk"]
 
 [sub_resource type="Shader" id="Shader_bg"]
 code = "shader_type canvas_item;
@@ -116,7 +116,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_script")
+script = ExtResource("1_rrat8")
 
 [node name="Background" type="ColorRect" parent="." unique_id=929916251]
 material = SubResource("ShaderMaterial_bg")
@@ -261,14 +261,14 @@ columns = 4
 
 [node name="ListingCard1" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=344835335 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 base_rotation = -2.5
 seller_name = "Grandpa Gus"
 description = "Slightly crusty. Still has pockets."
 
 [node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=445176377 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Mystery Pant"
 item_price = 12.0
 old_price = 899.0
@@ -281,7 +281,7 @@ description = "Do not ask where it has been."
 
 [node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1823723687 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Pant of Power"
 item_price = 99.0
 old_price = 9999.0
@@ -293,7 +293,7 @@ description = "+10 swagger. Glows faintly."
 
 [node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1268004161 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Pant Deluxe"
 item_price = 25.0
 old_price = 250.0
@@ -306,7 +306,7 @@ description = "Barely worn. Mostly admired."
 
 [node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1754479972 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Pant (budget)"
 item_price = 3.0
 old_price = 300.0
@@ -318,7 +318,7 @@ description = "It is technically a pant."
 
 [node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=820279694 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Pant of Speed"
 item_price = 45.0
 old_price = 450.0
@@ -330,7 +330,7 @@ description = "Makes you run 5% faster."
 
 [node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=2116341558 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Royal Pant"
 item_price = 150.0
 old_price = 1500.0
@@ -343,7 +343,7 @@ description = "Fit for royalty. Or a raccoon."
 
 [node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=131612424 instance=ExtResource("1_nw3ku")]
 layout_mode = 2
-item_texture = ExtResource("2_tex")
+script = ExtResource("3_vdomk")
 item_name = "Pant (haunted)"
 item_price = 7.0
 old_price = 777.0

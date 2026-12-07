@@ -3,7 +3,7 @@ extends Control
 
 enum Pattern { SCATTER, CLUSTER, PILE, SPREAD }
 
-@export var ad_scene: PackedScene = preload("res://scene/ad_popup.tscn")
+@export var ad_scene: PackedScene = preload("res://scene/Mechanics/ads/ad_popup.tscn")
 
 @export_category("Ads")
 ## All possible ads. Click "Add Element" and pick "New AdData" (or drag in a saved .tres).

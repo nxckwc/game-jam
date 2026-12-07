@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dk07xuac82hd0"]
 
-[ext_resource type="Script" uid="uid://0k3ncjkt464t" path="res://script/listing_card.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="1_vio4d"]
 
 [node name="ListingCard" type="PanelContainer" unique_id=2087918406]
 custom_minimum_size = Vector2(200, 0)
 pivot_offset = Vector2(100, 126)
 size_flags_horizontal = 3
 theme_type_variation = &"ListingPanel"
-script = ExtResource("2_script")
+script = ExtResource("1_vio4d")
 
 [node name="Content" type="VBoxContainer" parent="." unique_id=1500000001]
 layout_mode = 2

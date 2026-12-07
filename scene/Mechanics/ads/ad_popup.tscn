@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk4n5whtmcbyh"]
 
-[ext_resource type="Script" uid="uid://c8tw7pvvqp4dh" path="res://script/ads/ad_popup.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c8tw7pvvqp4dh" path="res://script/Mechanics/ads/ad_popup.gd" id="1_script"]
 
 [node name="AdPopup" type="PanelContainer" unique_id=759565622]
 custom_minimum_size = Vector2(400, 0)
