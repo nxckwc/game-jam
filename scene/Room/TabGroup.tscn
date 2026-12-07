@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dum1l445faq0r"]
+
+[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="1_03vhr"]
+[ext_resource type="PackedScene" uid="uid://ce2265an55ebr" path="res://scene/webpages/Antique/Antique.tscn" id="1_lxt45"]
+[ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/game/Websites/GenericWebIcon.png" id="1_n605t"]
+[ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/webpages/MegaDealz/Costco.tscn" id="2_aabq7"]
+[ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
+[ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/webpages/DeniDemo/deni_demo.tscn" id="4_6t4oj"]
+
+[sub_resource type="StyleBoxFlat" id="hovered"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.87, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.11, 0.1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+
+[sub_resource type="StyleBoxFlat" id="selected"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.94, 0.91, 0.84, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.12, 0.11, 0.1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+
+[sub_resource type="StyleBoxFlat" id="unselected"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36, 0.32, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.11, 0.1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+
+[sub_resource type="StyleBoxFlat" id="rail"]
+bg_color = Color(0.23, 0.21, 0.2, 1)
+border_width_bottom = 2
+border_color = Color(0.12, 0.11, 0.1, 1)
+
+[sub_resource type="Theme" id="browser_tabs"]
+TabBar/colors/font_hovered_color = Color(0.12, 0.11, 0.1, 1)
+TabBar/colors/font_selected_color = Color(0.12, 0.11, 0.1, 1)
+TabBar/colors/font_unselected_color = Color(1, 0.97, 0.9, 1)
+TabBar/styles/tab_hovered = SubResource("hovered")
+TabBar/styles/tab_selected = SubResource("selected")
+TabBar/styles/tab_unselected = SubResource("unselected")
+TabContainer/colors/font_hovered_color = Color(0.12, 0.11, 0.1, 1)
+TabContainer/colors/font_selected_color = Color(0.12, 0.11, 0.1, 1)
+TabContainer/colors/font_unselected_color = Color(1, 0.97, 0.9, 1)
+TabContainer/constants/side_margin = 8
+TabContainer/styles/tab_hovered = SubResource("hovered")
+TabContainer/styles/tab_selected = SubResource("selected")
+TabContainer/styles/tab_unselected = SubResource("unselected")
+TabContainer/styles/tabbar_background = SubResource("rail")
+
+[node name="TabGroup" type="TabContainer" unique_id=1480051054]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("browser_tabs")
+current_tab = 0
+tab_0/icon = ExtResource("1_n605t")
+tab_1/title = "Morrow & Finch"
+tab_1/icon = ExtResource("1_03vhr")
+tab_2/title = "Mega Dealz"
+tab_2/icon = ExtResource("2_n605t")
+
+[node name="Deni\'s Demo" type="TabBar" parent="." unique_id=1941722831]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Deni\'s Demo" parent="Deni\'s Demo" unique_id=320194901 instance=ExtResource("4_6t4oj")]
+layout_mode = 1
+
+[node name="TabBar" type="TabBar" parent="." unique_id=432482786]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Morrow & Finch"
+
+[node name="Antique" parent="TabBar" unique_id=2025102415 instance=ExtResource("1_lxt45")]
+layout_mode = 1
+
+[node name="TabBar2" type="TabBar" parent="." unique_id=221704936]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Mega Dealz"
+
+[node name="Costco" parent="TabBar2" unique_id=327960786 instance=ExtResource("2_aabq7")]
+layout_mode = 1

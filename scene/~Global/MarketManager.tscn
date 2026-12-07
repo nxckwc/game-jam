@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://y568ycwyvi48"]
+
+[ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_4k6ly"]
+
+[node name="MarketManager" type="Node" unique_id=641044996]
+script = ExtResource("1_4k6ly")
+
+[node name="RerollTimer" type="Timer" parent="." unique_id=417116738]
+
+[connection signal="timeout" from="RerollTimer" to="." method="_on_reroll_timer_timeout"]

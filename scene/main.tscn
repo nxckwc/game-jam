@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bl51ags1sdl6o"]
 
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="1_itxqv"]
-[ext_resource type="PackedScene" path="res://scene/desk.tscn" id="2_desk"]
+[ext_resource type="PackedScene" uid="uid://bwxqpmrfuxgng" path="res://scene/Room/desk.tscn" id="2_desk"]
 
 [node name="Main" type="Node2D" unique_id=1141848018]
 
@@ -13,6 +13,5 @@ script = ExtResource("1_itxqv")
 [node name="Screen" type="CanvasLayer" parent="." unique_id=1115692047]
 
 [node name="Desk" parent="Screen" unique_id=668629196 instance=ExtResource("2_desk")]
-layout_mode = 3
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
