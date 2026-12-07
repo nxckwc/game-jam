@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Listing" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/listing.gd" id="1_listing"]
+
+[resource]
+script = ExtResource("1_listing")
+item_name = "Travelling clock"
+item_description = "Leather case included. Runs for a few minutes after winding. Priced with the repair in mind."
+item_category = 0
+item_quality = 2
+item_base_value = 740
+quantity = 1
+has_asking_price = true
+asking_price = 740.0
+seller_name = "Morrow & Finch"

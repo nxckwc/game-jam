@@ -2,7 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://d22qbmg8o1r1o" path="res://scene/webpages/MegaDealz/costco_card.tscn" id="1_nw3ku"]
 [ext_resource type="Script" uid="uid://7jiy1atvgmt" path="res://script/StoreFronts/MegaDealz/costco.gd" id="1_rrat8"]
-[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="3_vdomk"]
+[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="2_inventory"]
+[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/buyer.gd" id="3_buyer"]
+[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/restocker.gd" id="4_restocker"]
+[ext_resource type="Script" path="res://script/items/item.gd" id="5_item"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_used_pant.tres" id="6_used_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_mystery_pant.tres" id="7_mystery_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_pant_of_power.tres" id="8_power_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_pant_deluxe.tres" id="9_deluxe_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_pant_budget.tres" id="10_budget_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_pant_of_speed.tres" id="11_speed_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_royal_pant.tres" id="12_royal_pant"]
+[ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_haunted_pant.tres" id="13_haunted_pant"]
 
 [sub_resource type="Shader" id="Shader_bg"]
 code = "shader_type canvas_item;
@@ -117,6 +128,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rrat8")
+listing_card_scene = ExtResource("1_nw3ku")
+
+[node name="SiteInventory" type="Node" parent="."]
+script = ExtResource("2_inventory")
+item_pool = Array[ExtResource("5_item")]([ExtResource("6_used_pant"), ExtResource("7_mystery_pant"), ExtResource("8_power_pant"), ExtResource("9_deluxe_pant"), ExtResource("10_budget_pant"), ExtResource("11_speed_pant"), ExtResource("12_royal_pant"), ExtResource("13_haunted_pant")])
+
+[node name="Buyer" type="Node" parent="SiteInventory"]
+script = ExtResource("3_buyer")
+
+[node name="Restocker" type="Node" parent="SiteInventory"]
+script = ExtResource("4_restocker")
 
 [node name="Background" type="ColorRect" parent="." unique_id=929916251]
 material = SubResource("ShaderMaterial_bg")
@@ -258,100 +280,6 @@ size_flags_horizontal = 3
 theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 38
 columns = 4
-
-[node name="ListingCard1" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=344835335 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-base_rotation = -2.5
-seller_name = "Grandpa Gus"
-description = "Slightly crusty. Still has pockets."
-
-[node name="ListingCard2" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=445176377 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Mystery Pant"
-item_price = 12.0
-old_price = 899.0
-stock = 1
-badge_text = "-98%"
-base_rotation = 2.0
-seller_name = "Sketchy Sam"
-condition = 3
-description = "Do not ask where it has been."
-
-[node name="ListingCard3" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1823723687 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Pant of Power"
-item_price = 99.0
-old_price = 9999.0
-stock = 3
-base_rotation = -1.5
-seller_name = "Wizard Wendy"
-condition = 0
-description = "+10 swagger. Glows faintly."
-
-[node name="ListingCard4" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1268004161 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Pant Deluxe"
-item_price = 25.0
-old_price = 250.0
-stock = 5
-badge_text = "-90%"
-base_rotation = 3.0
-seller_name = "Fancy Fran"
-condition = 1
-description = "Barely worn. Mostly admired."
-
-[node name="ListingCard5" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=1754479972 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Pant (budget)"
-item_price = 3.0
-old_price = 300.0
-stock = 7
-base_rotation = -3.0
-seller_name = "Broke Bob"
-condition = 4
-description = "It is technically a pant."
-
-[node name="ListingCard6" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=820279694 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Pant of Speed"
-item_price = 45.0
-old_price = 450.0
-badge_text = "-90%"
-base_rotation = 1.5
-seller_name = "Zippy Zed"
-condition = 1
-description = "Makes you run 5% faster."
-
-[node name="ListingCard7" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=2116341558 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Royal Pant"
-item_price = 150.0
-old_price = 1500.0
-stock = 1
-badge_text = "-90%"
-base_rotation = -2.0
-seller_name = "Queen Quinn"
-condition = 0
-description = "Fit for royalty. Or a raccoon."
-
-[node name="ListingCard8" parent="MarginContainer/MainLayout/ListingScroll/ScrollMargin/ListingGrid" unique_id=131612424 instance=ExtResource("1_nw3ku")]
-layout_mode = 2
-script = ExtResource("3_vdomk")
-item_name = "Pant (haunted)"
-item_price = 7.0
-old_price = 777.0
-stock = 4
-base_rotation = 2.5
-seller_name = "Ghost Gary"
-condition = 3
-description = "Whispers at night. Cheap though."
 
 [node name="Footer" type="PanelContainer" parent="MarginContainer/MainLayout" unique_id=238217664]
 layout_mode = 2

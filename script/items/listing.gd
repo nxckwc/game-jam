@@ -1,15 +1,24 @@
 class_name Listing
 extends Item
 
+enum StorefrontCondition { ITEM_QUALITY, NEW, LIKE_NEW, GOOD, FAIR, POOR }
+
 @export_category("Listing")
 @export_range(1, 999, 1) var quantity: int = 1
 @export_range(0.0, 100.0, 0.1) var deal_discount_percent: float = 0.0
+@export var has_asking_price: bool = false
+@export var asking_price: float = 0.0
 
 var purchase_price: float = 0.0
-var has_asking_price: bool = false
-var asking_price: float = 0.0
 var pending_buyer_name: String = ""
 var pending_quantity: int = 0
+
+@export_category("Storefront Display")
+@export var seller_name: String = "Marketplace"
+@export var badge_text: String = ""
+@export var base_rotation: float = 0.0
+@export var display_old_price: float = 0.0
+@export var storefront_condition: StorefrontCondition = StorefrontCondition.ITEM_QUALITY
 
 var current_price: float:
 	get:

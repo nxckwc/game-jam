@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Listing" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/listing.gd" id="1_listing"]
+
+[resource]
+script = ExtResource("1_listing")
+item_name = "Delft apothecary jar"
+item_description = "Blue and white earthenware. The lid is a shade paler than the jar. They came to us together."
+item_category = 0
+item_quality = 1
+item_base_value = 220
+quantity = 1
+has_asking_price = true
+asking_price = 220.0
+seller_name = "Morrow & Finch"

@@ -1,7 +1,7 @@
 class_name Store	
 extends Control
 
-const LISTING_CARD_SCENE: PackedScene = preload("res://scene/webpages/listing_card.tscn")
+@export var listing_card_scene: PackedScene = preload("res://scene/webpages/listing_card.tscn")
 
 var site_inventory: SiteInventory
 var _listing_grid: GridContainer
@@ -66,7 +66,7 @@ func _add_listing_card(listing: Listing) -> void:
 	var card := _cards_by_listing.get(listing) as ListingCard
 	var is_new_card := card == null
 	if is_new_card:
-		card = LISTING_CARD_SCENE.instantiate() as ListingCard
+		card = listing_card_scene.instantiate() as ListingCard
 		if card == null:
 			push_error("Store could not instantiate the listing card scene.")
 			return
@@ -74,23 +74,37 @@ func _add_listing_card(listing: Listing) -> void:
 	card.item_name = listing.item_name
 	card.item_texture = listing.item_texture
 	card.item_price = listing.current_price
-	card.old_price = float(listing.item_base_value) if listing.deal_discount_percent > 0.0 else 0.0
+	card.old_price = listing.display_old_price
+	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
+		card.old_price = float(listing.item_base_value)
 	card.stock = listing.quantity
-	if listing.deal_discount_percent > 0.0:
+	card.badge_text = listing.badge_text
+	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:
 		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
-	else:
-		card.badge_text = ""
-	card.seller_name = "Marketplace"
+	card.base_rotation = listing.base_rotation
+	card.seller_name = listing.seller_name if not listing.seller_name.is_empty() else "Marketplace"
 	card.description = listing.item_description
-	match listing.item_quality:
-		Item.ItemQuality.MINT:
+	match listing.storefront_condition:
+		Listing.StorefrontCondition.NEW:
 			card.condition = ListingCard.Condition.NEW
-		Item.ItemQuality.GOOD:
+		Listing.StorefrontCondition.LIKE_NEW:
+			card.condition = ListingCard.Condition.LIKE_NEW
+		Listing.StorefrontCondition.GOOD:
 			card.condition = ListingCard.Condition.GOOD
-		Item.ItemQuality.FAIR:
+		Listing.StorefrontCondition.FAIR:
 			card.condition = ListingCard.Condition.FAIR
-		Item.ItemQuality.POOR:
+		Listing.StorefrontCondition.POOR:
 			card.condition = ListingCard.Condition.POOR
+		_:
+			match listing.item_quality:
+				Item.ItemQuality.MINT:
+					card.condition = ListingCard.Condition.NEW
+				Item.ItemQuality.GOOD:
+					card.condition = ListingCard.Condition.GOOD
+				Item.ItemQuality.FAIR:
+					card.condition = ListingCard.Condition.FAIR
+				Item.ItemQuality.POOR:
+					card.condition = ListingCard.Condition.POOR
 
 	if is_new_card:
 		card.buy_pressed.connect(_on_buy_pressed)

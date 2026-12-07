@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Listing" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://script/items/listing.gd" id="1_listing"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_texture"]
+
+[resource]
+script = ExtResource("1_listing")
+item_name = "Pant (used)"
+item_description = "Slightly crusty. Still has pockets."
+item_texture = ExtResource("2_texture")
+item_category = 4
+item_quality = 1
+item_base_value = 499
+quantity = 2
+deal_discount_percent = 99.0
+has_asking_price = true
+asking_price = 5.0
+seller_name = "Grandpa Gus"
+badge_text = "-99%"
+base_rotation = -2.5
+display_old_price = 499.0

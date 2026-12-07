@@ -1,15 +1,16 @@
-extends Costco
+extends Store
 
+@onready var balance_label: Label = find_child("BalanceLabel", true, false)
 
 func _ready() -> void:
-	# The estate shop uses fixed prices and the shared purchase handler.
-	set_process(false)
+	super._ready()
 	if not PlayerStats.money_changed.is_connected(_update_balance):
 		PlayerStats.money_changed.connect(_update_balance)
 	_update_balance()
-	for card in grid.get_children():
-		card.buy_pressed.connect(_on_buy_pressed)
 
 
 func _update_balance() -> void:
-	balance_label.text = "$%.2f" % balance
+	if balance_label == null:
+		push_error("Antique store requires a BalanceLabel.")
+		return
+	balance_label.text = "$%.2f" % PlayerStats.Money
