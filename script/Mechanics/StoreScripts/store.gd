@@ -72,6 +72,7 @@ func _add_listing_card(listing: Listing) -> void:
 			return
 
 	card.item_name = listing.item_name
+	card.item_texture = listing.item_texture
 	card.item_price = listing.current_price
 	card.old_price = float(listing.item_base_value) if listing.deal_discount_percent > 0.0 else 0.0
 	card.stock = listing.quantity
@@ -110,9 +111,16 @@ func _on_buy_pressed(panel: PanelContainer) -> void:
 		return
 
 	var price := listing.current_price
+	if not is_finite(price) or price < 0.0:
+		push_error("Store cannot sell an item with an invalid price.")
+		card.shake()
+		return
 	if not GameManager.try_remove_money(price):
 		card.shake()
 		return
 	if not site_inventory.purchase_item(listing, 1, "Player"):
 		PlayerStats.Money += price
 		card.shake()
+		return
+	if not PlayerInventory.add_purchased_item(listing, price):
+		push_error("Store could not transfer the purchased item to the player inventory.")

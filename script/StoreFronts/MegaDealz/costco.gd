@@ -87,14 +87,40 @@ func _process(delta: float) -> void:
 			var pick = candidates[randi() % candidates.size()]
 			pick.stock -= 1
 
-func _on_buy_pressed(card) -> void:
+func _on_buy_pressed(panel: PanelContainer) -> void:
+	var card := panel as ListingCard
+	if card == null:
+		push_error("Mega Dealz cannot purchase an invalid listing card.")
+		return
 	if card.sold:
 		return
 	if not GameManager.try_remove_money(card.item_price):
 		card.shake()
 		return
+	if not PlayerInventory.add_purchased_item(_item_from_card(card), card.item_price):
+		PlayerStats.Money += card.item_price
+		push_error("Store could not transfer the purchased item to the player inventory.")
+		card.shake()
+		return
 	card.mark_sold()
 	_update_balance()
+
+func _item_from_card(card: ListingCard) -> Item:
+	var item := Item.new()
+	item.item_name = card.item_name
+	item.item_description = card.description
+	item.item_texture = card.item_texture
+	item.item_base_value = int(roundf(card.old_price if card.old_price > 0.0 else card.item_price))
+	match card.condition:
+		ListingCard.Condition.NEW, ListingCard.Condition.LIKE_NEW:
+			item.item_quality = Item.ItemQuality.MINT
+		ListingCard.Condition.GOOD:
+			item.item_quality = Item.ItemQuality.GOOD
+		ListingCard.Condition.FAIR:
+			item.item_quality = Item.ItemQuality.FAIR
+		ListingCard.Condition.POOR:
+			item.item_quality = Item.ItemQuality.POOR
+	return item
 
 func _update_balance() -> void:
 	balance_label.text = String.num(balance)

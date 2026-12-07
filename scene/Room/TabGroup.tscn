@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/webpages/MegaDealz/Costco.tscn" id="2_aabq7"]
 [ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
 [ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/webpages/DeniDemo/deni_demo.tscn" id="4_6t4oj"]
+[ext_resource type="PackedScene" path="res://scene/webpages/PlayerStore.tscn" id="5_player_store"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -82,6 +83,8 @@ tab_1/title = "Morrow & Finch"
 tab_1/icon = ExtResource("1_03vhr")
 tab_2/title = "Mega Dealz"
 tab_2/icon = ExtResource("2_n605t")
+tab_3/title = "Your Store"
+tab_3/icon = ExtResource("1_n605t")
 
 [node name="Deni\'s Demo" type="TabBar" parent="." unique_id=1941722831]
 layout_mode = 2
@@ -106,4 +109,13 @@ metadata/_tab_index = 2
 metadata/_tab_name = "Mega Dealz"
 
 [node name="Costco" parent="TabBar2" unique_id=327960786 instance=ExtResource("2_aabq7")]
+layout_mode = 1
+
+[node name="TabBar3" type="TabBar" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "Your Store"
+
+[node name="Your Store" parent="TabBar3" instance=ExtResource("5_player_store")]
 layout_mode = 1
