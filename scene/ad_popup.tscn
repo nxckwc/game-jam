@@ -1,33 +1,32 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bk4n5whtmcbyh"]
 
-[ext_resource type="Script" path="res://script/ads/ad_popup.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c8tw7pvvqp4dh" path="res://script/ads/ad_popup.gd" id="1_script"]
 
-[node name="AdPopup" type="PanelContainer"]
+[node name="AdPopup" type="PanelContainer" unique_id=759565622]
 custom_minimum_size = Vector2(400, 0)
 script = ExtResource("1_script")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1053991952]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TitleBar" type="PanelContainer" parent="Content"]
+[node name="TitleBar" type="PanelContainer" parent="Content" unique_id=882118860]
 layout_mode = 2
 mouse_default_cursor_shape = 13
 
-[node name="Row" type="HBoxContainer" parent="Content/TitleBar"]
+[node name="Row" type="HBoxContainer" parent="Content/TitleBar" unique_id=2041401160]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TitleLabel" type="Label" parent="Content/TitleBar/Row"]
+[node name="TitleLabel" type="Label" parent="Content/TitleBar/Row" unique_id=1612535588]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 13
 text = "SPONSORED"
 text_overrun_behavior = 3
 
-[node name="CloseButton" type="Button" parent="Content/TitleBar/Row"]
+[node name="CloseButton" type="Button" parent="Content/TitleBar/Row" unique_id=1753984840]
 custom_minimum_size = Vector2(26, 22)
 layout_mode = 2
 focus_mode = 0
@@ -35,33 +34,31 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 13
 text = "X"
 
-[node name="Body" type="HBoxContainer" parent="Content"]
+[node name="Body" type="VBoxContainer" parent="Content" unique_id=1010567698]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Text" type="VBoxContainer" parent="Content/Body"]
+[node name="Text" type="VBoxContainer" parent="Content/Body" unique_id=1237549507]
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 2
 
-[node name="Headline" type="Label" parent="Content/Body/Text"]
+[node name="Headline" type="Label" parent="Content/Body/Text" unique_id=473787243]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 20
 text = "YOU WON!!!"
 autowrap_mode = 3
 
-[node name="Blurb" type="Label" parent="Content/Body/Text"]
+[node name="Blurb" type="Label" parent="Content/Body/Text" unique_id=1784006674]
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 13
 text = "Click now!"
 autowrap_mode = 3
 
-[node name="CtaButton" type="Button" parent="Content/Body"]
-custom_minimum_size = Vector2(110, 0)
+[node name="CtaButton" type="Button" parent="Content/Body" unique_id=1101534236]
+custom_minimum_size = Vector2(110, 32)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0

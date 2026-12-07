@@ -1,12 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bwxqpmrfuxgng"]
 
 [ext_resource type="Texture2D" uid="uid://ca2nawkchotmk" path="res://asset/game/environment/Main scene.png" id="1_room"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/TabGroup.tscn" id="3_tabs"]
+[ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/ads/ad_manager.gd" id="4_ads"]
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="5_8vu8e"]
 
-[ext_resource type="PackedScene" path="res://scene/TabGroup.tscn" id="3_tabs"]
-[ext_resource type="Script" path="res://script/ads/ad_manager.gd" id="4_ads"]
+[sub_resource type="Resource" id="Resource_nvq18"]
+script = ExtResource("5_8vu8e")
+metadata/_custom_type_script = "uid://cauctoh7qglyw"
 
-[node name="Desk" type="Control"]
+[sub_resource type="Resource" id="Resource_8vu8e"]
+script = ExtResource("5_8vu8e")
+title = "ttt"
+headline = "sdfjakdfHEADLINE"
+blurb = "asdfasdfadf"
+cta = "ddd"
+bg = Color(0.87841105, 0.9180541, 0.9042003, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"
+
+[node name="Desk" type="Control" unique_id=1199500482]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,49 +28,49 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_script")
 
-[node name="Backdrop" type="ColorRect" parent="."]
-anchors_preset = 15
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1232151695]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.125, 0.11, 0.16, 1)
 
-[node name="Room" type="AspectRatioContainer" parent="."]
-anchors_preset = 15
+[node name="Room" type="AspectRatioContainer" parent="." unique_id=1182769496]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 ratio = 1.7777778
 
-[node name="Artwork" type="TextureRect" parent="Room"]
+[node name="Artwork" type="TextureRect" parent="Room" unique_id=1630046912]
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("1_room")
 expand_mode = 1
 
-[node name="Monitor" type="TextureButton" parent="Room/Artwork"]
+[node name="Monitor" type="TextureButton" parent="Room/Artwork" unique_id=953683142]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.35625
 anchor_top = 0.21527778
-anchor_right = 0.64296875
-anchor_bottom = 0.49305556
+anchor_right = 0.6429688
+anchor_bottom = 0.49305555
 tooltip_text = "Open website (Esc returns to desk)"
 mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="OpenSite" type="Control" parent="."]
+[node name="OpenSite" type="Control" parent="." unique_id=1270807160]
 visible = false
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="PageViewport" type="SubViewport" parent="."]
+[node name="PageViewport" type="SubViewport" parent="." unique_id=273215385]
 disable_3d = true
-size = Vector2i(1280, 720)
 gui_disable_input = true
-render_target_update_mode = 2
+size = Vector2i(1280, 720)
 
-[node name="Browser" type="Control" parent="PageViewport"]
+[node name="Browser" type="Control" parent="PageViewport" unique_id=1032207432]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,9 +79,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TabGroup" parent="PageViewport/Browser" instance=ExtResource("3_tabs")]
+[node name="TabGroup" parent="PageViewport/Browser" unique_id=1220959891 instance=ExtResource("3_tabs")]
+layout_mode = 1
 
-[node name="AdLayer" type="Control" parent="PageViewport/Browser"]
+[node name="AdLayer" type="Control" parent="PageViewport/Browser" unique_id=1730729588]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,3 +91,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_ads")
+ad_pool = Array[ExtResource("5_8vu8e")]([SubResource("Resource_nvq18"), SubResource("Resource_8vu8e")])

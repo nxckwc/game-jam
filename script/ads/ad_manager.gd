@@ -3,20 +3,11 @@ extends Control
 
 enum Pattern { SCATTER, CLUSTER, PILE, SPREAD }
 
-const AD_POOL: Array[Dictionary] = [
-	{"title": "CONGRATULATIONS!!", "headline": "YOU WON $1,000,000", "blurb": "You are our 1,000,000th visitor!", "cta": "CLAIM PRIZE", "bg": Color(1.0, 0.92, 0.25), "accent": Color(0.85, 0.05, 0.05)},
-	{"title": "HOT SINGLES", "headline": "SINGLE PANTS NEAR YOU", "blurb": "3 pairs are within 2 miles of your location.", "cta": "MEET NOW", "bg": Color(1.0, 0.75, 0.85), "accent": Color(0.8, 0.1, 0.45)},
-	{"title": "VIRUS ALERT", "headline": "YOUR PC HAS 37 VIRUSES", "blurb": "Call 1-800-TOTALLY-LEGIT immediately.", "cta": "CLEAN PC", "bg": Color(0.95, 0.95, 0.95), "accent": Color(0.9, 0.1, 0.1)},
-	{"title": "DOCTORS HATE HIM", "headline": "ONE WEIRD TRICK", "blurb": "Local man earns $5000/day flipping antiques.", "cta": "LEARN HIS SECRET", "bg": Color(0.75, 0.95, 0.8), "accent": Color(0.1, 0.5, 0.2)},
-	{"title": "CRYPTO.EXE", "headline": "BUY $PANTCOIN", "blurb": "Guaranteed 10000% returns. Not financial advice.*", "cta": "INVEST NOW", "bg": Color(0.2, 0.2, 0.3), "accent": Color(0.2, 0.8, 0.5)},
-	{"title": "FREE GIFT", "headline": "FREE PHONE!!!", "blurb": "Just pay shipping and handling of $499.", "cta": "GET FREE PHONE", "bg": Color(0.7, 0.85, 1.0), "accent": Color(0.1, 0.3, 0.8)},
-	{"title": "LIMITED OFFER", "headline": "99% OFF EVERYTHING", "blurb": "Offer ends in 00:00:09. Hurry!!!", "cta": "SHOP NOW", "bg": Color(1.0, 0.6, 0.2), "accent": Color(0.6, 0.0, 0.0)},
-	{"title": "CASINO ROYALE", "headline": "SPIN TO WIN!", "blurb": "Your first 100 spins are free. Your next ones are not.", "cta": "SPIN!", "bg": Color(0.35, 0.05, 0.15), "accent": Color(1.0, 0.8, 0.1)},
-	{"title": "LONELY ANTIQUES", "headline": "GRANDMA'S VASE", "blurb": "Not haunted. Probably. Buy today.", "cta": "ADOPT VASE", "bg": Color(0.9, 0.85, 0.7), "accent": Color(0.4, 0.25, 0.1)},
-	{"title": "SYSTEM UPDATE", "headline": "UPDATE AVAILABLE", "blurb": "Your browser is 9 years out of date. Click to update.", "cta": "UPDATE", "bg": Color(0.85, 0.9, 1.0), "accent": Color(0.2, 0.2, 0.7)},
-]
-
 @export var ad_scene: PackedScene = preload("res://scene/ad_popup.tscn")
+
+@export_category("Ads")
+## All possible ads. Click "Add Element" and pick "New AdData" (or drag in a saved .tres).
+@export var ad_pool: Array[AdData] = []
 
 @export_category("Timing")
 ## Seconds before the very first ad.
@@ -37,16 +28,30 @@ const AD_POOL: Array[Dictionary] = [
 ## Extra ads spawned next to an ad when the player clicks its bait button.
 @export var bait_spawn_count: int = 2
 
-@export_category("Formats")
+@export_category("Format weights")
 ## Relative chance of each ad shape. BIG gets more likely as the game goes on.
-@export var format_weights := {
-	AdPopup.Format.WIDE: 4.0, AdPopup.Format.BANNER: 2.0, AdPopup.Format.SQUARE: 3.0,
-	AdPopup.Format.SKYSCRAPER: 1.5, AdPopup.Format.BIG: 1.0, AdPopup.Format.TINY: 2.0}
+@export var weight_wide: float = 4.0
+@export var weight_banner: float = 2.0
+@export var weight_square: float = 3.0
+@export var weight_skyscraper: float = 1.5
+@export var weight_big: float = 1.0
+@export var weight_tiny: float = 2.0
 
-@export_category("Patterns")
-## Chance weights at the start of the game and at the end (lerped between).
-@export var weights_start := {Pattern.SCATTER: 6.0, Pattern.CLUSTER: 1.0, Pattern.PILE: 0.5, Pattern.SPREAD: 1.0}
-@export var weights_end := {Pattern.SCATTER: 2.0, Pattern.CLUSTER: 3.0, Pattern.PILE: 3.0, Pattern.SPREAD: 3.0}
+@export_category("Pattern weights")
+## Chance weights of each spawn pattern at the start of the game and at the end (lerped between).
+@export_group("Start of game")
+@export var start_scatter: float = 6.0
+@export var start_cluster: float = 1.0
+@export var start_pile: float = 0.5
+@export var start_spread: float = 1.0
+@export_group("End of game")
+@export var end_scatter: float = 2.0
+@export var end_cluster: float = 3.0
+@export var end_pile: float = 3.0
+@export var end_spread: float = 3.0
+@export_group("")
+
+@export_category("Delayed close")
 ## Max chance (at end of game) that an ad has a delayed close button.
 @export_range(0.0, 1.0) var delayed_close_chance_end: float = 0.5
 
@@ -59,6 +64,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	randomize()
 	_countdown = first_ad_delay
+	if _valid_ads().is_empty():
+		push_warning("AdManager: ad_pool is empty, no ads will spawn. Add AdData elements in the inspector.")
 	if GameManager.has_signal("game_over"):
 		GameManager.game_over.connect(stop)
 
@@ -95,9 +102,13 @@ func _next_interval() -> float:
 func _pick_pattern() -> Pattern:
 	var p := progress()
 	var total := 0.0
+	var weights_start := {Pattern.SCATTER: start_scatter, Pattern.CLUSTER: start_cluster,
+		Pattern.PILE: start_pile, Pattern.SPREAD: start_spread}
+	var weights_end := {Pattern.SCATTER: end_scatter, Pattern.CLUSTER: end_cluster,
+		Pattern.PILE: end_pile, Pattern.SPREAD: end_spread}
 	var weights := {}
 	for key in weights_start:
-		var w := lerpf(weights_start[key], weights_end.get(key, 0.0), p)
+		var w := lerpf(weights_start[key], weights_end[key], p)
 		weights[key] = w
 		total += w
 	var roll := randf() * total
@@ -109,7 +120,10 @@ func _pick_pattern() -> Pattern:
 
 
 func _pick_format() -> AdPopup.Format:
-	var weights := format_weights.duplicate()
+	var weights := {
+		AdPopup.Format.WIDE: weight_wide, AdPopup.Format.BANNER: weight_banner,
+		AdPopup.Format.SQUARE: weight_square, AdPopup.Format.SKYSCRAPER: weight_skyscraper,
+		AdPopup.Format.BIG: weight_big, AdPopup.Format.TINY: weight_tiny}
 	weights[AdPopup.Format.BIG] = float(weights[AdPopup.Format.BIG]) * lerpf(0.5, 2.5, progress())
 	var total := 0.0
 	for key in weights:
@@ -120,6 +134,15 @@ func _pick_format() -> AdPopup.Format:
 		if roll <= 0.0:
 			return key
 	return AdPopup.Format.WIDE
+
+
+## Ignores empty (null) slots in the inspector array.
+func _valid_ads() -> Array[AdData]:
+	var result: Array[AdData] = []
+	for entry in ad_pool:
+		if entry != null:
+			result.append(entry)
+	return result
 
 
 func _get_ads() -> Array[AdPopup]:
@@ -179,14 +202,18 @@ func _spawn_burst(pattern: Pattern) -> void:
 
 
 func _spawn_ad_at(center: Vector2) -> AdPopup:
+	var pool := _valid_ads()
+	if pool.is_empty():
+		return null
 	var ad: AdPopup = ad_scene.instantiate()
-	ad.data = AD_POOL[randi() % AD_POOL.size()]
+	ad.data = pool[randi() % pool.size()].to_dict()
 	ad.format = _pick_format()
 	if randf() < delayed_close_chance_end * progress():
 		ad.close_delay = randf_range(1.5, 3.5)
 	ad.bait_clicked.connect(_on_bait_clicked)
 	ad.modulate.a = 0.0
 	add_child(ad)  # newest child = drawn on top
+	_make_ad_clickable(ad)
 	# Wait one frame so the wrapping labels get a width, THEN shrink to the real
 	# minimum size (otherwise the ad stays stretched tall).
 	await get_tree().process_frame
@@ -200,6 +227,19 @@ func _spawn_ad_at(center: Vector2) -> AdPopup:
 		clampf(top_left.y, edge_margin, maxf(max_pos.y, edge_margin)))
 	ad.appear()
 	return ad
+
+
+## No visible button: clicking the body of the ad (not the title bar / X) counts as
+## pressing the old CTA button, so whatever the popup does on "bait clicked" still happens.
+func _make_ad_clickable(ad: AdPopup) -> void:
+	var button := ad.get_node_or_null("Content/Body/CtaButton") as Button
+	if button == null:
+		return
+	button.visible = false
+	ad.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	ad.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			button.pressed.emit())
 
 
 func _on_bait_clicked(ad: AdPopup) -> void:

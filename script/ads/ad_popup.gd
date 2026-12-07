@@ -8,8 +8,8 @@ enum Format { WIDE, BANNER, SQUARE, SKYSCRAPER, BIG, TINY }
 ## w = base width, vertical = stack text above button, head/blurb/cta = font sizes,
 ## cta_w = button width (side-by-side layouts only).
 const FORMATS := {
-	Format.WIDE: {"w": 400, "vertical": false, "head": 20, "blurb": 13, "cta": 15, "cta_w": 110, "show_blurb": true},
-	Format.BANNER: {"w": 540, "vertical": false, "head": 17, "blurb": 12, "cta": 14, "cta_w": 130, "show_blurb": false},
+	Format.WIDE: {"w": 300, "vertical": false, "head": 20, "blurb": 13, "cta": 15, "cta_w": 110, "show_blurb": true},
+	Format.BANNER: {"w": 340, "vertical": false, "head": 17, "blurb": 12, "cta": 14, "cta_w": 130, "show_blurb": false},
 	Format.SQUARE: {"w": 250, "vertical": true, "head": 24, "blurb": 14, "cta": 16, "cta_w": 0, "show_blurb": true},
 	Format.SKYSCRAPER: {"w": 170, "vertical": true, "head": 20, "blurb": 13, "cta": 14, "cta_w": 0, "show_blurb": true},
 	Format.BIG: {"w": 460, "vertical": true, "head": 34, "blurb": 16, "cta": 20, "cta_w": 0, "show_blurb": true},
