@@ -7,5 +7,7 @@
 # Ignore Visual Studio Code settings
 ./vscode/
 
+tests/
+
 # Ignore Mac system files
 .DS_Store
