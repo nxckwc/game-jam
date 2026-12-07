@@ -30,7 +30,6 @@ var _testimonial_index := 0
 
 func _ready() -> void:
 	super._ready()
-	randomize()
 	if not PlayerStats.money_changed.is_connected(_update_balance):
 		PlayerStats.money_changed.connect(_update_balance)
 	marquee.text = MARQUEE_CHUNK.repeat(6)   # two identical halves for a seamless loop

@@ -96,15 +96,7 @@ func _add_listing_card(listing: Listing) -> void:
 		Listing.StorefrontCondition.POOR:
 			card.condition = ListingCard.Condition.POOR
 		_:
-			match listing.item_quality:
-				Item.ItemQuality.MINT:
-					card.condition = ListingCard.Condition.NEW
-				Item.ItemQuality.GOOD:
-					card.condition = ListingCard.Condition.GOOD
-				Item.ItemQuality.FAIR:
-					card.condition = ListingCard.Condition.FAIR
-				Item.ItemQuality.POOR:
-					card.condition = ListingCard.Condition.POOR
+			card.condition = ListingCard.condition_from_quality(listing.item_quality)
 
 	if is_new_card:
 		card.buy_pressed.connect(_on_buy_pressed)

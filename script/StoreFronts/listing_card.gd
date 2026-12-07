@@ -128,7 +128,7 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 	badge_text = "BASE"
 	seller_name = "Your inventory"
 	description = item.item_description
-	condition = _condition_from_quality(item.item_quality)
+	condition = condition_from_quality(item.item_quality)
 
 	var buy_button_node := get_node("Content/BottomRow/BuyButton") as Button
 	buy_button_node.hide()
@@ -167,7 +167,7 @@ func configure_as_player_listing() -> void:
 func _on_resale_button_pressed(adjustment_percent: float) -> void:
 	resale_price_selected.emit(_owned_listing, adjustment_percent)
 
-func _condition_from_quality(quality: Item.ItemQuality) -> Condition:
+static func condition_from_quality(quality: Item.ItemQuality) -> Condition:
 	match quality:
 		Item.ItemQuality.MINT:
 			return Condition.NEW

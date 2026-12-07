@@ -94,7 +94,7 @@ func _add_listed_card(item: Listing) -> void:
 	card.stock = item.quantity
 	card.seller_name = "You"
 	card.description = item.item_description
-	card.condition = _condition_from_quality(item.item_quality)
+	card.condition = ListingCard.condition_from_quality(item.item_quality)
 	listed_grid.add_child(card)
 	_listed_cards[item] = card
 	_update_listed_empty_state()
@@ -147,15 +147,3 @@ func _update_listed_empty_state() -> void:
 
 func _update_balance() -> void:
 	balance_label.text = "$" + String.num(PlayerStats.Money, 2)
-
-func _condition_from_quality(quality: Item.ItemQuality) -> ListingCard.Condition:
-	match quality:
-		Item.ItemQuality.MINT:
-			return ListingCard.Condition.NEW
-		Item.ItemQuality.GOOD:
-			return ListingCard.Condition.GOOD
-		Item.ItemQuality.FAIR:
-			return ListingCard.Condition.FAIR
-		Item.ItemQuality.POOR:
-			return ListingCard.Condition.POOR
-	return ListingCard.Condition.GOOD
