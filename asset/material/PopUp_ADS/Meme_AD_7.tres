@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://boqk0uplxl0yn"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_28vng"]
+
+[resource]
+script = ExtResource("1_28vng")
+title = "11 HOT MILLIONAIRES WANT TO MEET YOU!"
+headline = "SINGLE? BROKE? LONELY? WE GOT YOU."
+blurb = "Rich local singles are waiting to share their wealth with YOU! Click now to claim your inheritance. Enter your email, password and credit card details to continue."
+bg = Color(0.43462503, 0.1425, 0.57, 1)
+accent = Color(0.98, 0, 0.16333365, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

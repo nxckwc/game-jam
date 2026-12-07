@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://dyssqh5kc7pji"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_tw7j5"]
+
+[resource]
+script = ExtResource("1_tw7j5")
+title = "YOU'RE NOT GETTING A REFUND?"
+headline = "LIFE IS TERRIBLE. BUT AT LEAST YOUR INSURANCE IS CHEAP."
+blurb = "Broken laptop? Bad investment? Girlfriend left you? We don't care. But we can insure your toaster. Probably."
+bg = Color(0.94218194, 0.8923285, 0.90868753, 1)
+accent = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

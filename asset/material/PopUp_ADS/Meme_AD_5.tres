@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://c72vgiarh20cy"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_q6t8b"]
+
+[resource]
+script = ExtResource("1_q6t8b")
+title = "OMG! 11 GIRLS WANT TO MEET YOU!"
+headline = "BEAUTIFUL WOMEN ARE WAITING IN YOUR AREA!"
+blurb = "Jessica, 24, is only 0.3 miles away and REALLY wants to talk to you! Click NOW before she disappears! No registration required! (Actually, registration required.)"
+bg = Color(0.6361798, 0.7329588, 1, 1)
+accent = Color(0.5268802, 0.029600017, 0.74, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"
