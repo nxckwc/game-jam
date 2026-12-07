@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://o746kfut4iw3"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_n3na4"]
+
+[resource]
+script = ExtResource("1_n3na4")
+title = "WARDROBE DEFENDER ULTRA 9000"
+headline = "YOUR PC HAS 69420 VIRUSES!!!"
+blurb = "OH NO! Your computer is infected with 69,420 viruses, 11 skeletons and one very angry hamster. Download our legitimate antivirus now! (Ignore all warnings from your actual antivirus)."
+bg = Color(1, 0.089999974, 0.089999974, 1)
+accent = Color(0, 0.59151435, 0.46362275, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

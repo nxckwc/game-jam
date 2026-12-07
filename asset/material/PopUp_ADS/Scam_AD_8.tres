@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://de5tu6j56xebs"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_2xdcd"]
+
+[resource]
+script = ExtResource("1_2xdcd")
+title = "MAKE YOUR WALLET 111% BIGGER!!!"
+headline = "FINALLY! A BIGGER BANK ACCOUNT!"
+blurb = "Tired of having a tiny balance? Our revolutionary financial enlargement system guarantees massive results! No doctors, no paperwork, just one small payment of $199.99!"
+bg = Color(0.3499999, 1, 0.25, 1)
+accent = Color(0.62, 0.45663002, 0.043399997, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

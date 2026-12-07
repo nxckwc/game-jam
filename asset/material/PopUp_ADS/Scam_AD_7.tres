@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://cjv0ldote1v8o"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_nua7y"]
+
+[resource]
+script = ExtResource("1_nua7y")
+title = "FREE DIDTEKO DS! LIMITED STOCK!"
+headline = "WE'RE GIVING AWAY 500 CONSOLES!"
+blurb = "Get your hands on the hottest gaming console for absolutely NOTHING! Just enter your email, password, credit card and your grandma's maiden name. EASY!"
+bg = Color(0.94, 0.893, 0.89378333, 1)
+accent = Color(0.70351666, 0.051000003, 0.85, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://2b7uxk03l8x2"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_mwjnj"]
+
+[resource]
+script = ExtResource("1_mwjnj")
+title = "6-7 COUPON STORE"
+headline = "SIX SEVEN PERCENT OFF!!!"
+blurb = "6%? 7%? WHO KNOWS?! Nobody knows! That's the beauty of it! Redeem this coupon for a random discount between 0 and 67%. Absolute cinema."
+bg = Color(0.25, 1, 0.5500001, 1)
+accent = Color(0.022200001, 0.033793334, 0.37, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

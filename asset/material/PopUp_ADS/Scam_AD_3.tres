@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://ojheuro12ld4"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_kdvt4"]
+
+[resource]
+script = ExtResource("1_kdvt4")
+title = "CONGRATULATIONS! YOU WON!!!"
+headline = "YOU ARE OUR 1,000,000TH VISITOR!"
+blurb = "You have won a brand new car! Just pay a tiny $499 shipping fee. Hurry! Your prize expires in 00:59 seconds!"
+bg = Color(5.8719515e-06, 0.6332148, 0.2520462, 1)
+accent = Color(0.98, 0.6268734, 0.058800004, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

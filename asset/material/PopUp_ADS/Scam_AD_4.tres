@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://677so1s4mic0"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_6h7j6"]
+
+[resource]
+script = ExtResource("1_6h7j6")
+title = "SOMEONE IS WAITING FOR YOU!"
+headline = "11 people are looking at your profile RIGHT NOW!"
+blurb = "Click here to see local job opportunities! No registration needed! Just enter your email, password, bank details and mother's maiden name."
+bg = Color(0.03529412, 0.92156863, 0.2509804, 1)
+accent = Color(0.1882353, 0.10980392, 0.8352941, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"
