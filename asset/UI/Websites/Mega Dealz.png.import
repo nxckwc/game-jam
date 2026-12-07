@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da6ddd4hvhtv8"
-path="res://.godot/imported/GenericWebIcon.png-a1d7a06ad985f0fa24b9e0481ebe42a4.ctex"
+uid="uid://bjbwk0i4nhtvx"
+path="res://.godot/imported/Mega Dealz.png-b424d91cd783f6b0a8e017af0dce1150.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/UI/GenericWebIcon.png"
-dest_files=["res://.godot/imported/GenericWebIcon.png-a1d7a06ad985f0fa24b9e0481ebe42a4.ctex"]
+source_file="res://asset/UI/Websites/Mega Dealz.png"
+dest_files=["res://.godot/imported/Mega Dealz.png-b424d91cd783f6b0a8e017af0dce1150.ctex"]
 
 [params]
 
