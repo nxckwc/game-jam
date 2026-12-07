@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dpn3f1mtrqgsl" path="res://script/items/restocker.gd" id="2_2gm4t"]
 [ext_resource type="Script" uid="uid://ct73o4debcmij" path="res://script/items/buyer.gd" id="3_so6m7"]
 [ext_resource type="Script" uid="uid://cv5sm0lec5jb7" path="res://script/deni_demo_store.gd" id="4_demo_store"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="5_item"]
+[ext_resource type="Resource" uid="uid://dyccvuvgv4kun" path="res://asset/items/Phone.tres" id="6_phone"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0pfi"]
 content_margin_left = 36.0
@@ -28,11 +30,14 @@ script = ExtResource("4_demo_store")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=2000318607]
 script = ExtResource("1_hlb8o")
+item_pool = Array[ExtResource("5_item")]([ExtResource("6_phone")])
 metadata/_custom_type_script = "uid://jrvyyigaveup"
 
 [node name="Restocker" type="Node" parent="SiteInventory" unique_id=1654041293]
 script = ExtResource("2_2gm4t")
 base_restock_time = 10.0
+minimum_items_per_restock = 1
+maximum_items_per_restock = 10
 metadata/_custom_type_script = "uid://dpn3f1mtrqgsl"
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=292246706]
