@@ -73,7 +73,7 @@ func _add_listing_card(listing: Listing) -> void:
 
 	card.item_name = listing.item_name
 	card.item_price = listing.current_price
-	card.old_price = listing.item_base_value if listing.deal_discount_percent > 0.0 else 0.0
+	card.old_price = float(listing.item_base_value) if listing.deal_discount_percent > 0.0 else 0.0
 	card.stock = listing.quantity
 	if listing.deal_discount_percent > 0.0:
 		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)

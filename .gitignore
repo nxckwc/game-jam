@@ -5,7 +5,7 @@
 /scene/test/
 
 # Ignore Visual Studio Code settings
-./vscode/
+.vscode/
 
 # Ignore Mac system files
 .DS_Store

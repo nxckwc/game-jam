@@ -1,6 +1,7 @@
 {
     "godotTools.editorPath.godot4": "/Applications/Godot.app",
     "files.exclude": {
-    "**/*.uid": true
+      "**/*.uid": true,
+      "**/*.png.import": true
   }
 }

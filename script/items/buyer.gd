@@ -55,11 +55,11 @@ func on_item_purchased(listing: Listing, _quantity: int, buyer_name: String) -> 
 func _on_purchase_timer_timeout(bot_index: int) -> void:
 	var pending_listing := _pending_listings[bot_index]
 	if pending_listing != null:
-		var purchase_quantity := mini(pending_listing.pending_quantity, pending_listing.quantity)
+		var pending_purchase_quantity := mini(pending_listing.pending_quantity, pending_listing.quantity)
 		_pending_listings[bot_index] = null
 		_clear_pending_purchase(pending_listing)
-		if purchase_quantity > 0:
-			request_purchase(pending_listing, purchase_quantity, _get_buyer_name(bot_index))
+		if pending_purchase_quantity > 0:
+			request_purchase(pending_listing, pending_purchase_quantity, _get_buyer_name(bot_index))
 		_schedule_bot_timer(bot_index, _get_random_warning_time())
 		return
 
