@@ -8,6 +8,7 @@ signal purchase_requested(item: Listing, quantity: int, buyer_name: String)
 @export_range(0.1, 3600.0, 0.1) var base_warning_time: float = 5.0
 @export_range(0.0, 50.0, 0.1) var warning_variation_percent: float = 5.0
 
+var purchase_one_at_a_time: bool = false
 var _listed_listings: Array[Listing] = []
 var _bot_timers: Array[Timer] = []
 var _pending_listings: Array[Listing] = []
@@ -72,7 +73,7 @@ func _on_purchase_timer_timeout(bot_index: int) -> void:
 		return
 
 	var listing: Listing = eligible_listings.pick_random()
-	var purchase_quantity := randi_range(1, listing.quantity)
+	var purchase_quantity := 1 if purchase_one_at_a_time else randi_range(1, listing.quantity)
 	var warning_duration := _get_random_warning_time()
 	_pending_listings[bot_index] = listing
 	listing.pending_buyer_name = _get_buyer_name(bot_index)

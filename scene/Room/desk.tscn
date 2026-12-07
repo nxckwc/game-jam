@@ -106,3 +106,4 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_ads")
 ad_pool = Array[ExtResource("5_8vu8e")]([ExtResource("6_27a6x"), ExtResource("7_qpyso"), ExtResource("8_jkpna"), ExtResource("9_r3r4u"), ExtResource("10_r3r4u"), ExtResource("11_c2vfu"), ExtResource("12_f23hg"), ExtResource("13_mebca"), ExtResource("14_5cc0o"), ExtResource("15_ky2in"), ExtResource("11_7uhgt"), ExtResource("12_askme"), ExtResource("13_askme"), ExtResource("17_tcpsn"), ExtResource("18_jnpsv"), ExtResource("20_q5e33"), ExtResource("21_4r7qc"), ExtResource("22_ofdgt"), ExtResource("23_vlrl2"), ExtResource("24_i76va"), ExtResource("26_y2ork"), ExtResource("27_yr17i"), ExtResource("28_5pn4q"), ExtResource("29_fk6ik"), ExtResource("30_mqohx"), ExtResource("31_r580i"), ExtResource("32_2dylt")])
+first_ad_delay = 10000000000.0

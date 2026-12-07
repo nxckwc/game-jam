@@ -86,7 +86,7 @@ text = "Items you own"
 
 [node name="OwnedHint" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection"]
 layout_mode = 2
-text = "Choose a price to list an item. Base is the amount you paid."
+text = "Choose a price to list one item. Base is the amount you paid."
 
 [node name="OwnedEmptyLabel" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection" unique_name_in_owner = true]
 layout_mode = 2

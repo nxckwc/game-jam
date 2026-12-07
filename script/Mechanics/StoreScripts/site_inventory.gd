@@ -4,6 +4,7 @@ extends Node
 signal item_listed(item: Item)
 signal item_removed(item: Item, buyer_name: String)
 signal item_purchased(item: Listing, quantity: int, buyer_name: String)
+signal item_stock_changed(item: Listing)
 
 @export var item_pool: Array[Item] = []
 @export var restocking_enabled: bool = true

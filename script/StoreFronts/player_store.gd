@@ -32,6 +32,7 @@ func _ready() -> void:
 	inventory.item_listed.connect(_on_item_listed)
 	inventory.item_purchased.connect(_on_item_purchased)
 	inventory.item_removed.connect(_on_item_removed)
+	inventory.item_stock_changed.connect(_on_item_stock_changed)
 
 	var buyer := inventory.get_node_or_null("Buyer") as Buyer
 	if buyer == null:
@@ -120,6 +121,11 @@ func _on_item_purchased(item: Listing, _quantity: int, buyer_name: String) -> vo
 		card.clear_buyer_warning()
 	card.item_price = item.current_price
 	card.stock = item.quantity
+
+func _on_item_stock_changed(item: Listing) -> void:
+	var card := _listed_cards.get(item) as ListingCard
+	if card != null:
+		card.stock = item.quantity
 
 func _on_item_removed(item: Item, _buyer_name: String) -> void:
 	var listing := item as Listing
