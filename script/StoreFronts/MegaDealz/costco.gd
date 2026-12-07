@@ -11,9 +11,6 @@ const TESTIMONIALS := [
 	"\"10/10 would get scammed again.\" - Honest Harry",
 ]
 
-var balance: float:
-	get:
-		return PlayerStats.Money
 var time_left: float = 299.0
 
 var _t := 0.0
@@ -21,7 +18,6 @@ var _viewer_timer := 0.0
 var _testimonial_timer := 0.0
 var _testimonial_index := 0
 
-@onready var balance_label: Label = find_child("BalanceLabel", true, false)
 @onready var site_name: Label = find_child("SiteName", true, false)
 @onready var marquee: Label = find_child("MarqueeLabel", true, false)
 @onready var countdown: Label = find_child("CountdownLabel", true, false)
@@ -30,10 +26,7 @@ var _testimonial_index := 0
 
 func _ready() -> void:
 	super._ready()
-	if not PlayerStats.money_changed.is_connected(_update_balance):
-		PlayerStats.money_changed.connect(_update_balance)
 	marquee.text = MARQUEE_CHUNK.repeat(6)   # two identical halves for a seamless loop
-	_update_balance()
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -70,5 +63,5 @@ func _process(delta: float) -> void:
 		testimonial.text = TESTIMONIALS[_testimonial_index]
 		_testimonial_index = (_testimonial_index + 1) % TESTIMONIALS.size()
 
-func _update_balance() -> void:
-	balance_label.text = String.num(balance)
+func _format_balance(amount: float) -> String:
+	return String.num(amount)

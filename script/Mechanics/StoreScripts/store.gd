@@ -1,14 +1,21 @@
-class_name Store	
+class_name Store
 extends Control
 
 @export var listing_card_scene: PackedScene = preload("res://scene/webpages/listing_card.tscn")
 
 var site_inventory: SiteInventory
+var _balance_label: Label
 var _listing_grid: GridContainer
 var _cards_by_listing: Dictionary = {}
 var _listings_by_card: Dictionary = {}
 
 func _ready() -> void:
+	_balance_label = find_child("BalanceLabel", true, false) as Label
+	if _balance_label != null:
+		if not PlayerStats.money_changed.is_connected(_update_balance):
+			PlayerStats.money_changed.connect(_update_balance)
+		_update_balance()
+
 	site_inventory = find_child("SiteInventory", true, false) as SiteInventory
 	_listing_grid = find_child("ListingGrid", true, false) as GridContainer
 	if site_inventory == null:
@@ -28,6 +35,13 @@ func _ready() -> void:
 	buyer.purchase_warning.connect(_on_purchase_warning)
 	for listing: Listing in site_inventory.get_listed_items():
 		_add_listing_card(listing)
+
+func _update_balance() -> void:
+	if _balance_label != null:
+		_balance_label.text = _format_balance(PlayerStats.Money)
+
+func _format_balance(amount: float) -> String:
+	return "$%.2f" % amount
 
 func _on_item_listed(item: Item) -> void:
 	if item is Listing:
