@@ -27,11 +27,11 @@ func _ready() -> void:
 		return
 	buyer.purchase_warning.connect(_on_purchase_warning)
 	for listing: Listing in site_inventory.get_listed_items():
-		_add_listing_card(listing, site_inventory.get_seller_name(listing))
+		_add_listing_card(listing)
 
-func _on_item_listed(item: Item, seller_name: String) -> void:
+func _on_item_listed(item: Item) -> void:
 	if item is Listing:
-		_add_listing_card(item as Listing, seller_name)
+		_add_listing_card(item as Listing)
 
 func _on_item_removed(item: Item, _buyer_name: String) -> void:
 	var listing := item as Listing
@@ -62,7 +62,7 @@ func _on_purchase_warning(
 	if card != null:
 		card.show_buyer_warning(buyer_name, quantity, countdown)
 
-func _add_listing_card(listing: Listing, seller_name: String) -> void:
+func _add_listing_card(listing: Listing) -> void:
 	var card := _cards_by_listing.get(listing) as ListingCard
 	var is_new_card := card == null
 	if is_new_card:
@@ -79,7 +79,7 @@ func _add_listing_card(listing: Listing, seller_name: String) -> void:
 		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
 	else:
 		card.badge_text = ""
-	card.seller_name = seller_name
+	card.seller_name = "Marketplace"
 	card.description = listing.item_description
 	match listing.item_quality:
 		Item.ItemQuality.MINT:

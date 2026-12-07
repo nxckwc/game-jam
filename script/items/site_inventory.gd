@@ -1,19 +1,18 @@
 class_name SiteInventory
 extends Node
 
-signal item_listed(item: Item, seller_name: String)
+signal item_listed(item: Item)
 signal item_removed(item: Item, buyer_name: String)
 signal item_purchased(item: Listing, quantity: int, buyer_name: String)
-signal listing_result(item: Item, seller_name: String, succeeded: bool)
+signal listing_result(item: Item, succeeded: bool)
 signal removal_result(item: Item, buyer_name: String, succeeded: bool)
 signal purchase_result(item: Listing, quantity: int, buyer_name: String, succeeded: bool)
 
 @export var item_pool: Array[Item] = []
 
 var _inventory: Array[Listing] = []
-var _listing_sellers: Dictionary = {}
-var _listing_item_types: Dictionary = {}
-var _seller_listed_types: Dictionary = {}
+var _listing_sources: Dictionary = {}
+var _listed_item_sources: Array[Item] = []
 var _cached_listings: Dictionary = {}
 var _cached_max_quantities: Dictionary = {}
 var _restocker: Restocker
@@ -24,58 +23,48 @@ func _ready() -> void:
 	_setup_restocker()
 	_on_restock_requested()
 
-func list_random_available_item(seller_name: String) -> bool:
-	var available_items := _get_available_item_types(seller_name)
+func list_random_available_item() -> bool:
+	var available_items := _get_available_item_types()
 
 	if available_items.is_empty():
-		listing_result.emit(null, seller_name, false)
+		listing_result.emit(null, false)
 		return false
 
 	var item_type: Item = available_items.pick_random()
-	var item := _create_listing(item_type, seller_name)
+	var item := _create_listing(item_type)
 	if item == null:
-		listing_result.emit(null, seller_name, false)
+		listing_result.emit(null, false)
 		return false
 
-	var seller_types: Array = _seller_listed_types.get(seller_name, [])
-	seller_types.append(item_type)
-	_seller_listed_types[seller_name] = seller_types
+	_listed_item_sources.append(item_type)
 	_inventory.append(item)
-	_listing_sellers[item] = seller_name
-	_listing_item_types[item] = item_type
-	item_listed.emit(item, seller_name)
-	listing_result.emit(item, seller_name, true)
+	_listing_sources[item] = item_type
+	item_listed.emit(item)
+	listing_result.emit(item, true)
 	return true
 
-func _get_available_item_types(seller_name: String) -> Array[Item]:
-	var seller_types: Array = _seller_listed_types.get(seller_name, [])
+func _get_available_item_types() -> Array[Item]:
 	var available_items: Array[Item] = []
 	for item: Item in item_pool:
 		if item != null \
-		and not _has_item_type(seller_types, item) \
+		and not _has_item_type(_listed_item_sources, item) \
 		and not _has_item_type(available_items, item):
 			available_items.append(item)
 
 	return available_items
 
+# If player buys check this and add it to the invenotry and remove it from the store
 func remove_item(item: Item, buyer_name: String) -> bool:
 	if item == null or not _inventory.has(item):
 		push_warning("Cannot remove an item that is not currently listed.")
 		removal_result.emit(item, buyer_name, false)
 		return false
 
-	var seller_name: String = _listing_sellers[item]
-	var item_type: Item = _listing_item_types[item]
-	var seller_types: Array = _seller_listed_types[seller_name]
-	seller_types.erase(item_type)
-	if seller_types.is_empty():
-		_seller_listed_types.erase(seller_name)
-	else:
-		_seller_listed_types[seller_name] = seller_types
+	var item_type: Item = _listing_sources[item]
+	_listed_item_sources.erase(item_type)
 
 	_inventory.erase(item)
-	_listing_sellers.erase(item)
-	_listing_item_types.erase(item)
+	_listing_sources.erase(item)
 	item_removed.emit(item, buyer_name)
 	removal_result.emit(item, buyer_name, true)
 	return true
@@ -99,9 +88,6 @@ func purchase_item(item: Listing, quantity: int, buyer_name: String = "Player") 
 
 func get_listed_items() -> Array[Listing]:
 	return _inventory.duplicate()
-
-func get_seller_name(item: Item) -> String:
-	return _listing_sellers.get(item, "Marketplace seller")
 
 func _setup_buyer() -> void:
 	_buyer = get_node_or_null("Buyer") as Buyer
@@ -132,21 +118,22 @@ func _setup_restocker() -> void:
 		add_child(_restocker)
 
 func _on_restock_requested() -> void:
-	var available_item_count := _get_available_item_types("Restocker").size()
+	var available_item_count := _get_available_item_types().size()
 	var batch_size := _restocker.get_restock_batch_size(available_item_count)
 	if batch_size == 0:
-		list_random_available_item("Restocker")
+		list_random_available_item()
 		return
 
 	for _index in range(batch_size):
-		if not list_random_available_item("Restocker"):
+		if not list_random_available_item():
 			return
 
 func _on_bot_purchase_requested(item: Listing, quantity: int, buyer_name: String) -> void:
 	purchase_item(item, quantity, buyer_name)
 
-func _create_listing(item_type: Item, seller_name: String) -> Listing:
-	var cache_key := "%s:%d" % [seller_name, item_type.get_instance_id()]
+# Stores a cached listing that allows for the 
+func _create_listing(item_type: Item) -> Listing:
+	var cache_key: int = item_type.get_instance_id()
 	if _cached_listings.has(cache_key):
 		var cached_listing := _cached_listings[cache_key] as Listing
 		cached_listing.quantity = int(_cached_max_quantities[cache_key])

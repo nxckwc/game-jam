@@ -11,7 +11,7 @@ func _ready() -> void:
 
 	var target_listing_count := mini(3, site_inventory.item_pool.size())
 	while site_inventory.get_listed_items().size() < target_listing_count:
-		if not site_inventory.list_random_available_item("Restocker"):
+		if not site_inventory.list_random_available_item():
 			break
 
 	var balance_label := find_child("BalanceLabel", true, false) as Label

@@ -33,7 +33,7 @@ func _start_bots() -> void:
 func request_purchase(item: Listing, quantity: int, buyer_name: String) -> void:
 	purchase_requested.emit(item, quantity, buyer_name)
 
-func on_item_listed(item: Item, _seller_name: String) -> void:
+func on_item_listed(item: Item) -> void:
 	if item is Listing:
 		var listing := item as Listing
 		if not _listed_items.has(listing):
