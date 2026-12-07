@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://4iiwgdbbkfc"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_35200"]
+
+[resource]
+script = ExtResource("1_35200")
+title = "BRO HAS ZERO FINANCIAL FOCUS."
+headline = "YOUR CURRENT INVESTMENTS ARE BORING. LOOK AT THIS!"
+blurb = "Forget your current deals! Forget your responsibilities! Look at this shiny new limited-edition total golden face brush! Only $499.99! Your girlfriend will love it!"
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

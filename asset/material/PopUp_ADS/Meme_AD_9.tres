@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://der6nsjsmgvra"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_pdarq"]
+
+[resource]
+script = ExtResource("1_pdarq")
+title = "ONE OF YOUR DEALS IS SUS."
+headline = "WE SAW THAT TRANSACTION. KINDA SUS, BRO."
+blurb = "Your portfolio has been acting suspicious lately. We recommend ejecting all your bad investments immediately. One of them is definitely the impostor. ADD your bank account e-mail and password here, we will take care of it for you!"
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://ddmhecjyky1cy"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_kh841"]
+
+[resource]
+script = ExtResource("1_kh841")
+title = "NEW E-MAIL FORM YOUR BANK"
+headline = "DONT WORRY WE CAN HELP YOU!"
+blurb = "Hi customer n° 3246873, we've noticed that you are having trouble in managing your money, dont worry we can help you with that, since you are a long time client of ours, by answering to this e-mail you'll get a total free fund manager that will help you to get some extra money! we just need your client code and password with you bank card numbers!"
+bg = Color(0.38367677, 0.94, 0.31019998, 1)
+accent = Color(0.46, 0.1472, 0.1472, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://bfe2f2micnpou"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_s8wcv"]
+
+[resource]
+script = ExtResource("1_s8wcv")
+title = "SOMEONE HAS A CRUSH ON YOU!!!"
+headline = "CLICK TO FIND OUT WHO!"
+blurb = "Someone from your contacts has a secret message for you! Could it be your crush? Your ex? Your boss? There's only one way to find out! Install SECRET LOVE DETECTOR 2000!"
+bg = Color(0.25, 1, 0.9875, 1)
+accent = Color(0.9958342, 0.5592528, 0.6753847, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

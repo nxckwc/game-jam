@@ -5,19 +5,33 @@
 [ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
 [ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/Mechanics/ads/ad_manager.gd" id="4_ads"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
-
-[sub_resource type="Resource" id="Resource_nvq18"]
-script = ExtResource("5_8vu8e")
-metadata/_custom_type_script = "uid://cauctoh7qglyw"
-
-[sub_resource type="Resource" id="Resource_8vu8e"]
-script = ExtResource("5_8vu8e")
-title = "ttt"
-headline = "sdfjakdfHEADLINE"
-blurb = "asdfasdfadf"
-cta = "ddd"
-bg = Color(0.87841105, 0.9180541, 0.9042003, 1)
-metadata/_custom_type_script = "uid://cauctoh7qglyw"
+[ext_resource type="Resource" uid="uid://b5s6fojilnhue" path="res://asset/material/PopUp_ADS/Scam_AD_1.tres" id="6_27a6x"]
+[ext_resource type="Resource" uid="uid://dv51drcl4xx5q" path="res://asset/material/PopUp_ADS/Scam_AD_2.tres" id="7_qpyso"]
+[ext_resource type="Resource" uid="uid://ojheuro12ld4" path="res://asset/material/PopUp_ADS/Scam_AD_3.tres" id="8_jkpna"]
+[ext_resource type="Resource" uid="uid://677so1s4mic0" path="res://asset/material/PopUp_ADS/Scam_AD_4.tres" id="9_r3r4u"]
+[ext_resource type="Resource" uid="uid://pm2xhhxjbuli" path="res://asset/material/PopUp_ADS/Scam_AD_5.tres" id="10_r3r4u"]
+[ext_resource type="Resource" uid="uid://bdcyxa6cchgqi" path="res://asset/material/PopUp_ADS/Meme_AD_1.tres" id="11_7uhgt"]
+[ext_resource type="Resource" uid="uid://c0naqc8so5wmv" path="res://asset/material/PopUp_ADS/Scam_AD_6.tres" id="11_c2vfu"]
+[ext_resource type="Resource" uid="uid://2b7uxk03l8x2" path="res://asset/material/PopUp_ADS/Meme_AD_2.tres" id="12_askme"]
+[ext_resource type="Resource" uid="uid://cjv0ldote1v8o" path="res://asset/material/PopUp_ADS/Scam_AD_7.tres" id="12_f23hg"]
+[ext_resource type="Resource" uid="uid://do4wdvvfmpx88" path="res://asset/material/PopUp_ADS/Meme_AD_3.tres" id="13_askme"]
+[ext_resource type="Resource" uid="uid://de5tu6j56xebs" path="res://asset/material/PopUp_ADS/Scam_AD_8.tres" id="13_mebca"]
+[ext_resource type="Resource" uid="uid://cm1e6rhl8fgju" path="res://asset/material/PopUp_ADS/Scam_AD_9.tres" id="14_5cc0o"]
+[ext_resource type="Resource" uid="uid://ddmhecjyky1cy" path="res://asset/material/PopUp_ADS/Scam_AD_10.tres" id="15_ky2in"]
+[ext_resource type="Resource" uid="uid://bfe2f2micnpou" path="res://asset/material/PopUp_ADS/Meme_AD_4.tres" id="17_tcpsn"]
+[ext_resource type="Resource" uid="uid://c72vgiarh20cy" path="res://asset/material/PopUp_ADS/Meme_AD_5.tres" id="18_jnpsv"]
+[ext_resource type="Resource" uid="uid://3ciw817y2d4y" path="res://asset/material/PopUp_ADS/Meme_AD_6.tres" id="20_q5e33"]
+[ext_resource type="Resource" uid="uid://boqk0uplxl0yn" path="res://asset/material/PopUp_ADS/Meme_AD_7.tres" id="21_4r7qc"]
+[ext_resource type="Resource" uid="uid://b0nnv7m02sovq" path="res://asset/material/PopUp_ADS/Meme_AD_8.tres" id="22_ofdgt"]
+[ext_resource type="Resource" uid="uid://der6nsjsmgvra" path="res://asset/material/PopUp_ADS/Meme_AD_9.tres" id="23_vlrl2"]
+[ext_resource type="Resource" uid="uid://cmehjs7gwciak" path="res://asset/material/PopUp_ADS/Meme_AD_10.tres" id="24_i76va"]
+[ext_resource type="Resource" uid="uid://4iiwgdbbkfc" path="res://asset/material/PopUp_ADS/Meme_AD_11.tres" id="26_y2ork"]
+[ext_resource type="Resource" uid="uid://ca3c3ta2qq5f2" path="res://asset/material/PopUp_ADS/Meme_AD_12.tres" id="27_yr17i"]
+[ext_resource type="Resource" uid="uid://btk34vm15k2fy" path="res://asset/material/PopUp_ADS/Meme_AD_13.tres" id="28_5pn4q"]
+[ext_resource type="Resource" uid="uid://cpo7ag70o5plq" path="res://asset/material/PopUp_ADS/Meme_AD_14.tres" id="29_fk6ik"]
+[ext_resource type="Resource" uid="uid://soxx3dwj3juu" path="res://asset/material/PopUp_ADS/Meme_AD_15.tres" id="30_mqohx"]
+[ext_resource type="Resource" uid="uid://dyssqh5kc7pji" path="res://asset/material/PopUp_ADS/Meme_AD_16.tres" id="31_r580i"]
+[ext_resource type="Resource" uid="uid://o746kfut4iw3" path="res://asset/material/PopUp_ADS/Meme_AD_17.tres" id="32_2dylt"]
 
 [node name="Desk" type="Control" unique_id=1199500482]
 layout_mode = 3
@@ -91,4 +105,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_ads")
-ad_pool = Array[ExtResource("5_8vu8e")]([SubResource("Resource_nvq18"), SubResource("Resource_8vu8e")])
+ad_pool = Array[ExtResource("5_8vu8e")]([ExtResource("6_27a6x"), ExtResource("7_qpyso"), ExtResource("8_jkpna"), ExtResource("9_r3r4u"), ExtResource("10_r3r4u"), ExtResource("11_c2vfu"), ExtResource("12_f23hg"), ExtResource("13_mebca"), ExtResource("14_5cc0o"), ExtResource("15_ky2in"), ExtResource("11_7uhgt"), ExtResource("12_askme"), ExtResource("13_askme"), ExtResource("17_tcpsn"), ExtResource("18_jnpsv"), ExtResource("20_q5e33"), ExtResource("21_4r7qc"), ExtResource("22_ofdgt"), ExtResource("23_vlrl2"), ExtResource("24_i76va"), ExtResource("26_y2ork"), ExtResource("27_yr17i"), ExtResource("28_5pn4q"), ExtResource("29_fk6ik"), ExtResource("30_mqohx"), ExtResource("31_r580i"), ExtResource("32_2dylt")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://dv51drcl4xx5q"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_ep6o6"]
+
+[resource]
+script = ExtResource("1_ep6o6")
+title = "A PRINCE NEEDS YOUR HELP!"
+headline = "You have been selected to receive $5,000,000!"
+blurb = "I am a prince from a very rich country. My money is temporarily stuck. Please send a small transfer fee and I will reward you handsomely. Trust me, brother."
+bg = Color(0.06267965, 0.7209649, 0.98641235, 1)
+accent = Color(0.8784314, 0.07058824, 0.08235294, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

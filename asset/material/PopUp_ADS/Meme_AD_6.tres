@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://3ciw817y2d4y"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_sksly"]
+
+[resource]
+script = ExtResource("1_sksly")
+title = "FIND OUT WHO SHE'S TEXTING!!!"
+headline = "IS SHE REALLY AT HER FRIEND'S HOUSE?"
+blurb = "Track her location, read her messages and discover the truth! 100% undetectable! and dont worry! this is totally not a privacy invasion! We just need her phone number, her password and house adress, add your phone number to get your updates!"
+bg = Color(0.1475, 0.59, 0.5531249, 1)
+accent = Color(1, 0.45999998, 0.8379999, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"

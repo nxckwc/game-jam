@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AdData" format=3 uid="uid://cm1e6rhl8fgju"]
+
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_w3gvj"]
+
+[resource]
+script = ExtResource("1_w3gvj")
+title = "SLOW PC? WE FIX IT!"
+headline = "Do you fell that your PC is slow? download some extra RAM!"
+blurb = "Does your PC feel slow? dont worry we got you! download 128GB of extra RAM for your PC it will feel 400% FASTER! CLICK HERE to download."
+bg = Color(0.28, 0.2618, 0.196, 1)
+accent = Color(0.93, 0.83235, 0.093000025, 1)
+metadata/_custom_type_script = "uid://cauctoh7qglyw"
