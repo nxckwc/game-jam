@@ -15,6 +15,14 @@ func _ready() -> void:
 	buyer.purchase_one_at_a_time = true
 	if not item_purchased.is_connected(_on_listing_purchased):
 		item_purchased.connect(_on_listing_purchased)
+	if not PlayerStats.item_rewarded.is_connected(_on_item_rewarded):
+		PlayerStats.item_rewarded.connect(_on_item_rewarded)
+	for reward in PlayerStats.take_pending_item_rewards():
+		_on_item_rewarded(reward.item, reward.quantity, reward.source)
+
+func _on_item_rewarded(item: Item, quantity: int, _source: StringName) -> void:
+	for i in range(quantity):
+		add_purchased_item(item, 0.0)
 
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
@@ -49,9 +57,14 @@ func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 		push_error("Cannot calculate a player listing price from invalid input.")
 		return -1.0
 
-	var multiplier := 1.0 + adjustment_percent / 100.0
-	return _round_currency(maxf(0.0, item.purchase_price * multiplier))
+	var base_price := item.purchase_price
 
+	if base_price <= 0.0:
+		base_price = float(item.item_base_value)
+
+	var multiplier := 1.0 + adjustment_percent / 100.0
+	return _round_currency(maxf(0.0, base_price * multiplier))
+	
 func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	if item == null or not _owned_items.has(item):
 		push_warning("Cannot list an item that is not in player inventory.")
