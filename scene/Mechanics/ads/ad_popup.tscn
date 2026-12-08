@@ -34,7 +34,7 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 13
 text = "X"
 
-[node name="Body" type="VBoxContainer" parent="Content" unique_id=1010567698]
+[node name="Body" type="BoxContainer" parent="Content" unique_id=1010567698]
 layout_mode = 2
 theme_override_constants/separation = 10
 
