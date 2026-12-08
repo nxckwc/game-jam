@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AdData" format=3 uid="uid://b5s6fojilnhue"]
 
-[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_0ta2u"]
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="1_0ta2u"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_ujmq2"]
 
 [resource]
 script = ExtResource("1_0ta2u")
@@ -8,4 +9,5 @@ title = "GET $11,000 INSTANTLY!!!"
 headline = "NO WORK! NO SKILLS! JUST CLICK!!!"
 blurb = "Blurb: We found a secret money glitch that BANKS HATE! Send us your credit card number to unlock your FREE fortune! ACT NOW!!!"
 bg = Color(0.8954179, 0.8881176, 0.8945963, 1)
+outcome = 2
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

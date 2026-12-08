@@ -17,8 +17,11 @@ const FORMATS := {
 }
 
 signal closed(ad: AdPopup)
-signal bait_clicked(ad: AdPopup)
+## Fired when the player clicks the ad body and its outcome runs (see AdData.apply_outcome).
+## `result` always has a "type" key (an AdData.Outcome value).
+signal outcome_triggered(ad: AdPopup, result: Dictionary)
 
+## From AdData.to_dict(). data.outcome holds this ad's rolled outcome.
 var data: Dictionary = {}
 var format: Format = Format.WIDE
 ## Seconds before the close button works (it shows a countdown meanwhile).
@@ -75,7 +78,7 @@ func _ready() -> void:
 	_apply_format()
 
 	_close_button.pressed.connect(_on_close_pressed)
-	_cta.pressed.connect(func(): bait_clicked.emit(self))
+	_cta.pressed.connect(_on_body_clicked)
 
 	_refresh_close_button()
 	set_process(close_delay > 0.0)
@@ -125,8 +128,23 @@ func appear() -> void:
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
 
 
+func _on_body_clicked() -> void:
+	var rolled: Dictionary = data.get("outcome", {})
+	if _closing or rolled.is_empty():
+		return
+	var result := AdData.apply_outcome(rolled, self, get_parent())
+	outcome_triggered.emit(self, result)
+	if rolled.get("close_on_click", false):
+		close(true)
+
+
 func _on_close_pressed() -> void:
-	if _closing or close_delay > 0.0:
+	close()
+
+
+## Closes the ad with the shrink animation. force = ignore the delayed-close countdown.
+func close(force: bool = false) -> void:
+	if _closing or (close_delay > 0.0 and not force):
 		return
 	_closing = true
 	closed.emit(self)

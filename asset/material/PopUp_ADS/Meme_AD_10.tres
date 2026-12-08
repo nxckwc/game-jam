@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AdData" format=3 uid="uid://cmehjs7gwciak"]
 
-[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/ads/ad_data.gd" id="1_ognsf"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_jkw70"]
+[ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="1_ognsf"]
 
 [resource]
 script = ExtResource("1_ognsf")
@@ -9,4 +10,5 @@ headline = "CAN'T SELL YOUR ITEMS? JUST GET BETTER!"
 blurb = "Still broke? Still losing? Still clicking the wrong button? Buy our exclusive Gamer Mindset course and become the final boss of capitalism."
 bg = Color(0.01666665, 1, 0, 1)
 accent = Color(0.051000003, 0.13090014, 0.85, 1)
+outcome = 2
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
