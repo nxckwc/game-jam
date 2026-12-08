@@ -5,6 +5,7 @@ signal owned_items_changed
 
 var _owned_items: Array[Listing] = []
 
+
 func _ready() -> void:
 	restocking_enabled = false
 	super._ready()
@@ -16,8 +17,10 @@ func _ready() -> void:
 	if not item_purchased.is_connected(_on_listing_purchased):
 		item_purchased.connect(_on_listing_purchased)
 
+
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
+
 
 func grant_item(source_item: Item, quantity: int = 1, unit_purchase_price: float = 0.0) -> bool:
 	if source_item == null \
@@ -41,16 +44,24 @@ func grant_item(source_item: Item, quantity: int = 1, unit_purchase_price: float
 	owned_items_changed.emit()
 	return true
 
+
 func add_purchased_item(source_item: Item, unit_purchase_price: float) -> bool:
 	return grant_item(source_item, 1, unit_purchase_price)
+
 
 func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 	if item == null or not is_finite(adjustment_percent):
 		push_error("Cannot calculate a player listing price from invalid input.")
 		return -1.0
 
+	var base_price := item.purchase_price
+
+	if base_price <= 0.0:
+		base_price = float(item.item_base_value)
+
 	var multiplier := 1.0 + adjustment_percent / 100.0
-	return _round_currency(maxf(0.0, item.purchase_price * multiplier))
+	return _round_currency(maxf(0.0, base_price * multiplier))
+
 
 func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	if item == null or not _owned_items.has(item):
@@ -87,11 +98,13 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	owned_items_changed.emit()
 	return true
 
+
 func _find_matching_listing(item: Item, price: float) -> Listing:
 	for listing: Listing in get_listed_items():
 		if _same_item(listing, item) and is_equal_approx(listing.current_price, price):
 			return listing
 	return null
+
 
 func _on_listing_purchased(item: Listing, quantity: int, buyer_name: String) -> void:
 	if buyer_name == "Player":
@@ -104,9 +117,11 @@ func _on_listing_purchased(item: Listing, quantity: int, buyer_name: String) -> 
 
 	PlayerStats.Money += payout
 
+
 func _can_stack(left: Listing, right: Listing) -> bool:
 	return _same_item(left, right) \
 		and is_equal_approx(left.purchase_price, right.purchase_price)
+
 
 func _same_item(left: Item, right: Item) -> bool:
 	return left.item_name == right.item_name \
@@ -114,6 +129,7 @@ func _same_item(left: Item, right: Item) -> bool:
 		and left.item_texture == right.item_texture \
 		and left.item_category == right.item_category \
 		and left.item_quality == right.item_quality
+
 
 func _round_currency(value: float) -> float:
 	return roundf(value * 100.0) / 100.0

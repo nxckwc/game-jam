@@ -8,4 +8,3 @@ var Money: float = 2000.0:
 			return
 		Money = value
 		money_changed.emit()
-

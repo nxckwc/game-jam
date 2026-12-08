@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AdData" format=3 uid="uid://677so1s4mic0"]
 
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="1_6h7j6"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_8p7c6"]
 
 [resource]
 script = ExtResource("1_6h7j6")

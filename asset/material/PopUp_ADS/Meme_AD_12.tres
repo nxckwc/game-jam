@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="AdData" format=3 uid="uid://ca3c3ta2qq5f2"]
 
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_g7w2d"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="1_idoam"]
 
 [resource]

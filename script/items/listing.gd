@@ -24,7 +24,7 @@ var current_price: float:
 	get:
 		if has_asking_price:
 			return asking_price
-		var market_price := MarketManager.get_price(self)
+		var market_price: float = MarketManager.get_price(self)
 		if market_price < 0:
 			return float(market_price)
 		return market_price * (1.0 - clampf(deal_discount_percent, 0.0, 100.0) / 100.0)
