@@ -3,11 +3,21 @@ extends Control
 
 enum Pattern { SCATTER, CLUSTER, PILE, SPREAD }
 
-@export var ad_scene: PackedScene = preload("res://scene/Mechanics/ads/ad_popup.tscn")
+## Forwarded from every popup, so other systems connect here once instead of to each ad.
+## `result` always has a "type" key (an AdData.Outcome value).
+signal ad_outcome_triggered(result: Dictionary)
+
+const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
+
+## Left empty = DEFAULT_AD_SCENE, loaded in _ready (not preloaded, to avoid a circular load).
+@export var ad_scene: PackedScene
 
 @export_category("Ads")
 ## All possible ads. Click "Add Element" and pick "New AdData" (or drag in a saved .tres).
+## Each AdData sets its own Outcome (bait / reward / scam) and spawn_weight.
 @export var ad_pool: Array[AdData] = []
+## Show "DEBUG: REWARD X" style headlines so special ads stick out. Turn off once they have real art.
+@export var show_debug_labels: bool = true
 
 @export_category("Timing")
 ## Seconds before the very first ad.
@@ -20,13 +30,16 @@ enum Pattern { SCATTER, CLUSTER, PILE, SPREAD }
 @export_range(0.0, 0.9) var interval_jitter: float = 0.35
 ## Delay between ads inside one burst (so they pop in one after another).
 @export var burst_stagger: float = 0.12
+## How often ads respawn. 0 = ads OFF, 1 = normal timing, 2 = twice as often, 0.5 = half as often.
+## Change at runtime with set_spawn_rate_scale() (e.g. from a modifier).
+@export_range(0.0, 5.0, 0.05, "or_greater") var spawn_rate_scale: float = 1.0
 
 @export_category("Limits")
 @export var max_ads: int = 24
+## Most ads a single burst can spawn, whatever the pattern rolls (Cluster 3-5, Pile 4-6, Spread 2-4).
+@export_range(1, 10, 1, "or_greater") var max_ads_per_burst: int = 6
 ## Keep ads this many pixels away from the edge of the screen.
 @export var edge_margin: float = 8.0
-## Extra ads spawned next to an ad when the player clicks its bait button.
-@export var bait_spawn_count: int = 2
 
 @export_category("Format weights")
 ## Relative chance of each ad shape. BIG gets more likely as the game goes on.
@@ -63,6 +76,8 @@ var _countdown := 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	randomize()
+	if ad_scene == null:
+		ad_scene = load(DEFAULT_AD_SCENE) as PackedScene
 	_countdown = first_ad_delay
 	if _valid_ads().is_empty():
 		push_warning("AdManager: ad_pool is empty, no ads will spawn. Add AdData elements in the inspector.")
@@ -74,6 +89,8 @@ func _process(delta: float) -> void:
 	if not running:
 		return
 	_elapsed += delta
+	if spawn_rate_scale <= 0.0:
+		return  # ads are off: the countdown pauses until the scale goes back up
 	_countdown -= delta
 	if _countdown <= 0.0:
 		_countdown = _next_interval()
@@ -82,6 +99,15 @@ func _process(delta: float) -> void:
 
 func stop() -> void:
 	running = false
+
+
+## 0 turns ads off, 1 is normal, higher spawns more often. Safe to call any time.
+func set_spawn_rate_scale(value: float) -> void:
+	var was_off := spawn_rate_scale <= 0.0
+	spawn_rate_scale = maxf(value, 0.0)
+	# Coming back from OFF: don't wait out a full interval before the next ad.
+	if was_off and spawn_rate_scale > 0.0:
+		_countdown = minf(_countdown, _next_interval())
 
 
 ## 0.0 at the start of the game, 1.0 at the end.
@@ -96,7 +122,7 @@ func clear_all() -> void:
 
 func _next_interval() -> float:
 	var base := lerpf(interval_start, interval_end, progress())
-	return base * randf_range(1.0 - interval_jitter, 1.0 + interval_jitter)
+	return base * randf_range(1.0 - interval_jitter, 1.0 + interval_jitter) / maxf(spawn_rate_scale, 0.01)
 
 
 func _pick_pattern() -> Pattern:
@@ -136,11 +162,24 @@ func _pick_format() -> AdPopup.Format:
 	return AdPopup.Format.WIDE
 
 
-## Ignores empty (null) slots in the inspector array.
+## Weighted pick from the ad pool using each AdData's spawn_weight.
+func _pick_ad_data(pool: Array[AdData]) -> AdData:
+	var total := 0.0
+	for entry in pool:
+		total += entry.spawn_weight
+	var roll := randf() * total
+	for entry in pool:
+		roll -= entry.spawn_weight
+		if roll <= 0.0:
+			return entry
+	return pool.back()
+
+
+## Ignores empty (null) slots and ads with spawn_weight 0.
 func _valid_ads() -> Array[AdData]:
 	var result: Array[AdData] = []
 	for entry in ad_pool:
-		if entry != null:
+		if entry != null and entry.spawn_weight > 0.0:
 			result.append(entry)
 	return result
 
@@ -191,7 +230,10 @@ func _random_point() -> Vector2:
 
 
 func _spawn_burst(pattern: Pattern) -> void:
-	for center in _pattern_centers(pattern):
+	var centers := _pattern_centers(pattern)
+	if centers.size() > max_ads_per_burst:
+		centers.resize(max_ads_per_burst)
+	for center in centers:
 		if not running or not is_inside_tree():
 			return
 		if _get_ads().size() >= max_ads:
@@ -206,11 +248,15 @@ func _spawn_ad_at(center: Vector2) -> AdPopup:
 	if pool.is_empty():
 		return null
 	var ad: AdPopup = ad_scene.instantiate()
-	ad.data = pool[randi() % pool.size()].to_dict()
+	ad.data = _pick_ad_data(pool).to_dict()
+	if show_debug_labels:
+		var debug_text := AdData.get_debug_text(ad.data.outcome)
+		if not debug_text.is_empty():
+			ad.data["headline"] = debug_text
 	ad.format = _pick_format()
 	if randf() < delayed_close_chance_end * progress():
 		ad.close_delay = randf_range(1.5, 3.5)
-	ad.bait_clicked.connect(_on_bait_clicked)
+	ad.outcome_triggered.connect(_on_ad_outcome_triggered)
 	ad.modulate.a = 0.0
 	add_child(ad)  # newest child = drawn on top
 	_make_ad_clickable(ad)
@@ -230,7 +276,7 @@ func _spawn_ad_at(center: Vector2) -> AdPopup:
 
 
 ## No visible button: clicking the body of the ad (not the title bar / X) counts as
-## pressing the old CTA button, so whatever the popup does on "bait clicked" still happens.
+## pressing the old CTA button, which runs the ad's outcome (bait, reward, scam...).
 func _make_ad_clickable(ad: AdPopup) -> void:
 	var button := ad.get_node_or_null("Content/Body/CtaButton") as Button
 	if button == null:
@@ -242,10 +288,14 @@ func _make_ad_clickable(ad: AdPopup) -> void:
 			button.pressed.emit())
 
 
-func _on_bait_clicked(ad: AdPopup) -> void:
-	# The player fell for it: more ads right next to the one they clicked.
+func _on_ad_outcome_triggered(_ad: AdPopup, result: Dictionary) -> void:
+	ad_outcome_triggered.emit(result)
+
+
+## Spawns `count` ads around `ad` (used by BAIT ads). Still respects max_ads.
+func spawn_ads_near(ad: AdPopup, count: int) -> void:
 	var center := ad.position + ad.size / 2.0
-	for i in bait_spawn_count:
+	for i in count:
 		if _get_ads().size() >= max_ads:
 			return
 		_spawn_ad_at(center + Vector2(randf_range(-140.0, 140.0), randf_range(-100.0, 100.0)))
