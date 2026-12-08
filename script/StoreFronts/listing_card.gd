@@ -3,6 +3,7 @@ class_name ListingCard
 extends PanelContainer
 
 signal buy_pressed(card: PanelContainer)
+signal resale_price_selected(item: Listing, adjustment_percent: float)
 
 enum Condition { NEW, LIKE_NEW, GOOD, FAIR, POOR }
 const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
@@ -65,6 +66,9 @@ const HOVER_IMAGE_SCALE := Vector2(1.05, 1.05)
 
 var sold := false
 
+var _can_be_purchased := true
+var _is_owned_inventory_item := false
+var _owned_listing: Listing
 var _warning_remaining: float = 0.0
 var _warning_buyer_name: String = ""
 var _warning_quantity: int = 0
@@ -85,9 +89,14 @@ func _ready() -> void:
 	resized.connect(func(): pivot_offset = size / 2.0)
 	_refresh()
 	if not Engine.is_editor_hint():
-		buy_button.pressed.connect(func(): buy_pressed.emit(self))
+		if _can_be_purchased:
+			buy_button.pressed.connect(func(): buy_pressed.emit(self))
+			_start_pulse()
+		else:
+			buy_button.disabled = true
+			if not _is_owned_inventory_item:
+				buy_button.text = "YOUR LISTING"
 		_build_tooltip()
-		_start_pulse()
 
 func _refresh() -> void:
 	# Setters can run before the node is in the tree.
@@ -99,11 +108,76 @@ func _refresh() -> void:
 	old_price_label.visible = old_price > 0.0
 	old_price_label.text = "[s]$%s[/s]" % String.num(old_price)
 	stock_label.visible = stock > 0 and not sold
-	stock_label.text = "LAST ONE!!!" if stock == 1 else "ONLY %d LEFT!" % stock
+	if _is_owned_inventory_item:
+		stock_label.text = "OWNED: %d" % stock
+	else:
+		stock_label.text = "LAST ONE!!!" if stock == 1 else "ONLY %d LEFT!" % stock
 	badge.visible = badge_text != ""
 	badge_label.text = badge_text
 
 # ---- Called by the shop ----
+
+func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary]) -> void:
+	_owned_listing = item
+	_is_owned_inventory_item = true
+	_can_be_purchased = false
+	item_texture = item.item_texture
+	item_name = item.item_name
+	item_price = item.purchase_price
+	stock = item.quantity
+	badge_text = "BASE"
+	seller_name = "Your inventory"
+	description = item.item_description
+	condition = condition_from_quality(item.item_quality)
+
+	var buy_button_node := get_node("Content/BottomRow/BuyButton") as Button
+	buy_button_node.hide()
+	if _pulse != null:
+		_pulse.kill()
+	var tier_grid := GridContainer.new()
+	tier_grid.name = "PriceTiers"
+	tier_grid.columns = 3
+	tier_grid.add_theme_constant_override("h_separation", 4)
+	tier_grid.add_theme_constant_override("v_separation", 4)
+	get_node("Content").add_child(tier_grid)
+
+	for tier: Dictionary in price_tiers:
+		var price_button := Button.new()
+		price_button.text = "%s\n$%s" % [
+			tier.label,
+			String.num(float(tier.price), 2)
+		]
+		price_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		price_button.custom_minimum_size.y = 44.0
+		price_button.pressed.connect(
+			_on_resale_button_pressed.bind(float(tier.adjustment_percent))
+		)
+		tier_grid.add_child(price_button)
+
+func configure_as_player_listing() -> void:
+	_can_be_purchased = false
+	if not is_node_ready():
+		return
+
+	buy_button.disabled = true
+	buy_button.text = "YOUR LISTING"
+	if _pulse != null:
+		_pulse.kill()
+
+func _on_resale_button_pressed(adjustment_percent: float) -> void:
+	resale_price_selected.emit(_owned_listing, adjustment_percent)
+
+static func condition_from_quality(quality: Item.ItemQuality) -> Condition:
+	match quality:
+		Item.ItemQuality.MINT:
+			return Condition.NEW
+		Item.ItemQuality.GOOD:
+			return Condition.GOOD
+		Item.ItemQuality.FAIR:
+			return Condition.FAIR
+		Item.ItemQuality.POOR:
+			return Condition.POOR
+	return Condition.GOOD
 
 func mark_sold() -> void:
 	clear_buyer_warning()
@@ -157,7 +231,7 @@ func shake() -> void:
 
 func _start_pulse() -> void:
 	await get_tree().create_timer(randf() * 0.8).timeout
-	if sold:
+	if sold or not _can_be_purchased:
 		return
 	buy_button.pivot_offset = buy_button.size / 2.0
 	_pulse = create_tween().set_loops()
@@ -229,7 +303,7 @@ func _process(_delta: float) -> void:
 		return
 
 	if not _tip.visible:
-		_tip_warn.visible = stock > 0 and not sold
+		_tip_warn.visible = not _is_owned_inventory_item and stock > 0 and not sold
 		_tip_warn.text = "!!! SELLING FAST !!!"
 		_tip_title.text = item_name
 		_tip_price.text = "$" + String.num(item_price)

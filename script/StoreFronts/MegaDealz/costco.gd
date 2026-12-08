@@ -1,5 +1,5 @@
 class_name Costco
-extends Control
+extends Store
 
 const MARQUEE_CHUNK := "   !!! MEGA CLEARANCE !!!   99% OFF EVERYTHING !!!   NO REFUNDS* !!!   LIMITED TIME ONLY !!!   ACT NOW !!!   YOUR NEIGHBOURS ALREADY BOUGHT !!!   "
 const TESTIMONIALS := [
@@ -11,19 +11,13 @@ const TESTIMONIALS := [
 	"\"10/10 would get scammed again.\" - Honest Harry",
 ]
 
-var balance: float:
-	get:
-		return PlayerStats.Money
 var time_left: float = 299.0
 
 var _t := 0.0
 var _viewer_timer := 0.0
 var _testimonial_timer := 0.0
 var _testimonial_index := 0
-var _stock_timer := 0.0
 
-@onready var balance_label: Label = find_child("BalanceLabel", true, false)
-@onready var grid: GridContainer = find_child("ListingGrid", true, false)
 @onready var site_name: Label = find_child("SiteName", true, false)
 @onready var marquee: Label = find_child("MarqueeLabel", true, false)
 @onready var countdown: Label = find_child("CountdownLabel", true, false)
@@ -31,14 +25,8 @@ var _stock_timer := 0.0
 @onready var testimonial: Label = find_child("TestimonialLabel", true, false)
 
 func _ready() -> void:
-	randomize()
-	if not PlayerStats.money_changed.is_connected(_update_balance):
-		PlayerStats.money_changed.connect(_update_balance)
+	super._ready()
 	marquee.text = MARQUEE_CHUNK.repeat(6)   # two identical halves for a seamless loop
-	_update_balance()
-	for card in grid.get_children():
-		if card.has_signal("buy_pressed"):
-			card.buy_pressed.connect(_on_buy_pressed)
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -75,26 +63,5 @@ func _process(delta: float) -> void:
 		testimonial.text = TESTIMONIALS[_testimonial_index]
 		_testimonial_index = (_testimonial_index + 1) % TESTIMONIALS.size()
 
-	# Fake urgency: stock mysteriously drops.
-	_stock_timer -= delta
-	if _stock_timer <= 0.0:
-		_stock_timer = 4.0
-		var candidates: Array = []
-		for card in grid.get_children():
-			if "stock" in card and not card.sold and card.stock > 1:
-				candidates.append(card)
-		if candidates.size() > 0:
-			var pick = candidates[randi() % candidates.size()]
-			pick.stock -= 1
-
-func _on_buy_pressed(card) -> void:
-	if card.sold:
-		return
-	if not GameManager.try_remove_money(card.item_price):
-		card.shake()
-		return
-	card.mark_sold()
-	_update_balance()
-
-func _update_balance() -> void:
-	balance_label.text = String.num(balance)
+func _format_balance(amount: float) -> String:
+	return String.num(amount)

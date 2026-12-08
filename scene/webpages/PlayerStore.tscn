@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/StoreFronts/player_store.gd" id="1_player_store"]
+
+[sub_resource type="StyleBoxFlat" id="shop_sign"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.19, 0.235, 0.195, 1)
+border_width_bottom = 3
+border_color = Color(0.67, 0.55, 0.34, 1)
+
+[node name="PlayerStore" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_player_store")
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopSign" type="PanelContainer" parent="Page"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("shop_sign")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StoreIdentity" type="VBoxContainer" parent="Page/ShopSign/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/StoreIdentity"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 34
+text = "Your Store"
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/StoreIdentity"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+text = "Your goods, your prices"
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balance"
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_name_in_owner = true]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 28
+text = "$0.00"
+horizontal_alignment = 2
+
+[node name="InventoryScroll" type="ScrollContainer" parent="Page"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Sections" type="VBoxContainer" parent="Page/InventoryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="OwnedSection" type="VBoxContainer" parent="Page/InventoryScroll/Sections"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OwnedTitle" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Items you own"
+
+[node name="OwnedHint" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection"]
+layout_mode = 2
+text = "Choose a price to list one item. Base is the amount you paid."
+
+[node name="OwnedEmptyLabel" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection" unique_name_in_owner = true]
+layout_mode = 2
+text = "Buy items from a store and they will appear here."
+horizontal_alignment = 1
+
+[node name="OwnedGrid" type="GridContainer" parent="Page/InventoryScroll/Sections/OwnedSection" unique_name_in_owner = true]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 4
+
+[node name="ListedSection" type="VBoxContainer" parent="Page/InventoryScroll/Sections"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ListedTitle" type="Label" parent="Page/InventoryScroll/Sections/ListedSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Listed for sale"
+
+[node name="ListedEmptyLabel" type="Label" parent="Page/InventoryScroll/Sections/ListedSection" unique_name_in_owner = true]
+layout_mode = 2
+text = "You have no active listings."
+horizontal_alignment = 1
+
+[node name="ListedGrid" type="GridContainer" parent="Page/InventoryScroll/Sections/ListedSection" unique_name_in_owner = true]
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 4

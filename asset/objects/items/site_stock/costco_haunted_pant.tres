@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Listing" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://script/items/listing.gd" id="1_listing"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_texture"]
+
+[resource]
+script = ExtResource("1_listing")
+item_name = "Pant (haunted)"
+item_description = "Whispers at night. Cheap though."
+item_texture = ExtResource("2_texture")
+item_category = 4
+item_quality = 2
+item_base_value = 777
+quantity = 4
+has_asking_price = true
+asking_price = 7.0
+seller_name = "Ghost Gary"
+base_rotation = 2.5
+display_old_price = 777.0

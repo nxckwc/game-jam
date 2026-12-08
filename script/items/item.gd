@@ -14,6 +14,7 @@ const QUALITY_MULT := {
 @export_category("Item Visuals")
 @export var item_name: String
 @export_multiline var item_description: String
+@export var item_texture: Texture2D
 
 @export_category("Item Stats")
 @export var item_category: ItemCategory = ItemCategory.ALL

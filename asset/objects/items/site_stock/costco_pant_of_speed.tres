@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Listing" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://script/items/listing.gd" id="1_listing"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_texture"]
+
+[resource]
+script = ExtResource("1_listing")
+item_name = "Pant of Speed"
+item_description = "Makes you run 5% faster."
+item_texture = ExtResource("2_texture")
+item_category = 4
+item_quality = 0
+item_base_value = 450
+quantity = 5
+deal_discount_percent = 90.0
+has_asking_price = true
+asking_price = 45.0
+seller_name = "Zippy Zed"
+badge_text = "-90%"
+base_rotation = 1.5
+display_old_price = 450.0
+storefront_condition = 2

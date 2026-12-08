@@ -1,14 +1,21 @@
-class_name Store	
+class_name Store
 extends Control
 
-const LISTING_CARD_SCENE: PackedScene = preload("res://scene/webpages/listing_card.tscn")
+@export var listing_card_scene: PackedScene = preload("res://scene/webpages/listing_card.tscn")
 
 var site_inventory: SiteInventory
+var _balance_label: Label
 var _listing_grid: GridContainer
 var _cards_by_listing: Dictionary = {}
 var _listings_by_card: Dictionary = {}
 
 func _ready() -> void:
+	_balance_label = find_child("BalanceLabel", true, false) as Label
+	if _balance_label != null:
+		if not PlayerStats.money_changed.is_connected(_update_balance):
+			PlayerStats.money_changed.connect(_update_balance)
+		_update_balance()
+
 	site_inventory = find_child("SiteInventory", true, false) as SiteInventory
 	_listing_grid = find_child("ListingGrid", true, false) as GridContainer
 	if site_inventory == null:
@@ -28,6 +35,13 @@ func _ready() -> void:
 	buyer.purchase_warning.connect(_on_purchase_warning)
 	for listing: Listing in site_inventory.get_listed_items():
 		_add_listing_card(listing)
+
+func _update_balance() -> void:
+	if _balance_label != null:
+		_balance_label.text = _format_balance(PlayerStats.Money)
+
+func _format_balance(amount: float) -> String:
+	return "$%.2f" % amount
 
 func _on_item_listed(item: Item) -> void:
 	if item is Listing:
@@ -66,30 +80,37 @@ func _add_listing_card(listing: Listing) -> void:
 	var card := _cards_by_listing.get(listing) as ListingCard
 	var is_new_card := card == null
 	if is_new_card:
-		card = LISTING_CARD_SCENE.instantiate() as ListingCard
+		card = listing_card_scene.instantiate() as ListingCard
 		if card == null:
 			push_error("Store could not instantiate the listing card scene.")
 			return
 
 	card.item_name = listing.item_name
+	card.item_texture = listing.item_texture
 	card.item_price = listing.current_price
-	card.old_price = float(listing.item_base_value) if listing.deal_discount_percent > 0.0 else 0.0
+	card.old_price = listing.display_old_price
+	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
+		card.old_price = float(listing.item_base_value)
 	card.stock = listing.quantity
-	if listing.deal_discount_percent > 0.0:
+	card.badge_text = listing.badge_text
+	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:
 		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
-	else:
-		card.badge_text = ""
-	card.seller_name = "Marketplace"
+	card.base_rotation = listing.base_rotation
+	card.seller_name = listing.seller_name if not listing.seller_name.is_empty() else "Marketplace"
 	card.description = listing.item_description
-	match listing.item_quality:
-		Item.ItemQuality.MINT:
+	match listing.storefront_condition:
+		Listing.StorefrontCondition.NEW:
 			card.condition = ListingCard.Condition.NEW
-		Item.ItemQuality.GOOD:
+		Listing.StorefrontCondition.LIKE_NEW:
+			card.condition = ListingCard.Condition.LIKE_NEW
+		Listing.StorefrontCondition.GOOD:
 			card.condition = ListingCard.Condition.GOOD
-		Item.ItemQuality.FAIR:
+		Listing.StorefrontCondition.FAIR:
 			card.condition = ListingCard.Condition.FAIR
-		Item.ItemQuality.POOR:
+		Listing.StorefrontCondition.POOR:
 			card.condition = ListingCard.Condition.POOR
+		_:
+			card.condition = ListingCard.condition_from_quality(listing.item_quality)
 
 	if is_new_card:
 		card.buy_pressed.connect(_on_buy_pressed)
@@ -110,9 +131,16 @@ func _on_buy_pressed(panel: PanelContainer) -> void:
 		return
 
 	var price := listing.current_price
+	if not is_finite(price) or price < 0.0:
+		push_error("Store cannot sell an item with an invalid price.")
+		card.shake()
+		return
 	if not GameManager.try_remove_money(price):
 		card.shake()
 		return
 	if not site_inventory.purchase_item(listing, 1, "Player"):
 		PlayerStats.Money += price
 		card.shake()
+		return
+	if not PlayerInventory.add_purchased_item(listing, price):
+		push_error("Store could not transfer the purchased item to the player inventory.")

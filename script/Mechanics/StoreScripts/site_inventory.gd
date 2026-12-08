@@ -4,8 +4,10 @@ extends Node
 signal item_listed(item: Item)
 signal item_removed(item: Item, buyer_name: String)
 signal item_purchased(item: Listing, quantity: int, buyer_name: String)
+signal item_stock_changed(item: Listing)
 
 @export var item_pool: Array[Item] = []
+@export var restocking_enabled: bool = true
 
 var _active_listings: Array[Listing] = []
 var _source_item_by_listing: Dictionary = {}
@@ -16,10 +18,15 @@ var _buyer: Buyer
 
 func _ready() -> void:
 	_setup_buyer()
-	_setup_restocker()
-	_on_restock_requested()
+	if restocking_enabled:
+		_setup_restocker()
+		_on_restock_requested()
 
 func list_random_available_item() -> bool:
+	if _restocker == null:
+		push_error("Cannot restock items when restocking is disabled.")
+		return false
+
 	var available_items := _get_available_items()
 	if available_items.is_empty():
 		return false
@@ -32,6 +39,15 @@ func list_random_available_item() -> bool:
 	listing.quantity = _restocker.get_random_restock_quantity()
 	_active_listings.append(listing)
 	_source_item_by_listing[listing] = source_item
+	item_listed.emit(listing)
+	return true
+
+func list_item(listing: Listing) -> bool:
+	if listing == null or listing.quantity < 1 or _active_listings.has(listing):
+		push_warning("Cannot list an invalid or already listed item.")
+		return false
+
+	_active_listings.append(listing)
 	item_listed.emit(listing)
 	return true
 
@@ -102,6 +118,9 @@ func _setup_restocker() -> void:
 		add_child(_restocker)
 
 func _on_restock_requested() -> void:
+	if _restocker == null:
+		return
+
 	var available_item_count := _get_available_items().size()
 	if available_item_count == 0:
 		return

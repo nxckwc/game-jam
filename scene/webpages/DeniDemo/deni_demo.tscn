@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://w0ic7rqjcv67"]
 
-[ext_resource type="Script" uid="uid://cy0yib5lc51t4" path="res://script/StoreFronts/DeniDemo/deni_demo_store.gd" id="1_qscv4"]
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_store"]
 [ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="2_qscv4"]
 [ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="5_item"]
 [ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="5_n1xfw"]
@@ -26,7 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_qscv4")
+script = ExtResource("1_store")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=1736950184]
 script = ExtResource("2_qscv4")
