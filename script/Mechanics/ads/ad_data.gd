@@ -110,9 +110,17 @@ static func apply_outcome(rolled: Dictionary, ad: Control, manager: Node) -> Dic
 			PlayerStats.Money += rolled.amount
 			return {"type": Outcome.MONEY_REWARD, "amount": rolled.amount}
 		Outcome.ITEM_REWARD:
+			var granted := false
 			if rolled.item != null:
-				PlayerStats.reward_item(rolled.item, rolled.quantity, &"ad")
-			return {"type": Outcome.ITEM_REWARD, "item": rolled.item, "quantity": rolled.quantity}
+				granted = PlayerInventory.grant_item(
+					rolled.item,
+					rolled.quantity
+				)
+			return {
+				"type": Outcome.ITEM_REWARD,
+				"item": rolled.item,
+				"quantity": rolled.quantity if granted else 0,
+			}
 		Outcome.SCAM:
 			var take: float = PlayerStats.Money * rolled.percent if rolled.percent > 0.0 else float(rolled.amount)
 			take = minf(take, PlayerStats.Money)
