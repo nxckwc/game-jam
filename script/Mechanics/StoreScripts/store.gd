@@ -28,6 +28,8 @@ func _ready() -> void:
 	site_inventory.item_listed.connect(_on_item_listed)
 	site_inventory.item_removed.connect(_on_item_removed)
 	site_inventory.item_purchased.connect(_on_item_purchased)
+	MarketManager.modifier_started.connect(_on_market_modifier_changed)
+	MarketManager.modifier_ended.connect(_on_market_modifier_changed)
 	var buyer := site_inventory.get_node_or_null("Buyer") as Buyer
 	if buyer == null:
 		push_error("Store requires a Buyer child under SiteInventory.")
@@ -76,6 +78,10 @@ func _on_purchase_warning(
 	if card != null:
 		card.show_buyer_warning(buyer_name, quantity, countdown)
 
+func _on_market_modifier_changed(_id: StringName, _modifier: Modifier) -> void:
+	for listing: Listing in site_inventory.get_listed_items():
+		_add_listing_card(listing)
+
 func _add_listing_card(listing: Listing) -> void:
 	var card := _cards_by_listing.get(listing) as ListingCard
 	var is_new_card := card == null
@@ -90,7 +96,7 @@ func _add_listing_card(listing: Listing) -> void:
 	card.item_price = listing.current_price
 	card.old_price = listing.display_old_price
 	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
-		card.old_price = float(listing.item_base_value)
+		card.old_price = float(MarketManager.get_price(listing))
 	card.stock = listing.quantity
 	card.badge_text = listing.badge_text
 	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:

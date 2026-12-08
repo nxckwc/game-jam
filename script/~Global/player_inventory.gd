@@ -19,24 +19,30 @@ func _ready() -> void:
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
 
-func add_purchased_item(source_item: Item, unit_purchase_price: float) -> bool:
-	if source_item == null or not is_finite(unit_purchase_price) or unit_purchase_price < 0.0:
-		push_error("Player inventory requires a valid item and a non-negative purchase price.")
+func grant_item(source_item: Item, quantity: int = 1, unit_purchase_price: float = 0.0) -> bool:
+	if source_item == null \
+	or quantity < 1 \
+	or not is_finite(unit_purchase_price) \
+	or unit_purchase_price < 0.0:
+		push_error("Player inventory requires a valid item, positive quantity, and non-negative unit price.")
 		return false
 
 	var owned_item := Listing.from_item(source_item)
 	owned_item.purchase_price = _round_currency(unit_purchase_price)
-	owned_item.quantity = 1
+	owned_item.quantity = quantity
 
 	for existing_item: Listing in _owned_items:
 		if _can_stack(existing_item, owned_item):
-			existing_item.quantity += 1
+			existing_item.quantity += quantity
 			owned_items_changed.emit()
 			return true
 
 	_owned_items.append(owned_item)
 	owned_items_changed.emit()
 	return true
+
+func add_purchased_item(source_item: Item, unit_purchase_price: float) -> bool:
+	return grant_item(source_item, 1, unit_purchase_price)
 
 func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 	if item == null or not is_finite(adjustment_percent):

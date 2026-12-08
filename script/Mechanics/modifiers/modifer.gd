@@ -13,3 +13,11 @@ extends Resource
 @export_category("Modifier Price Range")
 @export var min_value_modifier: float = 1
 @export var max_value_modifier: float = 1.5
+
+var _active_price_multiplier: float = 1.0
+
+func begin_effect() -> void:
+	_active_price_multiplier = randf_range(min_value_modifier, max_value_modifier)
+
+func apply(_item: Item, current_price: float) -> float:
+	return current_price * _active_price_multiplier

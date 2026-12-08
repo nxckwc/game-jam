@@ -29,15 +29,19 @@ func _on_reroll_timer_timeout() -> void:
 
 # Price calculation functions ---------------------------------------------------------------
 
-func get_price(_item: Item) -> int:
-	var price: float = _item.item_base_value * Item.QUALITY_MULT[_item.item_quality]
+func get_price(item: Item) -> int:
+	if item == null:
+		push_error("Cannot calculate a price for a null item.")
+		return -1
+
+	var price: float = item.item_base_value * Item.QUALITY_MULT[item.item_quality]
 	for modifier: Modifier in _active_modifiers.values():
 		if modifier.modifier_category == Item.ItemCategory.ALL \
-		or modifier.modifier_category == _item.item_category:
-			price *= randf_range(
-				modifier.min_value_modifier,
-				modifier.max_value_modifier
-			)
+		or modifier.modifier_category == item.item_category:
+			price = modifier.apply(item, price)
+			if not is_finite(price) or price < 0.0:
+				push_error("Modifier '%s' returned an invalid item price." % modifier.modifier_name)
+				return -1
 	return roundi(price)
 
 # Modifer management functions ---------------------------------------------------------------
@@ -63,6 +67,7 @@ func add_random_modifier() -> void:
 func add_modifier(id: StringName, modifier: Modifier) -> void:
 	if _active_modifiers.has(id) or _active_modifiers.values().has(modifier):
 		return
+	modifier.begin_effect()
 	_active_modifiers[id] = modifier
 
 	# Create a timer for the modifier duration with a slight random variation to avoid all modifiers expiring always at the same time
