@@ -1,3 +1,4 @@
+class_name MarketManagerService
 extends Node
 
 signal modifier_started(id: StringName, modifier: Modifier)

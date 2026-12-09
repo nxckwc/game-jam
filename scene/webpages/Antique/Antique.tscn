@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ce2265an55ebr"]
 
 [ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_shop"]
-[ext_resource type="PackedScene" path="res://scene/webpages/Antique/antique_card.tscn" id="2_card"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_inventory"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/buyer.gd" id="4_buyer"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/restocker.gd" id="5_restocker"]
-[ext_resource type="Script" path="res://script/items/item.gd" id="6_item"]
+[ext_resource type="PackedScene" uid="uid://dcqfyf01qtfl8" path="res://scene/webpages/Antique/antique_card.tscn" id="2_card"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_inventory"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="4_buyer"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="5_restocker"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_jewellers_balance.tres" id="7_balance"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_apothecary_jar.tres" id="8_jar"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_travelling_clock.tres" id="9_clock"]
@@ -36,14 +36,14 @@ theme_override_styles/panel = SubResource("Paper")
 script = ExtResource("1_shop")
 listing_card_scene = ExtResource("2_card")
 
-[node name="SiteInventory" type="Node" parent="."]
+[node name="SiteInventory" type="Node" parent="." unique_id=2111386140]
 script = ExtResource("3_inventory")
 item_pool = Array[ExtResource("6_item")]([ExtResource("7_balance"), ExtResource("8_jar"), ExtResource("9_clock")])
 
-[node name="Buyer" type="Node" parent="SiteInventory"]
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=348283580]
 script = ExtResource("4_buyer")
 
-[node name="Restocker" type="Node" parent="SiteInventory"]
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=266115806]
 script = ExtResource("5_restocker")
 
 [node name="Page" type="VBoxContainer" parent="." unique_id=489989063]

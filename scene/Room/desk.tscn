@@ -32,6 +32,7 @@
 [ext_resource type="Resource" uid="uid://soxx3dwj3juu" path="res://asset/material/PopUp_ADS/Meme_AD_15.tres" id="30_mqohx"]
 [ext_resource type="Resource" uid="uid://dyssqh5kc7pji" path="res://asset/material/PopUp_ADS/Meme_AD_16.tres" id="31_r580i"]
 [ext_resource type="Resource" uid="uid://o746kfut4iw3" path="res://asset/material/PopUp_ADS/Meme_AD_17.tres" id="32_2dylt"]
+[ext_resource type="PackedScene" uid="uid://dxmsphainufbh" path="res://scene/UI/GameHUD.tscn" id="33_hud"]
 
 [node name="Desk" type="Control" unique_id=1199500482]
 layout_mode = 3
@@ -78,6 +79,49 @@ visible = false
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+
+[node name="TabletViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="TabletViewport" type="SubViewport" parent="TabletViewportContainer" unique_id=2042286596]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1280, 720)
+
+[node name="QuotaTabletScreen" type="Control" parent="TabletViewportContainer/TabletViewport" unique_id=744679916]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 0.1766
+anchor_top = 0.5014
+anchor_right = 0.3235
+anchor_bottom = 0.6586
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameHUD" parent="TabletViewportContainer/TabletViewport/QuotaTabletScreen" unique_id=893877458 instance=ExtResource("33_hud")]
+z_index = 10
+layout_mode = 1
+
+[node name="TabletFocusButton" type="Button" parent="." unique_id=1061481137]
+z_index = 11
+layout_mode = 1
+focus_mode = 0
+anchors_preset = -1
+anchor_left = 0.1766
+anchor_top = 0.5014
+anchor_right = 0.3235
+anchor_bottom = 0.6586
+tooltip_text = "Open quota tablet"
+mouse_default_cursor_shape = 2
+flat = true
 
 [node name="PageViewport" type="SubViewport" parent="." unique_id=273215385]
 disable_3d = true
