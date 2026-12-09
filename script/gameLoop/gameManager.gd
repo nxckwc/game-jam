@@ -2,18 +2,17 @@ class_name GameManager
 extends Node
 
 signal game_over
+signal game_won
 signal quota_changed
 signal mini_quota_changed
 
 @export var game_duration: float = 60.0 * 12 # 12 minutes in seconds (length of the game)
 @export var mini_quota_settings: MiniQuotaSettings = MiniQuotaSettings.new()
 var timer: Timer
-var quota_timer: Timer
 var mini_quota_spawn_timer: Timer
 var mini_quota_timer: Timer
 @onready var market_manager: MarketManagerService = get_node_or_null("MarketManager") as MarketManagerService
 var current_quota_target: float = 0.0
-var completed_quota_count: int = 0
 var current_mini_quota_amount: float = 0.0
 var current_mini_quota_deadline_seconds: float = 0.0
 var completed_mini_quota_count: int = 0
@@ -30,16 +29,16 @@ func _ready() -> void:
 	if timer == null:
 		return
 
-	timer.wait_time = game_duration
-	timer.start()
+	if not is_finite(game_duration) or game_duration <= 0.0:
+		push_error("Game duration must be finite and positive.")
+		return
 	if mini_quota_settings == null or not mini_quota_settings.validate():
 		return
 
-	quota_timer = Timer.new()
-	quota_timer.one_shot = true
-	quota_timer.timeout.connect(_on_quota_period_timeout)
-	add_child(quota_timer)
-	_start_next_quota()
+	current_quota_target = mini_quota_settings.roll_balance_target()
+	quota_changed.emit()
+	timer.wait_time = game_duration
+	timer.start()
 
 	mini_quota_spawn_timer = Timer.new()
 	mini_quota_spawn_timer.one_shot = true
@@ -75,21 +74,6 @@ func pay_current_mini_quota() -> bool:
 	_schedule_next_mini_quota()
 	return true
 
-func _on_quota_period_timeout() -> void:
-	if is_game_over:
-		return
-	if PlayerStats.Money < current_quota_target:
-		_end_game("Quota not met. Required $%.2f, had $%.2f." % [current_quota_target, PlayerStats.Money])
-		return
-
-	completed_quota_count += 1
-	_start_next_quota()
-
-func _start_next_quota() -> void:
-	current_quota_target = mini_quota_settings.roll_balance_target()
-	quota_timer.start(mini_quota_settings.roll_duration_seconds())
-	quota_changed.emit()
-
 func _schedule_next_mini_quota() -> void:
 	if is_game_over:
 		return
@@ -120,23 +104,31 @@ func _on_mini_quota_timeout() -> void:
 		)
 
 func _on_timer_timeout() -> void:
-	_end_game("Time's up.")
+	if PlayerStats.Money >= current_quota_target:
+		_end_game("Final quota met.", true)
+	else:
+		_end_game(
+			"Final quota not met. Required $%.2f, had $%.2f."
+			% [current_quota_target, PlayerStats.Money]
+		)
 
-func _end_game(reason: String) -> void:
+func _end_game(reason: String, successful: bool = false) -> void:
 	if is_game_over:
 		return
 	is_game_over = true
 	if timer != null:
 		timer.stop()
-	if quota_timer != null:
-		quota_timer.stop()
 	if mini_quota_spawn_timer != null:
 		mini_quota_spawn_timer.stop()
 	if mini_quota_timer != null:
 		mini_quota_timer.stop()
 	if self != GameManagerScene:
-		GameManagerScene._end_game(reason)
+		GameManagerScene._end_game(reason, successful)
 		return
 	emit_signal("game_over")
-	print("Game Over! " + reason)
+	if successful:
+		game_won.emit()
+		print("Game Won! " + reason)
+	else:
+		print("Game Over! " + reason)
 	

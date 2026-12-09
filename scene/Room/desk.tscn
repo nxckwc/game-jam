@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bwxqpmrfuxgng"]
 
-[ext_resource type="Texture2D" uid="uid://ca2nawkchotmk" path="res://asset/game/environment/Main scene.png" id="1_room"]
+[ext_resource type="Texture2D" uid="uid://560wgsr1ni80" path="res://asset/game/Backgrounds/pc_coloured.png" id="2_e4o10"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://ckh641ui485ow" path="res://asset/game/Backgrounds/backgroundSheet.png" id="3_et061"]
 [ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
 [ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/Mechanics/ads/ad_manager.gd" id="4_ads"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
@@ -34,6 +35,120 @@
 [ext_resource type="Resource" uid="uid://o746kfut4iw3" path="res://asset/material/PopUp_ADS/Meme_AD_17.tres" id="32_2dylt"]
 [ext_resource type="PackedScene" uid="uid://dxmsphainufbh" path="res://scene/UI/GameHUD.tscn" id="33_hud"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvu6v"]
+atlas = ExtResource("3_et061")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdvsa"]
+atlas = ExtResource("3_et061")
+region = Rect2(1280, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r16e"]
+atlas = ExtResource("3_et061")
+region = Rect2(2560, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5pil"]
+atlas = ExtResource("3_et061")
+region = Rect2(3840, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6urs"]
+atlas = ExtResource("3_et061")
+region = Rect2(0, 720, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb4hd"]
+atlas = ExtResource("3_et061")
+region = Rect2(1280, 720, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiten"]
+atlas = ExtResource("3_et061")
+region = Rect2(2560, 720, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04t2q"]
+atlas = ExtResource("3_et061")
+region = Rect2(3840, 720, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sq0o"]
+atlas = ExtResource("3_et061")
+region = Rect2(0, 1440, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7va"]
+atlas = ExtResource("3_et061")
+region = Rect2(1280, 1440, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj057"]
+atlas = ExtResource("3_et061")
+region = Rect2(2560, 1440, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv61g"]
+atlas = ExtResource("3_et061")
+region = Rect2(3840, 1440, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koctm"]
+atlas = ExtResource("3_et061")
+region = Rect2(0, 2160, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntgvv"]
+atlas = ExtResource("3_et061")
+region = Rect2(1280, 2160, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2ewr"]
+atlas = ExtResource("3_et061")
+region = Rect2(2560, 2160, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nd2jy"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvu6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdvsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r16e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5pil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6urs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb4hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiten")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04t2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sq0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml7va")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj057")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv61g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_koctm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntgvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2ewr")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
 [node name="Desk" type="Control" unique_id=1199500482]
 layout_mode = 3
 anchors_preset = 15
@@ -59,7 +174,7 @@ ratio = 1.7777778
 [node name="Artwork" type="TextureRect" parent="Room" unique_id=1630046912]
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_room")
+texture = ExtResource("2_e4o10")
 expand_mode = 1
 
 [node name="Monitor" type="TextureButton" parent="Room/Artwork" unique_id=953683142]
@@ -74,34 +189,42 @@ mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Room/Artwork" unique_id=1804371370]
+position = Vector2(640, 360)
+sprite_frames = SubResource("SpriteFrames_nd2jy")
+animation = &"Idle"
+autoplay = &"Idle"
+
 [node name="OpenSite" type="Control" parent="." unique_id=1270807160]
 visible = false
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="TabletViewportContainer" type="SubViewportContainer" parent="."]
+[node name="TabletViewportContainer" type="SubViewportContainer" parent="." unique_id=1586409761]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-stretch = true
-
-[node name="TabletViewport" type="SubViewport" parent="TabletViewportContainer" unique_id=2042286596]
-disable_3d = true
-transparent_bg = true
-size = Vector2i(1280, 720)
-
-[node name="QuotaTabletScreen" type="Control" parent="TabletViewportContainer/TabletViewport" unique_id=744679916]
-layout_mode = 3
 anchors_preset = -1
 anchor_left = 0.1766
 anchor_top = 0.5014
 anchor_right = 0.3235
 anchor_bottom = 0.6586
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+stretch = true
+
+[node name="TabletViewport" type="SubViewport" parent="TabletViewportContainer" unique_id=2042286596]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(188, 113)
+render_target_update_mode = 4
+
+[node name="QuotaTabletScreen" type="Control" parent="TabletViewportContainer/TabletViewport" unique_id=744679916]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -109,19 +232,6 @@ mouse_filter = 2
 [node name="GameHUD" parent="TabletViewportContainer/TabletViewport/QuotaTabletScreen" unique_id=893877458 instance=ExtResource("33_hud")]
 z_index = 10
 layout_mode = 1
-
-[node name="TabletFocusButton" type="Button" parent="." unique_id=1061481137]
-z_index = 11
-layout_mode = 1
-focus_mode = 0
-anchors_preset = -1
-anchor_left = 0.1766
-anchor_top = 0.5014
-anchor_right = 0.3235
-anchor_bottom = 0.6586
-tooltip_text = "Open quota tablet"
-mouse_default_cursor_shape = 2
-flat = true
 
 [node name="PageViewport" type="SubViewport" parent="." unique_id=273215385]
 disable_3d = true
