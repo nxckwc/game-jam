@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://wfr36amn4fb3"]
+
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_8snuf"]
+[ext_resource type="Texture2D" uid="uid://c5ym6wn4t62so" path="res://asset/UI/UI Websites/tune house background.png" id="2_d5bep"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_8b6du"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="4_m7mnk"]
+[ext_resource type="Resource" uid="uid://2rg28sa4h8oq" path="res://asset/objects/items/Tune House/TH test 1.tres" id="5_bb63g"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="6_d5bep"]
+[ext_resource type="Resource" uid="uid://cojhh4yb3ij3" path="res://asset/objects/items/Tune House/TH test 2.tres" id="7_0schy"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="7_nderr"]
+[ext_resource type="Resource" uid="uid://bc2evs0bb3im7" path="res://asset/objects/items/Tune House/TH test 3.tres" id="8_8ly3w"]
+[ext_resource type="Resource" uid="uid://bbm1okdprv1wg" path="res://asset/objects/items/Tune House/TH test 4.tres" id="9_1wkxp"]
+[ext_resource type="Resource" uid="uid://be0r4c0pcy0kv" path="res://asset/objects/items/Tune House/TH test 5.tres" id="10_bwyol"]
+[ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_d5bep"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ly3w"]
+content_margin_left = 36.0
+content_margin_top = 14.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+bg_color = Color(0.83137256, 0.38431373, 0.27450982, 1)
+border_width_bottom = 3
+border_color = Color(0.67, 0.55, 0.34, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_1wkxp"]
+font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_l1f8f"]
+font = ExtResource("12_d5bep")
+font_size = 70
+
+[node name="TuneHouse" type="Control" unique_id=572802226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8snuf")
+metadata/_custom_type_script = "uid://gu1jwnxkxfj0"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=191207858]
+layout_mode = 0
+offset_top = 83.0
+offset_right = 1280.0
+offset_bottom = 723.0
+texture = ExtResource("2_d5bep")
+
+[node name="SiteInventory" type="Node" parent="." unique_id=835410316]
+script = ExtResource("3_8b6du")
+item_pool = Array[ExtResource("4_m7mnk")]([ExtResource("5_bb63g"), ExtResource("7_0schy"), ExtResource("8_8ly3w"), ExtResource("9_1wkxp"), ExtResource("10_bwyol")])
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=61333650]
+script = ExtResource("6_d5bep")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=928748939]
+script = ExtResource("7_nderr")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=2006540734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=449291120]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ly3w")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1867727156]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1599296407]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=377662480]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("SystemFont_1wkxp")
+theme_override_font_sizes/font_size = 40
+text = "Tune House"
+label_settings = SubResource("LabelSettings_l1f8f")
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=636404922]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1716673925]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=44207010]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balance"
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=828332330]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("SystemFont_1wkxp")
+theme_override_font_sizes/font_size = 28
+text = "$999.00"
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=258049539]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=296298643]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1906629454]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=192419175]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27, 0.23, 0.18, 1)
+theme_override_fonts/font = SubResource("SystemFont_1wkxp")
+theme_override_font_sizes/font_size = 28
+text = "Placeholder"
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=1589768228]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 4

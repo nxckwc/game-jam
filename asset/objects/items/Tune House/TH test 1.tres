@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://2rg28sa4h8oq"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_qphm8"]
+
+[resource]
+script = ExtResource("1_qphm8")
+item_name = "TH test 1"
+item_base_value = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"
