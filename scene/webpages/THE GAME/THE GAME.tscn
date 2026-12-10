@@ -117,6 +117,7 @@ text = "$999.00"
 horizontal_alignment = 2
 
 [node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=97565376]
+custom_minimum_size = Vector2(0, 1000)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
@@ -134,6 +135,7 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=2044662408]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.27, 0.23, 0.18, 1)
 theme_override_fonts/font = SubResource("SystemFont_6tr8y")
@@ -144,4 +146,4 @@ text = "Placeholder"
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 24
-columns = 3
+columns = 4

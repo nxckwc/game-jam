@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scene/webpages/PlayerStore.tscn" id="5_player_store"]
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
 [ext_resource type="PackedScene" uid="uid://csh1fkorfnprn" path="res://scene/webpages/THE GAME/THE GAME.tscn" id="9_fq0v7"]
+[ext_resource type="PackedScene" uid="uid://bxjmi1drmuhuc" path="res://scene/webpages/Tune House/listing_card_tune_house.tscn" id="10_85vho"]
+[ext_resource type="PackedScene" uid="uid://itj0fkxdtc64" path="res://scene/webpages/THE GAME/listing_card_the_game.tscn" id="11_ptj2j"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -126,6 +128,7 @@ metadata/_tab_name = "Tune House"
 
 [node name="TuneHouse" parent="Tune House" unique_id=572802226 instance=ExtResource("8_guayb")]
 layout_mode = 1
+listing_card_scene = ExtResource("10_85vho")
 
 [node name="TheGame" type="TabBar" parent="." unique_id=1003972104]
 visible = false
@@ -135,6 +138,7 @@ metadata/_tab_name = "THE GAME"
 
 [node name="TheGame" parent="TheGame" unique_id=214319563 instance=ExtResource("9_fq0v7")]
 layout_mode = 0
+listing_card_scene = ExtResource("11_ptj2j")
 
 [node name="TabBar3" type="TabBar" parent="." unique_id=536439736]
 visible = false

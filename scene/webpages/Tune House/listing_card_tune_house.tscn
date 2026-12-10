@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bxjmi1drmuhuc"]
+
+[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="1_3mesd"]
+[ext_resource type="Theme" uid="uid://bnphcx51tsul3" path="res://asset/material/theme/Tune_House_card theme.tres" id="1_crex8"]
+
+[node name="ListingCard" type="PanelContainer" unique_id=2087918406]
+custom_minimum_size = Vector2(200, 0)
+pivot_offset = Vector2(100, 142.5)
+size_flags_horizontal = 3
+theme = ExtResource("1_crex8")
+theme_type_variation = &"ListingPanel"
+script = ExtResource("1_3mesd")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1500000001]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ItemButton" type="Button" parent="Content" unique_id=2138604893]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_type_variation = &"ListingImage"
+icon_alignment = 1
+expand_icon = true
+
+[node name="ItemName" type="Label" parent="Content" unique_id=847999488]
+layout_mode = 2
+theme_type_variation = &"ListingTitle"
+text = "Item"
+text_overrun_behavior = 3
+
+[node name="InfoRow" type="HBoxContainer" parent="Content" unique_id=453156838]
+layout_mode = 2
+
+[node name="OldPrice" type="RichTextLabel" parent="Content/InfoRow" unique_id=1379305665]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"ListingOldPrice"
+bbcode_enabled = true
+text = "[s]$0.0[/s]"
+fit_content = true
+scroll_active = false
+
+[node name="StockLabel" type="Label" parent="Content/InfoRow" unique_id=838019873]
+visible = false
+layout_mode = 2
+theme_type_variation = &"ListingStock"
+text = "ONLY 0 LEFT!"
+horizontal_alignment = 2
+
+[node name="BuyerWarning" type="VBoxContainer" parent="Content" unique_id=1967640503]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="WarningLabel" type="Label" parent="Content/BuyerWarning" unique_id=1774587859]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Buyer will purchase soon"
+text_overrun_behavior = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Content/BuyerWarning" unique_id=1616058592]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="BottomRow" type="HBoxContainer" parent="Content" unique_id=2104192740]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PriceTag" type="PanelContainer" parent="Content/BottomRow" unique_id=1524915550]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ListingPriceTag"
+
+[node name="ItemPrice" type="Label" parent="Content/BottomRow/PriceTag" unique_id=45075849]
+layout_mode = 2
+theme_type_variation = &"ListingPrice"
+text = "$0.0"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="Content/BottomRow" unique_id=1792788395]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_type_variation = &"ListingBuyButton"
+text = "Buy"
+
+[node name="Overlay" type="Control" parent="." unique_id=1088172977]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" type="PanelContainer" parent="Overlay" unique_id=2023567368]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = -14.0
+offset_right = 6.0
+offset_bottom = 30.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"ListingBadge"
+
+[node name="BadgeLabel" type="Label" parent="Overlay/Badge" unique_id=231439031]
+layout_mode = 2
+theme_type_variation = &"ListingBadgeText"
+horizontal_alignment = 1
+vertical_alignment = 1
