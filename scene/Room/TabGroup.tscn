@@ -5,14 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/game/Websites/GenericWebIcon.png" id="1_n605t"]
 [ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/webpages/MegaDealz/Costco.tscn" id="2_aabq7"]
 [ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
-[ext_resource type="PackedScene" uid="uid://w0ic7rqjcv67" path="res://scene/webpages/DeniDemo/deni_demo.tscn" id="4_6t4oj"]
 [ext_resource type="Texture2D" uid="uid://c0mkse2whl5iv" path="res://asset/UI/UI Websites/tune logo.png" id="4_yq0yh"]
 [ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
 [ext_resource type="PackedScene" path="res://scene/webpages/PlayerStore.tscn" id="5_player_store"]
+[ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
 [ext_resource type="PackedScene" uid="uid://csh1fkorfnprn" path="res://scene/webpages/THE GAME/THE GAME.tscn" id="9_fq0v7"]
 [ext_resource type="PackedScene" uid="uid://bxjmi1drmuhuc" path="res://scene/webpages/Tune House/listing_card_tune_house.tscn" id="10_85vho"]
 [ext_resource type="PackedScene" uid="uid://itj0fkxdtc64" path="res://scene/webpages/THE GAME/listing_card_the_game.tscn" id="11_ptj2j"]
+[ext_resource type="PackedScene" uid="uid://c016yqgc7m3qd" path="res://scene/webpages/Hello Style/HelloStyle.tscn" id="13_f85d0"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -84,6 +85,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("browser_tabs")
 current_tab = 0
+tab_0/title = "Your Store"
 tab_0/icon = ExtResource("1_n605t")
 tab_1/title = "Morrow & Finch"
 tab_1/icon = ExtResource("1_03vhr")
@@ -92,14 +94,14 @@ tab_2/icon = ExtResource("2_n605t")
 tab_3/icon = ExtResource("4_yq0yh")
 tab_4/title = "THE GAME"
 tab_4/icon = ExtResource("5_gdnx3")
-tab_5/title = "Your Store"
-tab_5/icon = ExtResource("1_n605t")
+tab_5/icon = ExtResource("6_hke3p")
 
-[node name="Deni\'s Demo" type="TabBar" parent="." unique_id=1941722831]
+[node name="TabBar3" type="TabBar" parent="." unique_id=536439736]
 layout_mode = 2
 metadata/_tab_index = 0
+metadata/_tab_name = "Your Store"
 
-[node name="Deni\'s Demo" parent="Deni\'s Demo" unique_id=320194901 instance=ExtResource("4_6t4oj")]
+[node name="Your Store" parent="TabBar3" unique_id=1464533599 instance=ExtResource("5_player_store")]
 layout_mode = 1
 
 [node name="TabBar" type="TabBar" parent="." unique_id=432482786]
@@ -140,11 +142,15 @@ metadata/_tab_name = "THE GAME"
 layout_mode = 0
 listing_card_scene = ExtResource("11_ptj2j")
 
-[node name="TabBar3" type="TabBar" parent="." unique_id=536439736]
+[node name="Hello Style" type="TabBar" parent="." unique_id=470457233]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
-metadata/_tab_name = "Your Store"
 
-[node name="Your Store" parent="TabBar3" unique_id=1464533599 instance=ExtResource("5_player_store")]
-layout_mode = 1
+[node name="Hello Style" parent="Hello Style" unique_id=1838291250 instance=ExtResource("13_f85d0")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1

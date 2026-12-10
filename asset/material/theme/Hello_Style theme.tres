@@ -1,0 +1,67 @@
+[gd_resource type="Theme" format=3 uid="uid://brv67op8ncb5l"]
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.7330615, 0.67063516, 0.6377105, 1)
+
+[sub_resource type="StyleBoxFlat" id="button"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.69411767, 0.28627452, 0.22352941, 1)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9811445, 0.9402317, 0.79143745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.46, 0.36, 0.24, 1)
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+ListingBadge/base_type = &"PanelContainer"
+ListingBadgeText/base_type = &"Label"
+ListingBadgeText/colors/font_color = Color(0.08155557, 0.0860556, 0.077528946, 1)
+ListingBuyButton/base_type = &"Button"
+ListingBuyButton/colors/font_color = Color(0.11764706, 0.13333334, 0.12941177, 1)
+ListingBuyButton/styles/hover = SubResource("hover")
+ListingBuyButton/styles/normal = SubResource("button")
+ListingBuyButton/styles/pressed = SubResource("button")
+ListingHoverDescription/base_type = &"ListingHoverMeta"
+ListingHoverDescription/font_sizes/font_size = 14
+ListingHoverMeta/base_type = &"Label"
+ListingHoverMeta/colors/font_color = Color(0, 0, 0, 1)
+ListingHoverMeta/font_sizes/font_size = 15
+ListingHoverPanel/base_type = &"ListingPanel"
+ListingHoverPrice/base_type = &"ListingPrice"
+ListingHoverRows/base_type = &"VBoxContainer"
+ListingHoverRows/constants/separation = 4
+ListingHoverTitle/base_type = &"ListingTitle"
+ListingHoverWarning/base_type = &"ListingStock"
+ListingHoverWarning/font_sizes/font_size = 15
+ListingImage/base_type = &"Button"
+ListingImage/styles/normal = SubResource("panel")
+ListingOldPrice/base_type = &"RichTextLabel"
+ListingOldPrice/colors/default_color = Color(0, 0, 0, 1)
+ListingPanel/base_type = &"PanelContainer"
+ListingPanel/styles/panel = SubResource("panel")
+ListingPrice/base_type = &"Label"
+ListingPrice/colors/font_color = Color(0.13725491, 0.09803922, 0.09411765, 1)
+ListingPrice/font_sizes/font_size = 23
+ListingPriceTag/base_type = &"PanelContainer"
+ListingPriceTag/styles/panel = SubResource("empty")
+ListingStock/base_type = &"Label"
+ListingStock/colors/font_color = Color(0.13725491, 0.09803922, 0.09411765, 1)
+ListingTitle/base_type = &"Label"
+ListingTitle/colors/font_color = Color(0.13725491, 0.09803922, 0.09411765, 1)
+ListingTitle/font_sizes/font_size = 20
