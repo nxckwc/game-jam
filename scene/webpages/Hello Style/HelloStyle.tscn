@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://c016yqgc7m3qd"]
+
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_q2kqt"]
+[ext_resource type="PackedScene" uid="uid://cv5i8gjt2ysu2" path="res://scene/webpages/Hello Style/listing_card_Hello_Style.tscn" id="2_7qcan"]
+[ext_resource type="Texture2D" uid="uid://dxljosr7t57fx" path="res://asset/UI/UI Websites/hello style background.png" id="3_7qcan"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_hkme5"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="8_7r7u5"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="9_s64bl"]
+[ext_resource type="FontFile" uid="uid://ddp32cec6huho" path="res://asset/UI/UI Fonts/LinLibertine_RZ.ttf" id="11_nc8xo"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.96, 0.94, 0.89, 1)
+
+[sub_resource type="StyleBoxFlat" id="ShopSign"]
+content_margin_left = 36.0
+content_margin_top = 14.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+bg_color = Color(0.5568628, 0.6, 0.69803923, 1)
+border_width_bottom = 3
+border_color = Color(0.67, 0.55, 0.34, 1)
+
+[sub_resource type="SystemFont" id="Serif"]
+font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ir5wq"]
+font = ExtResource("11_nc8xo")
+font_size = 50
+font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vh757"]
+font = ExtResource("11_nc8xo")
+font_size = 22
+font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+
+[node name="Hello Style" type="PanelContainer" unique_id=2025102415]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Paper")
+script = ExtResource("1_q2kqt")
+listing_card_scene = ExtResource("2_7qcan")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1476329771]
+layout_mode = 2
+texture = ExtResource("3_7qcan")
+
+[node name="SiteInventory" type="Node" parent="." unique_id=872936434]
+script = ExtResource("3_hkme5")
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=807306051]
+script = ExtResource("8_7r7u5")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=1783765572]
+script = ExtResource("9_s64bl")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=489989063]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=334485801]
+layout_mode = 2
+theme_override_styles/panel = SubResource("ShopSign")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1996625815]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1289086078]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=703698930]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 40
+text = "Hello Style"
+label_settings = SubResource("LabelSettings_ir5wq")
+horizontal_alignment = 1
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=704214960]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 15
+text = "Say It With Style"
+label_settings = SubResource("LabelSettings_vh757")
+horizontal_alignment = 1
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1014362199]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=990928515]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balance"
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=229977342]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 28
+text = "$999.00"
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=1989883746]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=1457470787]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1072761862]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=221899271]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27, 0.23, 0.18, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 28
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=500779558]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 4
