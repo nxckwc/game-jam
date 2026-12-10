@@ -35,6 +35,7 @@
 [ext_resource type="Resource" uid="uid://dyssqh5kc7pji" path="res://asset/material/PopUp_ADS/Meme_AD_16.tres" id="31_r580i"]
 [ext_resource type="Resource" uid="uid://o746kfut4iw3" path="res://asset/material/PopUp_ADS/Meme_AD_17.tres" id="32_2dylt"]
 [ext_resource type="PackedScene" uid="uid://dxmsphainufbh" path="res://scene/UI/GameHUD.tscn" id="33_hud"]
+[ext_resource type="PackedScene" uid="uid://c6jco6gr2bkx" path="res://scene/Room/NewsAnchor.tscn" id="34_news_anchor"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvu6v"]
 atlas = ExtResource("3_et061")
@@ -165,7 +166,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.125, 0.11, 0.16, 1)
+color = Color(0.06666667, 0.13725491, 0.101960786, 0)
 
 [node name="Room" type="AspectRatioContainer" parent="." unique_id=1182769496]
 layout_mode = 0
@@ -179,7 +180,14 @@ mouse_filter = 2
 texture = ExtResource("2_e4o10")
 expand_mode = 1
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Room/Artwork" unique_id=1804371370]
+position = Vector2(640, 360)
+sprite_frames = SubResource("SpriteFrames_nd2jy")
+animation = &"Idle"
+autoplay = "Idle"
+
 [node name="Monitor" type="TextureButton" parent="Room/Artwork" unique_id=953683142]
+z_index = -1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.35625
@@ -191,11 +199,13 @@ mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Room/Artwork" unique_id=1804371370]
-position = Vector2(640, 360)
-sprite_frames = SubResource("SpriteFrames_nd2jy")
-animation = &"Idle"
-autoplay = "Idle"
+[node name="NewsAnchor" parent="Room/Artwork" unique_id=462127266 instance=ExtResource("34_news_anchor")]
+z_index = -1
+layout_mode = 0
+offset_left = 862.0
+offset_top = 346.0
+offset_right = 1026.0
+offset_bottom = 469.0
 
 [node name="OpenSite" type="Control" parent="." unique_id=1270807160]
 visible = false
