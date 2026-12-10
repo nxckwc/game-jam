@@ -18,6 +18,7 @@ content_margin_bottom = 18.0
 bg_color = Color(0.11372549, 0.13333334, 0.12941177, 1)
 border_width_bottom = 3
 border_color = Color(0.67, 0.55, 0.34, 1)
+expand_margin_right = 2.0
 
 [sub_resource type="SystemFont" id="SystemFont_60y7f"]
 font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
@@ -32,6 +33,10 @@ font_color = Color(0.78039217, 0.44313726, 0.7411765, 1)
 font = ExtResource("11_33e1p")
 font_size = 21
 font_color = Color(0.5803922, 0.90588236, 0.79607844, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_6tr8y"]
+font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
+subpixel_positioning = 0
 
 [node name="TheGame" type="Control" unique_id=214319563]
 layout_mode = 3
@@ -79,15 +84,17 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
 theme_override_fonts/font = SubResource("SystemFont_60y7f")
 theme_override_font_sizes/font_size = 40
-text = "                           THE GAME"
+text = "THE GAME"
 label_settings = SubResource("LabelSettings_l1f8f")
+horizontal_alignment = 1
 
 [node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=489423605]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
 theme_override_font_sizes/font_size = 15
-text = "                                                                                          Electronics . Video Games . TCG"
+text = "Electronics . Video Games . TCG"
 label_settings = SubResource("LabelSettings_8abvv")
+horizontal_alignment = 1
 
 [node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=735553956]
 layout_mode = 2
@@ -122,19 +129,19 @@ theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 36
 theme_override_constants/margin_bottom = 30
 
-[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1404572687]
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=93881625]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=1779962061]
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=2044662408]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.27, 0.23, 0.18, 1)
-theme_override_fonts/font = SubResource("SystemFont_60y7f")
+theme_override_fonts/font = SubResource("SystemFont_6tr8y")
 theme_override_font_sizes/font_size = 28
-text = "From the Wren House estate"
+text = "Placeholder"
 
-[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=2003652114]
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=22605302]
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 24
-columns = 4
+columns = 3

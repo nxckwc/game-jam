@@ -143,4 +143,4 @@ text = "Placeholder"
 layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 24
-columns = 4
+columns = 3
