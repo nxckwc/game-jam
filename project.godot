@@ -17,9 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MarketManager="*uid://y568ycwyvi48"
-GameManager="*res://script/gameLoop/gameManager.gd"
-PlayerStats="*uid://dgfv0qh4rfo30"
+GameManagerScene="*res://scene/~Global/MarketManager.tscn"
+PlayerStats="*res://script/~Global/player_stats.gd"
 PlayerInventory="*res://script/~Global/player_inventory.gd"
 
 [display]

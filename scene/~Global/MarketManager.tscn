@@ -1,13 +1,18 @@
-[gd_scene format=3 uid="uid://y568ycwyvi48"]
+[gd_scene load_steps=5 format=3 uid="uid://y568ycwyvi48"]
 
-[ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_4k6ly"]
-[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="2_jrnvw"]
-[ext_resource type="Resource" uid="uid://c8y5gykdp467r" path="res://asset/material/modifier/phone_up.tres" id="3_m2oj3"]
+[ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_market"]
+[ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="2_game"]
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Resource" uid="uid://c8y5gykdp467r" path="res://asset/material/modifier/phone_up.tres" id="4_phone_up"]
 
-[node name="MarketManager" type="Node" unique_id=641044996]
-script = ExtResource("1_4k6ly")
-modifier_list = Array[ExtResource("2_jrnvw")]([ExtResource("3_m2oj3")])
+[node name="GameManager" type="Node" unique_id=206367923]
+script = ExtResource("2_game")
+metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
-[node name="RerollTimer" type="Timer" parent="." unique_id=417116738]
+[node name="MarketManager" type="Node" parent="." unique_id=641044996]
+script = ExtResource("1_market")
+modifier_list = Array[ExtResource("3_modifier")]([ExtResource("4_phone_up")])
 
-[connection signal="timeout" from="RerollTimer" to="." method="_on_reroll_timer_timeout"]
+[node name="RerollTimer" type="Timer" parent="MarketManager" unique_id=417116738]
+
+[connection signal="timeout" from="MarketManager/RerollTimer" to="MarketManager" method="_on_reroll_timer_timeout"]

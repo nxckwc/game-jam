@@ -6,10 +6,12 @@ extends Control
 var site_inventory: SiteInventory
 var _balance_label: Label
 var _listing_grid: GridContainer
+var _market_manager: MarketManagerService
 var _cards_by_listing: Dictionary = {}
 var _listings_by_card: Dictionary = {}
 
 func _ready() -> void:
+	_market_manager = GameManagerScene.get_market_manager()
 	_balance_label = find_child("BalanceLabel", true, false) as Label
 	if _balance_label != null:
 		if not PlayerStats.money_changed.is_connected(_update_balance):
@@ -28,8 +30,8 @@ func _ready() -> void:
 	site_inventory.item_listed.connect(_on_item_listed)
 	site_inventory.item_removed.connect(_on_item_removed)
 	site_inventory.item_purchased.connect(_on_item_purchased)
-	MarketManager.modifier_started.connect(_on_market_modifier_changed)
-	MarketManager.modifier_ended.connect(_on_market_modifier_changed)
+	_market_manager.modifier_started.connect(_on_market_modifier_changed)
+	_market_manager.modifier_ended.connect(_on_market_modifier_changed)
 	var buyer := site_inventory.get_node_or_null("Buyer") as Buyer
 	if buyer == null:
 		push_error("Store requires a Buyer child under SiteInventory.")
@@ -96,7 +98,7 @@ func _add_listing_card(listing: Listing) -> void:
 	card.item_price = listing.current_price
 	card.old_price = listing.display_old_price
 	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
-		card.old_price = float(MarketManager.get_price(listing))
+		card.old_price = float(_market_manager.get_price(listing))
 	card.stock = listing.quantity
 	card.badge_text = listing.badge_text
 	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:
@@ -141,7 +143,7 @@ func _on_buy_pressed(panel: PanelContainer) -> void:
 		push_error("Store cannot sell an item with an invalid price.")
 		card.shake()
 		return
-	if not GameManager.try_remove_money(price):
+	if not GameManagerScene.try_remove_money(price):
 		card.shake()
 		return
 	if not site_inventory.purchase_item(listing, 1, "Player"):

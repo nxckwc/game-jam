@@ -81,8 +81,8 @@ func _ready() -> void:
 	_countdown = first_ad_delay
 	if _valid_ads().is_empty():
 		push_warning("AdManager: ad_pool is empty, no ads will spawn. Add AdData elements in the inspector.")
-	if GameManager.has_signal("game_over"):
-		GameManager.game_over.connect(stop)
+	if GameManagerScene.has_signal("game_over"):
+		GameManagerScene.game_over.connect(stop)
 
 
 func _process(delta: float) -> void:
@@ -112,7 +112,7 @@ func set_spawn_rate_scale(value: float) -> void:
 
 ## 0.0 at the start of the game, 1.0 at the end.
 func progress() -> float:
-	return clampf(_elapsed / maxf(GameManager.game_duration, 1.0), 0.0, 1.0)
+	return clampf(_elapsed / maxf(GameManagerScene.game_duration, 1.0), 0.0, 1.0)
 
 
 func clear_all() -> void:

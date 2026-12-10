@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dxmsphainufbh"]
+
+[ext_resource type="Script" uid="uid://4takbv4f14m1" path="res://script/gameLoop/game_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Background"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+bg_color = Color(0.16565588, 0.16565666, 0.16565603, 1)
+
+[sub_resource type="StyleBoxFlat" id="ProgressBackground"]
+bg_color = Color(0.72, 0.72, 0.72, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ProgressFill"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="GameHUD" type="PanelContainer" unique_id=1314456012]
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Background")
+script = ExtResource("1_hud")
+
+[node name="ResponsiveArea" type="Control" parent="." unique_id=299691201]
+layout_mode = 2
+
+[node name="Page" type="VBoxContainer" parent="ResponsiveArea" unique_id=2071206811]
+layout_mode = 0
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="ResponsiveArea/Page" unique_id=2037871002]
+layout_mode = 2
+
+[node name="ClockLabel" type="Label" parent="ResponsiveArea/Page/Header" unique_id=303357789]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "12:00"
+
+[node name="MainQuotaLabel" type="Label" parent="ResponsiveArea/Page/Header" unique_id=237752457]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$2,000/$5,000"
+horizontal_alignment = 2
+
+[node name="DeadlineProgress" type="ProgressBar" parent="ResponsiveArea/Page" unique_id=199977687]
+visible = false
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("ProgressBackground")
+theme_override_styles/fill = SubResource("ProgressFill")
+show_percentage = false
+
+[node name="MiniQuotaRow" type="HBoxContainer" parent="ResponsiveArea/Page" unique_id=349858448]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MiniQuotaAmountLabel" type="Label" parent="ResponsiveArea/Page/MiniQuotaRow" unique_id=1467683502]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "$250"
+vertical_alignment = 1
+
+[node name="PayButton" type="Button" parent="ResponsiveArea/Page/MiniQuotaRow" unique_id=1816537521]
+custom_minimum_size = Vector2(52, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "BUY"

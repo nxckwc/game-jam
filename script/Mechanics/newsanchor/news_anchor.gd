@@ -15,14 +15,19 @@ extends TextureButton
 var _voice := AudioStreamPlayer.new()
 var _queue: Array[Dictionary] = []
 var _broadcasting := false
+var _market_manager: MarketManagerService
 
 
 func _ready() -> void:
 	add_child(_voice)
 	overlay.set_idle()
 	_set_screen_on(false)
-	MarketManager.modifier_started.connect(_on_modifier_started)
-	MarketManager.modifier_ended.connect(_on_modifier_ended)
+	_market_manager = GameManagerScene.get_market_manager()
+	if _market_manager == null:
+		push_error("News anchor requires the GameManagerScene MarketManager.")
+		return
+	_market_manager.modifier_started.connect(_on_modifier_started)
+	_market_manager.modifier_ended.connect(_on_modifier_ended)
 
 
 func _on_modifier_started(_id: StringName, modifier: Modifier) -> void:
@@ -87,4 +92,5 @@ func _run_broadcast() -> void:
 # DEBUG: F1 forces a random modifier. Delete when no longer needed.
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_F1:
-		MarketManager.add_random_modifier()
+		if _market_manager != null:
+			_market_manager.add_random_modifier()

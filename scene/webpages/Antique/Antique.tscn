@@ -36,14 +36,14 @@ theme_override_styles/panel = SubResource("Paper")
 script = ExtResource("1_shop")
 listing_card_scene = ExtResource("2_card")
 
-[node name="SiteInventory" type="Node" parent="."]
+[node name="SiteInventory" type="Node" parent="." unique_id=2111386140]
 script = ExtResource("3_inventory")
 item_pool = Array[ExtResource("6_item")]([ExtResource("7_balance"), ExtResource("8_jar"), ExtResource("9_clock")])
 
-[node name="Buyer" type="Node" parent="SiteInventory"]
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=348283580]
 script = ExtResource("4_buyer")
 
-[node name="Restocker" type="Node" parent="SiteInventory"]
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=266115806]
 script = ExtResource("5_restocker")
 
 [node name="Page" type="VBoxContainer" parent="." unique_id=489989063]
