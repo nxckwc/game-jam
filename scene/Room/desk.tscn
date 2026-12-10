@@ -97,6 +97,7 @@ region = Rect2(2560, 2160, 1280, 720)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nd2jy"]
 resource_local_to_scene = true
+resource_name = "B"
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -193,7 +194,7 @@ stretch_mode = 0
 position = Vector2(640, 360)
 sprite_frames = SubResource("SpriteFrames_nd2jy")
 animation = &"Idle"
-autoplay = &"Idle"
+autoplay = "Idle"
 
 [node name="OpenSite" type="Control" parent="." unique_id=1270807160]
 visible = false
