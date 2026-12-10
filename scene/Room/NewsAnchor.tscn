@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c6jco6gr2bkx"]
+
+[ext_resource type="Texture2D" uid="uid://cc6qffs7j1ufd" path="res://asset/game/news/news_BG.png" id="1_2rqdt"]
+[ext_resource type="Script" uid="uid://5dlcukcv3eww" path="res://script/Mechanics/newsanchor/news_anchor.gd" id="1_11non"]
+[ext_resource type="Texture2D" uid="uid://d36ok4w8rfyoq" path="res://asset/Characters/closed mouth anchor.png" id="1_ljqw6"]
+[ext_resource type="Texture2D" uid="uid://3xlu5324g6u3" path="res://asset/Characters/speaking boy anchor.png" id="2_2rqdt"]
+[ext_resource type="Texture2D" uid="uid://dm8pfc416khqk" path="res://asset/game/news/overlays.jpg" id="4_j5hax"]
+[ext_resource type="Script" uid="uid://sf72eabhnixr" path="res://script/Mechanics/newsanchor/crt_overlay.gd" id="5_4l5yy"]
+[ext_resource type="Shader" uid="uid://dwvt5fmgk5jdp" path="res://asset/material/shader/news/crt_boot.gdshader" id="6_yq0dh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5hax"]
+atlas = ExtResource("1_ljqw6")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l5yy"]
+atlas = ExtResource("2_2rqdt")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grvn0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5hax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l5yy")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="NewsAnchor" type="TextureButton" unique_id=462127266]
+offset_right = 164.0
+offset_bottom = 123.0
+script = ExtResource("1_11non")
+fallback_talk_time = 1.0
+
+[node name="BG" type="TextureRect" parent="." unique_id=1732852282]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 172.0
+offset_bottom = 132.0
+texture = ExtResource("1_2rqdt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="anchor" type="AnimatedSprite2D" parent="." unique_id=490040705]
+position = Vector2(52, 71)
+scale = Vector2(0.06, 0.06)
+sprite_frames = SubResource("SpriteFrames_grvn0")
+animation = &"talk"
+frame_progress = 0.3205999
+
+[node name="NewsItem" type="TextureRect" parent="." unique_id=335192382]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 13.0
+offset_right = 160.0
+offset_bottom = 67.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OffScreen" type="ColorRect" parent="." unique_id=1717738500]
+layout_mode = 0
+offset_right = 173.0
+offset_bottom = 131.0
+color = Color(0.056843534, 0.050620355, 0.047508672, 1)
+
+[node name="overlay" type="TextureRect" parent="." unique_id=174933635]
+modulate = Color(1, 1, 1, 0.19607843)
+layout_mode = 0
+offset_left = -17.0
+offset_right = 188.0
+offset_bottom = 131.0
+texture = ExtResource("4_j5hax")
+expand_mode = 1
+script = ExtResource("5_4l5yy")
+boot_shader = ExtResource("6_yq0dh")
+off_opacity = 0.15
