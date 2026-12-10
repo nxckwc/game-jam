@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca6bt4pd0uqfu"
-path="res://.godot/imported/Main scene.jpg-3575e50065574249c860c608e8d2668c.ctex"
+uid="uid://dxljosr7t57fx"
+path="res://.godot/imported/hello style background.png-61205f0c712c30edbc02d7ce2adcdb03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/game/environment/Main scene.jpg"
-dest_files=["res://.godot/imported/Main scene.jpg-3575e50065574249c860c608e8d2668c.ctex"]
+source_file="res://asset/UI/UI Websites/hello style background.png"
+dest_files=["res://.godot/imported/hello style background.png-61205f0c712c30edbc02d7ce2adcdb03.ctex"]
 
 [params]
 

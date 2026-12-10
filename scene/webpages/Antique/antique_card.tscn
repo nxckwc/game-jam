@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://2wkn1u0ixqdr" path="res://asset/material/theme/antique_card_theme.tres" id="2_theme"]
 
 [node name="AntiqueCard" unique_id=367638642 instance=ExtResource("1_base")]
+custom_maximum_size = Vector2(250, 300)
 offset_right = 200.0
 offset_bottom = 285.0
 pivot_offset = Vector2(100, 142.5)

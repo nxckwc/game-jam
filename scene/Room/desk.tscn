@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwxqpmrfuxgng"]
 
-[ext_resource type="Texture2D" uid="uid://560wgsr1ni80" path="res://asset/game/Backgrounds/pc_coloured.png" id="2_e4o10"]
+[ext_resource type="Texture2D" uid="uid://c4s0w8jj160tr" path="res://asset/game/environment/Main scene.png" id="1_room"]
+[ext_resource type="PackedScene" uid="uid://c6jco6gr2bkx" path="res://scene/Room/NewsAnchor.tscn" id="2_qpdxe"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
 [ext_resource type="Texture2D" uid="uid://ckh641ui485ow" path="res://asset/game/Backgrounds/backgroundSheet.png" id="3_et061"]
 [ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
@@ -165,6 +166,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.125, 0.11, 0.16, 1)
+
+[node name="NewsAnchor" parent="." unique_id=462127266 instance=ExtResource("2_qpdxe")]
+layout_mode = 0
+offset_left = 862.0
+offset_top = 346.0
+offset_right = 1026.0
+offset_bottom = 469.0
+padding_before = null
+padding_after = null
+fallback_talk_time = null
 
 [node name="Room" type="AspectRatioContainer" parent="." unique_id=1182769496]
 layout_mode = 0

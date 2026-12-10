@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://d22qbmg8o1r1o" path="res://scene/webpages/MegaDealz/costco_card.tscn" id="1_nw3ku"]
 [ext_resource type="Script" uid="uid://7jiy1atvgmt" path="res://script/StoreFronts/MegaDealz/costco.gd" id="1_rrat8"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="2_inventory"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/buyer.gd" id="3_buyer"]
-[ext_resource type="Script" path="res://script/Mechanics/StoreScripts/restocker.gd" id="4_restocker"]
-[ext_resource type="Script" path="res://script/items/item.gd" id="5_item"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="2_inventory"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="3_buyer"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="4_restocker"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="5_item"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_used_pant.tres" id="6_used_pant"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_mystery_pant.tres" id="7_mystery_pant"]
 [ext_resource type="Resource" path="res://asset/objects/items/site_stock/costco_pant_of_power.tres" id="8_power_pant"]
@@ -130,14 +130,14 @@ grow_vertical = 2
 script = ExtResource("1_rrat8")
 listing_card_scene = ExtResource("1_nw3ku")
 
-[node name="SiteInventory" type="Node" parent="."]
+[node name="SiteInventory" type="Node" parent="." unique_id=1812712701]
 script = ExtResource("2_inventory")
 item_pool = Array[ExtResource("5_item")]([ExtResource("6_used_pant"), ExtResource("7_mystery_pant"), ExtResource("8_power_pant"), ExtResource("9_deluxe_pant"), ExtResource("10_budget_pant"), ExtResource("11_speed_pant"), ExtResource("12_royal_pant"), ExtResource("13_haunted_pant")])
 
-[node name="Buyer" type="Node" parent="SiteInventory"]
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=1026313161]
 script = ExtResource("3_buyer")
 
-[node name="Restocker" type="Node" parent="SiteInventory"]
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=1055448309]
 script = ExtResource("4_restocker")
 
 [node name="Background" type="ColorRect" parent="." unique_id=929916251]
@@ -159,9 +159,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 14
+theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 14
+theme_override_constants/margin_bottom = 8
 
 [node name="MainLayout" type="VBoxContainer" parent="MarginContainer" unique_id=1027052645]
 layout_mode = 2
@@ -204,12 +204,6 @@ theme_override_colors/font_outline_color = Color(1, 0.12, 0.12, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 46
 text = "MEGA DEALZ!!!"
-
-[node name="Tagline" type="Label" parent="MarginContainer/MainLayout/Header/HeaderRow/TitleBox" unique_id=2147435601]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 1, 0.08, 1)
-theme_override_font_sizes/font_size = 15
-text = "*100% LEGIT*  TRUSTED BY MILLIONS (of bots)"
 
 [node name="StatsBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Header/HeaderRow" unique_id=36112380]
 layout_mode = 2
@@ -279,28 +273,23 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 38
-columns = 4
+columns = 5
 
-[node name="Footer" type="PanelContainer" parent="MarginContainer/MainLayout" unique_id=238217664]
+[node name="Footer" type="PanelContainer" parent="MarginContainer" unique_id=238217664]
+custom_minimum_size = Vector2(800, 0)
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
 theme_override_styles/panel = SubResource("sb_footer")
 
-[node name="FooterBox" type="VBoxContainer" parent="MarginContainer/MainLayout/Footer" unique_id=1659460520]
+[node name="FooterBox" type="VBoxContainer" parent="MarginContainer/Footer" unique_id=1659460520]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TestimonialLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox" unique_id=2027741724]
+[node name="TestimonialLabel" type="Label" parent="MarginContainer/Footer/FooterBox" unique_id=2027741724]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
 theme_override_font_sizes/font_size = 18
 text = "\"Best pants ever!!!\" - Definitely Real Person"
-horizontal_alignment = 1
-text_overrun_behavior = 3
-
-[node name="DisclaimerLabel" type="Label" parent="MarginContainer/MainLayout/Footer/FooterBox" unique_id=693099586]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
-theme_override_font_sizes/font_size = 11
-text = "*MEGA DEALZ is a fake store in a video game. Prices imaginary. No refunds. Definitely not a scam."
 horizontal_alignment = 1
 text_overrun_behavior = 3
