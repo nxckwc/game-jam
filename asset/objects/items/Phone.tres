@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://dyccvuvgv4kun"]
 
 [ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_7ugwp"]
+[ext_resource type="Texture2D" uid="uid://duodakjk25elq" path="res://asset/game/item/Untitled216_20261206213853.png" id="1_55r20"]
 
 [resource]
 script = ExtResource("1_7ugwp")
 item_name = "Phone 12"
+item_texture = ExtResource("1_55r20")
 item_category = 3
 item_quality = 2
 item_base_value = 800

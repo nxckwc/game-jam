@@ -14,6 +14,11 @@ extends Resource
 @export var min_value_modifier: float = 1
 @export var max_value_modifier: float = 1.5
 
+@export_category("Modifier News")
+@export var news_item: Item
+@export var voiceline: AudioStream
+@export var end_voiceline: AudioStream
+
 var _active_price_multiplier: float = 1.0
 
 func begin_effect() -> void:
@@ -21,3 +26,13 @@ func begin_effect() -> void:
 
 func apply(_item: Item, current_price: float) -> float:
 	return current_price * _active_price_multiplier
+
+func get_news_texture() -> Texture2D:
+	return news_item.item_texture if news_item != null else null
+
+func get_voiceline(started: bool) -> AudioStream:
+	return voiceline if started else end_voiceline
+
+func get_voiceline_length(started: bool) -> float:
+	var stream := get_voiceline(started)
+	return stream.get_length() if stream != null else 0.0

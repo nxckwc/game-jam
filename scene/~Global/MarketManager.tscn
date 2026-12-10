@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://y568ycwyvi48"]
 
 [ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_4k6ly"]
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="2_jrnvw"]
+[ext_resource type="Resource" uid="uid://c8y5gykdp467r" path="res://asset/material/modifier/phone_up.tres" id="3_m2oj3"]
 
 [node name="MarketManager" type="Node" unique_id=641044996]
 script = ExtResource("1_4k6ly")
+modifier_list = Array[ExtResource("2_jrnvw")]([ExtResource("3_m2oj3")])
 
 [node name="RerollTimer" type="Timer" parent="." unique_id=417116738]
 

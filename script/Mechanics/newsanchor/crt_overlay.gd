@@ -1,3 +1,4 @@
+class_name CrtOverlay
 extends Control
 
 signal boot_out_finished
@@ -7,6 +8,7 @@ signal boot_out_finished
 @export_range(0.1, 3.0, 0.05, "suffix:s") var boot_out_duration := 0.4
 @export_range(0.0, 1.0, 0.01) var min_opacity := 0.16
 @export_range(0.0, 1.0, 0.01) var max_opacity := 0.30
+@export_range(0.0, 1.0, 0.01) var off_opacity := 0.05
 
 var progress := 0.0
 var powering_off := false
@@ -21,8 +23,7 @@ func _ready() -> void:
 	add_child(boot_mask)
 	boot_mask.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	play_boot()
-	
+	set_process(false)
 
 
 func play_boot() -> void:
@@ -38,6 +39,12 @@ func play_boot() -> void:
 	
 
 
+func set_idle() -> void:
+	set_process(false)
+	boot_mask.hide()
+	self_modulate.a = off_opacity
+
+
 func play_boot_out() -> void:
 	powering_off = true
 	boot_mask.show()
@@ -49,9 +56,7 @@ func _process(delta: float) -> void:
 	if powering_off:
 		progress = move_toward(progress, 0.0, delta / boot_out_duration)
 		if progress == 0.0 or boot_shader == null:
-			boot_mask.material = null
-			boot_mask.color = Color.BLACK
-			set_process(false)
+			set_idle()
 			boot_out_finished.emit()
 			return
 	else:

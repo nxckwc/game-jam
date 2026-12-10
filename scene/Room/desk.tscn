@@ -56,6 +56,9 @@ offset_left = 862.0
 offset_top = 346.0
 offset_right = 1026.0
 offset_bottom = 469.0
+padding_before = null
+padding_after = null
+fallback_talk_time = null
 
 [node name="Room" type="AspectRatioContainer" parent="." unique_id=1182769496]
 layout_mode = 0
