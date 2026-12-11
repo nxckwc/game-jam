@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b185r2agmt6uo"]
+
+[ext_resource type="Texture2D" uid="uid://pv2inconecaf" path="res://asset/UI/UI Phone/PhoneMother.png" id="1_lhaf0"]
+[ext_resource type="Script" uid="uid://0pby0a7tll57" path="res://script/Mechanics/phone/CallManager.gd" id="1_ovv4n"]
+[ext_resource type="Script" uid="uid://cwgrvgfki5un1" path="res://script/Mechanics/phone/call.gd" id="2_okcrl"]
+[ext_resource type="Texture2D" uid="uid://c0anksvnviq8r" path="res://asset/UI/UI Phone/PhoneMotherActive.png" id="4_7h3a7"]
+[ext_resource type="Texture2D" uid="uid://dv2a4ljfyk34j" path="res://asset/UI/UI Phone/PhoneNoCallerID.png" id="5_oj7tl"]
+[ext_resource type="Texture2D" uid="uid://dh3oyw8ffaa8j" path="res://asset/UI/UI Phone/PhoneNoCallerIDActive.png" id="6_62lgt"]
+
+[sub_resource type="Resource" id="Resource_8ifky"]
+script = ExtResource("2_okcrl")
+is_mother = true
+caller_image = ExtResource("1_lhaf0")
+caller_imgae_active = ExtResource("4_7h3a7")
+metadata/_custom_type_script = "uid://cwgrvgfki5un1"
+
+[sub_resource type="Resource" id="Resource_fix0g"]
+script = ExtResource("2_okcrl")
+caller_image = ExtResource("5_oj7tl")
+caller_imgae_active = ExtResource("6_62lgt")
+metadata/_custom_type_script = "uid://cwgrvgfki5un1"
+
+[node name="PhoneHud" type="PanelContainer" unique_id=1493368571]
+script = ExtResource("1_ovv4n")
+call_pool = Array[ExtResource("2_okcrl")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g")])
+
+[node name="RandomCallTime" type="Timer" parent="." unique_id=495174153]
+
+[node name="PhoneCall" type="TextureRect" parent="." unique_id=1692396387]
+layout_mode = 2
+texture = ExtResource("1_lhaf0")
+
+[node name="CancelActive" type="Button" parent="PhoneCall" unique_id=488996020]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 609.0
+offset_right = 270.0
+offset_bottom = 721.0
+flat = true
+
+[node name="Cancel" type="Button" parent="PhoneCall" unique_id=674884226]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 609.0
+offset_right = 160.0
+offset_bottom = 721.0
+flat = true
+
+[node name="Accept" type="Button" parent="PhoneCall" unique_id=664017086]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 609.0
+offset_right = 380.0
+offset_bottom = 721.0
+flat = true
+
+[node name="OffScreen" type="ColorRect" parent="." unique_id=692507691]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711]
+
+[connection signal="timeout" from="RandomCallTime" to="." method="_on_random_call_time_timeout"]
+[connection signal="pressed" from="PhoneCall/CancelActive" to="." method="_on_cancel_active_pressed"]
+[connection signal="pressed" from="PhoneCall/Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="PhoneCall/Accept" to="." method="_on_accept_pressed"]
