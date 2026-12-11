@@ -39,7 +39,7 @@ var _drag_offset := Vector2.ZERO
 @onready var _headline: Label = $Content/Body/Text/Headline
 @onready var _blurb: Label = $Content/Body/Text/Blurb
 @onready var _cta: Button = $Content/Body/CtaButton
-
+@onready var _image: TextureRect = $Content/Body/Image
 
 func _ready() -> void:
 	z_index = 200  # above the shop cards' hover z_index (10) and tooltips (100)
@@ -89,6 +89,11 @@ func _apply_format() -> void:
 	var width: float = roundf(f.w * randf_range(0.92, 1.12))
 	var vertical: bool = f.vertical
 	var text_width: float = width - 12.0
+	var body_texture := data.get("body_texture") as Texture2D
+
+	if body_texture != null:
+		_apply_image_format(body_texture, width)
+		return
 
 	custom_minimum_size = Vector2(width, 0)
 
@@ -116,6 +121,38 @@ func _apply_format() -> void:
 
 	_blurb.visible = f.show_blurb
 
+func _apply_image_format(
+	texture: Texture2D,
+	width: float
+) -> void:
+	_text.hide()
+	_cta.hide()
+
+	_body.vertical = true
+
+	$Content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var texture_width := maxf(float(texture.get_width()), 1.0)
+	var aspect_ratio := float(texture.get_height()) / texture_width
+
+	var image_width := width - 12.0
+	var image_height := image_width * aspect_ratio
+
+	custom_minimum_size = Vector2(width, 0)
+
+	_image.texture = texture
+	_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	_image.custom_minimum_size = Vector2(
+		image_width,
+		image_height
+	)
+
+	_image.show()
+	
 func _process(delta: float) -> void:
 	close_delay = maxf(close_delay - delta, 0.0)
 	_refresh_close_button()

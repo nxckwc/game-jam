@@ -251,8 +251,12 @@ func _spawn_ad_at(center: Vector2) -> AdPopup:
 	ad.data = _pick_ad_data(pool).to_dict()
 	if show_debug_labels:
 		var debug_text := AdData.get_debug_text(ad.data.outcome)
+
 		if not debug_text.is_empty():
 			ad.data["headline"] = debug_text
+
+			if ad.data.get("body_texture") != null:
+				ad.tooltip_text = debug_text
 	ad.format = _pick_format()
 	if randf() < delayed_close_chance_end * progress():
 		ad.close_delay = randf_range(1.5, 3.5)
