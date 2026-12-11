@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cum41f2av5oqa"]
+
+[ext_resource type="Script" uid="uid://dbvt1e4ey5y76" path="res://asset/splash/splash_screen.gd" id="1_da8h8"]
+[ext_resource type="VideoStream" uid="uid://3x6wdyrelbll" path="res://asset/splash/logo (2).ogv" id="1_vmyxl"]
+
+[node name="SplashScreen" type="Control" unique_id=238588507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_da8h8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=730090004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=114047683]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 176.0
+offset_right = 1578.0
+offset_bottom = 1256.0
+scale = Vector2(0.3, 0.3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stream = ExtResource("1_vmyxl")
+autoplay = true

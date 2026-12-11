@@ -86,21 +86,35 @@ func _ready() -> void:
 
 func _apply_format() -> void:
 	var f: Dictionary = FORMATS[format]
-	var width: float = f.w * randf_range(0.92, 1.12)  # a little random size on top
+	var width: float = roundf(f.w * randf_range(0.92, 1.12))
 	var vertical: bool = f.vertical
-	custom_minimum_size.x = width
+	var text_width: float = width - 12.0
+
+	custom_minimum_size = Vector2(width, 0)
+
 	_body.vertical = vertical
-	_cta.custom_minimum_size.x = f.cta_w
-	# Give the wrapping text a stable width (panel margins 12 + body gap 10).
-	_text.custom_minimum_size.x = width - 12 - (0.0 if vertical else f.cta_w + 10.0)
+	_cta.hide()
+
+	# Use the full available width since CTA is hidden.
+	_text.custom_minimum_size = Vector2(text_width, 0)
+
+	# Establish the wrapping width without limiting height.
+	_headline.custom_maximum_size = Vector2(text_width, -1)
+	_blurb.custom_maximum_size = Vector2(text_width, -1)
+
+	_headline.custom_minimum_size = Vector2(text_width, 0)
+	_blurb.custom_minimum_size = Vector2(text_width, 0)
+
 	var align := HORIZONTAL_ALIGNMENT_CENTER if vertical else HORIZONTAL_ALIGNMENT_LEFT
+
 	_headline.horizontal_alignment = align
 	_blurb.horizontal_alignment = align
+
 	_headline.add_theme_font_size_override("font_size", f.head)
 	_blurb.add_theme_font_size_override("font_size", f.blurb)
 	_cta.add_theme_font_size_override("font_size", f.cta)
-	_blurb.visible = f.show_blurb
 
+	_blurb.visible = f.show_blurb
 
 func _process(delta: float) -> void:
 	close_delay = maxf(close_delay - delta, 0.0)
