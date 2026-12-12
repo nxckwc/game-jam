@@ -129,6 +129,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rrat8")
 listing_card_scene = ExtResource("1_nw3ku")
+site_id = &"megaDealz"
 
 [node name="SiteInventory" type="Node" parent="." unique_id=1812712701]
 script = ExtResource("2_inventory")

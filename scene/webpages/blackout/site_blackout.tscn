@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b70yw2effpwbv"]
+
+[ext_resource type="Texture2D" uid="uid://do0kcdlfpcwu2" path="res://asset/UI/UI Websites/thegame background.png" id="1_0yykc"]
+
+[node name="SiteBlackout" type="TextureRect" unique_id=1907963442]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0yykc")

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://6k3v7ayplf2l" path="res://script/gameLoop/ending_controller.gd" id="4_brvut"]
 [ext_resource type="PackedScene" uid="uid://cv85ueoeul8d4" path="res://scene/endings/good.tscn" id="5_4j5ol"]
 [ext_resource type="PackedScene" uid="uid://drl5x6nds67j" path="res://scene/endings/Bad.tscn" id="6_p1hux"]
+[ext_resource type="PackedScene" uid="uid://hhpyl7ps5qq1" path="res://scene/endings/bankrupt.tscn" id="7_p1hux"]
 
 [node name="Main" type="Node2D" unique_id=1141848018]
 
@@ -26,5 +27,6 @@ script = ExtResource("1_itxqv")
 script = ExtResource("4_brvut")
 good_ending = ExtResource("5_4j5ol")
 bad_ending = ExtResource("6_p1hux")
+bankrupt_ending = ExtResource("7_p1hux")
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]

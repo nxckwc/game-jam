@@ -73,7 +73,8 @@ func add_modifier(id: StringName, modifier: Modifier) -> void:
 
 	# Create a timer for the modifier duration with a slight random variation to avoid all modifiers expiring always at the same time
 	var timer := get_tree().create_timer(
-		modifier.duaration * randf_range(0.95, 1.05)
+		modifier.duaration * randf_range(0.95, 1.05),
+		false
 	)
 	_modifier_timers[id] = timer
 	# Dynamically bind the modifier and timer to the timeout signal to ensure the correct modifier is removed when the timer ends
@@ -94,3 +95,13 @@ func _on_modifier_timer_timeout(id: StringName, modifier: Modifier, timer: Scene
 	_modifier_timers.erase(id)
 	if _active_modifiers.get(id) == modifier:
 		remove_modifier(id)
+		
+func is_site_blocked(site_id: StringName) -> bool:
+	if site_id == &"":
+		return false
+
+	for modifier: Modifier in _active_modifiers.values():
+		if modifier.blocks_site(site_id):
+			return true
+
+	return false

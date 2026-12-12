@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Modifier" format=3 uid="uid://c7a36dkhisfx8"]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="1_ggki2"]
+[ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="1_wk0oa"]
+
+[resource]
+script = ExtResource("1_ggki2")
+modifier_name = "medablackout"
+modifier_description = "medadealz went off "
+duaration = 5.0
+news_texture = ExtResource("1_wk0oa")
+blackout_sites = Array[StringName]([&"megaDealz"])
+metadata/_custom_type_script = "uid://btuo25gmbc3uk"
