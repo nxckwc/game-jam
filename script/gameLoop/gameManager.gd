@@ -83,6 +83,7 @@ func pay_current_mini_quota() -> bool:
 	completed_mini_quota_count += 1
 	mini_quota_timer.stop()
 	_schedule_next_mini_quota()
+	SFX.play(&"money_lose")
 	return true
 
 func _schedule_next_mini_quota() -> void:
@@ -106,6 +107,7 @@ func _on_mini_quota_spawn_timeout() -> void:
 	has_active_mini_quota = true
 	mini_quota_timer.start(current_mini_quota_deadline_seconds)
 	mini_quota_changed.emit()
+	SFX.play(&"ui_notif")
 
 func _on_mini_quota_timeout() -> void:
 	if has_active_mini_quota:

@@ -41,6 +41,12 @@ func _on_ending_triggered(result: GameManager.EndingResult) -> void:
 		return
 
 	_ending_started = true
+
+	if result == GameManager.EndingResult.WON:
+		SFX.play(&"game_win")
+	else:
+		SFX.play(&"game_lose")
+
 	get_tree().paused = true
 
 	_show_ending.call_deferred(ending_scene)

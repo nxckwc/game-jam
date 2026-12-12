@@ -11,7 +11,6 @@
 
 [node name="GameManager" type="Node" parent="." unique_id=1565540333]
 script = ExtResource("1_itxqv")
-game_duration = 5.0
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
 

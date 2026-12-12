@@ -14,9 +14,17 @@ func _ready() -> void:
 		push_error("Player inventory requires a Buyer child.")
 		return
 	buyer.purchase_one_at_a_time = true
+	buyer.purchase_warning.connect(_on_market_offer)
 	if not item_purchased.is_connected(_on_listing_purchased):
 		item_purchased.connect(_on_listing_purchased)
 
+func _on_market_offer(
+	_item: Listing,
+	_buyer_name: String,
+	_quantity: int,
+	_countdown: float
+) -> void:
+	SFX.play(&"market_offer")
 
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
@@ -92,10 +100,15 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 		if not list_item(listing):
 			return false
 
-	item.quantity -= 1
+		item.quantity -= 1
+
 	if item.quantity == 0:
 		_owned_items.erase(item)
+
 	owned_items_changed.emit()
+
+	SFX.play(&"market_list_item")
+
 	return true
 
 
@@ -106,17 +119,23 @@ func _find_matching_listing(item: Item, price: float) -> Listing:
 	return null
 
 
-func _on_listing_purchased(item: Listing, quantity: int, buyer_name: String) -> void:
+func _on_listing_purchased(
+	item: Listing,
+	quantity: int,
+	buyer_name: String
+) -> void:
 	if buyer_name == "Player":
 		return
 
 	var payout := _round_currency(item.current_price * quantity)
+
 	if not is_finite(payout) or payout < 0.0:
 		push_error("Player listing generated an invalid sale payout.")
 		return
 
 	PlayerStats.Money += payout
 
+	SFX.play(&"market_sale")
 
 func _can_stack(left: Listing, right: Listing) -> bool:
 	return _same_item(left, right) \
