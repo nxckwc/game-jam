@@ -2,6 +2,7 @@ class_name Store
 extends Control
 
 @export var listing_card_scene: PackedScene = preload("res://scene/webpages/listing_card.tscn")
+@export var site_id: StringName
 
 var site_inventory: SiteInventory
 var _balance_label: Label

@@ -12,38 +12,19 @@
 [ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_bold"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8000q"]
-content_margin_left = 28
-content_margin_top = 8
-content_margin_right = 28
-content_margin_bottom = 10
+content_margin_left = 28.0
+content_margin_top = 8.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
 bg_color = Color(0.07, 0.09, 0.08, 1)
 border_width_bottom = 3
 border_color = Color(0.78, 0.443, 0.741, 1)
-
-[sub_resource type="StyleBoxFlat" id="Banner"]
-content_margin_left = 12
-content_margin_top = 4
-content_margin_right = 12
-content_margin_bottom = 4
-bg_color = Color(0.07, 0.09, 0.08, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.58, 0.906, 0.796, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(0.78, 0.443, 0.741, 1)
-shadow_size = 1
-shadow_offset = Vector2(3, 3)
+expand_margin_right = 2.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_l1f8f"]
 font = ExtResource("10_33e1p")
 font_size = 40
 font_color = Color(0.78, 0.443, 0.741, 1)
-shadow_size = 1
 shadow_color = Color(0.58, 0.906, 0.796, 1)
 shadow_offset = Vector2(2, 2)
 
@@ -62,6 +43,25 @@ font = ExtResource("12_bold")
 font_size = 22
 font_color = Color(0.58, 0.906, 0.796, 1)
 
+[sub_resource type="StyleBoxFlat" id="Banner"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.09, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.906, 0.796, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.78, 0.443, 0.741, 1)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
 [sub_resource type="LabelSettings" id="Shelf"]
 font = ExtResource("10_33e1p")
 font_size = 22
@@ -69,7 +69,7 @@ font_color = Color(0.58, 0.906, 0.796, 1)
 
 [node name="TheGame" type="Control" unique_id=214319563]
 clip_contents = true
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -166,7 +166,7 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ShelfBanner" type="PanelContainer" parent="Page/ListingScroll/Inset/Stock"]
+[node name="ShelfBanner" type="PanelContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=575506364]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("Banner")
