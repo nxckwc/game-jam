@@ -4,8 +4,8 @@
 [ext_resource type="Theme" uid="uid://bnphcx51tsul3" path="res://asset/material/theme/Tune_House_card theme.tres" id="1_crex8"]
 
 [node name="ListingCard" type="PanelContainer" unique_id=2087918406]
-custom_minimum_size = Vector2(200, 0)
-pivot_offset = Vector2(100, 142.5)
+custom_minimum_size = Vector2(150, 0)
+pivot_offset = Vector2(75, 100)
 size_flags_horizontal = 3
 theme = ExtResource("1_crex8")
 theme_type_variation = &"ListingPanel"
@@ -13,10 +13,10 @@ script = ExtResource("1_3mesd")
 
 [node name="Content" type="VBoxContainer" parent="." unique_id=1500000001]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="ItemButton" type="Button" parent="Content" unique_id=2138604893]
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 theme_type_variation = &"ListingImage"
 icon_alignment = 1
@@ -81,7 +81,7 @@ text = "$0.0"
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="Content/BottomRow" unique_id=1792788395]
-custom_minimum_size = Vector2(96, 0)
+custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
 theme_type_variation = &"ListingBuyButton"
 text = "Buy"
