@@ -4,7 +4,7 @@ extends CanvasLayer
 @export var good_ending: PackedScene
 @export var bad_ending: PackedScene
 @export var mini_quota_ending: PackedScene
-
+@export var bankrupt_ending: PackedScene
 @onready var game_manager: GameManager = $"../GameManager"
 
 var _ending_started := false
@@ -32,6 +32,9 @@ func _on_ending_triggered(result: GameManager.EndingResult) -> void:
 
 		GameManager.EndingResult.MINI_QUOTA_FAILED:
 			ending_scene = mini_quota_ending
+		
+		GameManager.EndingResult.BANKRUPT:
+			ending_scene = bankrupt_ending
 
 	if ending_scene == null:
 		push_error("Ending scene not assigned.")
