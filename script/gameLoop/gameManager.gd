@@ -5,6 +5,15 @@ signal game_over
 signal game_won
 signal quota_changed
 signal mini_quota_changed
+signal ending_triggered(result: EndingResult)
+
+enum EndingResult {
+	WON,
+	FINAL_QUOTA_FAILED,
+	MINI_QUOTA_FAILED,
+	BANKRUPT
+}
+
 
 @export var game_duration: float = 60.0 * 12 # 12 minutes in seconds (length of the game)
 @export var mini_quota_settings: MiniQuotaSettings = MiniQuotaSettings.new()
@@ -50,6 +59,8 @@ func _ready() -> void:
 	mini_quota_timer.timeout.connect(_on_mini_quota_timeout)
 	add_child(mini_quota_timer)
 	_schedule_next_mini_quota()
+	PlayerStats.money_changed.connect(_on_money_changed)
+	_check_bankruptcy.call_deferred()
 
 func try_remove_money(amount: float) -> bool:
 	if not is_finite(amount) or amount < 0.0:
@@ -100,7 +111,9 @@ func _on_mini_quota_timeout() -> void:
 	if has_active_mini_quota:
 		_end_game(
 			"Mini quota not paid. Required $%.2f, had $%.2f."
-			% [current_mini_quota_amount, PlayerStats.Money]
+			% [current_mini_quota_amount, PlayerStats.Money],
+			false,
+			true
 		)
 
 func _on_timer_timeout() -> void:
@@ -112,23 +125,63 @@ func _on_timer_timeout() -> void:
 			% [current_quota_target, PlayerStats.Money]
 		)
 
-func _end_game(reason: String, successful: bool = false) -> void:
+func _end_game(
+	reason: String,
+	successful: bool = false,
+	mini_quota_failed: bool = false,
+	bankrupt: bool = false
+) -> void:
 	if is_game_over:
 		return
+
 	is_game_over = true
+
 	if timer != null:
 		timer.stop()
+
 	if mini_quota_spawn_timer != null:
 		mini_quota_spawn_timer.stop()
+
 	if mini_quota_timer != null:
 		mini_quota_timer.stop()
+
 	if self != GameManagerScene:
-		GameManagerScene._end_game(reason, successful)
+		GameManagerScene._end_game(
+			reason,
+			successful,
+			mini_quota_failed,
+			bankrupt
+		)
+
+		var result := EndingResult.FINAL_QUOTA_FAILED
+
+		if successful:
+			result = EndingResult.WON
+		elif bankrupt:
+			result = EndingResult.BANKRUPT
+		elif mini_quota_failed:
+			result = EndingResult.MINI_QUOTA_FAILED
+
+		print("DEBUG: Ending triggered: ", EndingResult.keys()[result])
+		ending_triggered.emit(result)
 		return
-	emit_signal("game_over")
+
+	game_over.emit()
+
 	if successful:
 		game_won.emit()
 		print("Game Won! " + reason)
 	else:
 		print("Game Over! " + reason)
-	
+
+func _on_money_changed() -> void:
+	if not is_game_over and PlayerStats.Money <= 0.0:
+		_check_bankruptcy.call_deferred()
+
+
+func _check_bankruptcy() -> void:
+	if is_game_over:
+		return
+
+	if PlayerStats.Money <= 0.0:
+		_end_game("Player ran out of money.", false, false, true)

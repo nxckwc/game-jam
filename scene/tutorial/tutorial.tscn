@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bcifc1iims13m"]
+
+[ext_resource type="Script" uid="uid://ceurym0nhnxel" path="res://script/tutorial/tutorial.gd" id="1_7agcb"]
+[ext_resource type="Script" uid="uid://dskqbjlvvkvyd" path="res://script/tutorial/tutorial_page.gd" id="3_rkbay"]
+[ext_resource type="Texture2D" uid="uid://bp4c3mvdtemcf" path="res://asset/game/tutorial/image.png" id="4_yyy0d"]
+[ext_resource type="Texture2D" uid="uid://bs7kt1sr63xqp" path="res://asset/game/item/Genie bottle.png" id="6_ap38n"]
+[ext_resource type="Texture2D" uid="uid://ct510iddhvb0d" path="res://asset/game/item/candle holder.png" id="7_cmvyy"]
+
+[sub_resource type="Resource" id="Resource_rkbay"]
+script = ExtResource("3_rkbay")
+dialogue = "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
+
+[sub_resource type="Resource" id="Resource_ap38n"]
+script = ExtResource("3_rkbay")
+dialogue = "wwwwwwqwewdasdawdawdaw"
+metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyy0d"]
+texture = ExtResource("4_yyy0d")
+texture_margin_left = 63.0
+texture_margin_top = 63.0
+texture_margin_right = 63.0
+texture_margin_bottom = 63.0
+
+[sub_resource type="Theme" id="Theme_1bj4x"]
+Panel/styles/panel = SubResource("StyleBoxTexture_yyy0d")
+
+[sub_resource type="Theme" id="Theme_wp4xf"]
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7aa0t"]
+atlas = ExtResource("6_ap38n")
+region = Rect2(0, 0, 233, 233)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26if5"]
+atlas = ExtResource("7_cmvyy")
+region = Rect2(0, 0, 233, 233)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grvn0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7aa0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26if5")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="Tutorial" type="Control" unique_id=158333043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7agcb")
+pages = Array[ExtResource("3_rkbay")]([SubResource("Resource_rkbay"), SubResource("Resource_ap38n")])
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1348398521]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 480.0
+offset_right = 1198.0
+offset_bottom = 705.0
+theme = SubResource("Theme_1bj4x")
+
+[node name="Dialogue" type="RichTextLabel" parent="DialogueBox" unique_id=205072863]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 47.0
+offset_right = 1068.0
+offset_bottom = 176.0
+theme = SubResource("Theme_wp4xf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579311431]
+position = Vector2(1143, 439)
+sprite_frames = SubResource("SpriteFrames_grvn0")
+animation = &"talk"
+frame = 1
+frame_progress = 0.9268993

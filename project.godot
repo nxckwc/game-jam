@@ -11,8 +11,11 @@ config_version=5
 [application]
 
 config/name="game jam"
-run/main_scene="uid://qwyemdoet0bw"
+run/main_scene="uid://cum41f2av5oqa"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+boot_splash/image="uid://xtp61j5lcoim"
 config/icon="res://icon.svg"
 
 [autoload]

@@ -39,7 +39,7 @@ var _drag_offset := Vector2.ZERO
 @onready var _headline: Label = $Content/Body/Text/Headline
 @onready var _blurb: Label = $Content/Body/Text/Blurb
 @onready var _cta: Button = $Content/Body/CtaButton
-
+@onready var _image: TextureRect = $Content/Body/Image
 
 func _ready() -> void:
 	z_index = 200  # above the shop cards' hover z_index (10) and tooltips (100)
@@ -86,22 +86,73 @@ func _ready() -> void:
 
 func _apply_format() -> void:
 	var f: Dictionary = FORMATS[format]
-	var width: float = f.w * randf_range(0.92, 1.12)  # a little random size on top
+	var width: float = roundf(f.w * randf_range(0.92, 1.12))
 	var vertical: bool = f.vertical
-	custom_minimum_size.x = width
+	var text_width: float = width - 12.0
+	var body_texture := data.get("body_texture") as Texture2D
+
+	if body_texture != null:
+		_apply_image_format(body_texture, width)
+		return
+
+	custom_minimum_size = Vector2(width, 0)
+
 	_body.vertical = vertical
-	_cta.custom_minimum_size.x = f.cta_w
-	# Give the wrapping text a stable width (panel margins 12 + body gap 10).
-	_text.custom_minimum_size.x = width - 12 - (0.0 if vertical else f.cta_w + 10.0)
+	_cta.hide()
+
+	# Use the full available width since CTA is hidden.
+	_text.custom_minimum_size = Vector2(text_width, 0)
+
+	# Establish the wrapping width without limiting height.
+	_headline.custom_maximum_size = Vector2(text_width, -1)
+	_blurb.custom_maximum_size = Vector2(text_width, -1)
+
+	_headline.custom_minimum_size = Vector2(text_width, 0)
+	_blurb.custom_minimum_size = Vector2(text_width, 0)
+
 	var align := HORIZONTAL_ALIGNMENT_CENTER if vertical else HORIZONTAL_ALIGNMENT_LEFT
+
 	_headline.horizontal_alignment = align
 	_blurb.horizontal_alignment = align
+
 	_headline.add_theme_font_size_override("font_size", f.head)
 	_blurb.add_theme_font_size_override("font_size", f.blurb)
 	_cta.add_theme_font_size_override("font_size", f.cta)
+
 	_blurb.visible = f.show_blurb
 
+func _apply_image_format(
+	texture: Texture2D,
+	width: float
+) -> void:
+	_text.hide()
+	_cta.hide()
 
+	_body.vertical = true
+
+	$Content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var texture_width := maxf(float(texture.get_width()), 1.0)
+	var aspect_ratio := float(texture.get_height()) / texture_width
+
+	var image_width := width - 12.0
+	var image_height := image_width * aspect_ratio
+
+	custom_minimum_size = Vector2(width, 0)
+
+	_image.texture = texture
+	_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	_image.custom_minimum_size = Vector2(
+		image_width,
+		image_height
+	)
+
+	_image.show()
+	
 func _process(delta: float) -> void:
 	close_delay = maxf(close_delay - delta, 0.0)
 	_refresh_close_button()

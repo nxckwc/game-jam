@@ -45,6 +45,8 @@ enum Outcome { BAIT, MONEY_REWARD, ITEM_REWARD, SCAM }
 @export_range(0.0, 1.0, 0.01) var scam_percent: float = 0.0
 @export_subgroup("")
 
+@export_group("Image Ad")
+@export var body_texture: Texture2D
 
 ## AdPopup receives a Dictionary. "outcome" holds this ad's rolled values (amount, item...).
 func to_dict() -> Dictionary:
@@ -55,6 +57,7 @@ func to_dict() -> Dictionary:
 		"cta": cta,
 		"bg": bg,
 		"accent": accent,
+		"body_texture": body_texture,
 		"outcome": roll_outcome(),
 	}
 

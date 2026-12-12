@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://drl5x6nds67j"]
+
+[ext_resource type="Texture2D" uid="uid://c2xoy46imoeip" path="res://asset/endings/badend.png" id="1_2ltkc"]
+
+[node name="Bad" type="Control" unique_id=273984525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=429916823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2ltkc")
