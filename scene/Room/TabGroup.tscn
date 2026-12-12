@@ -141,7 +141,7 @@ metadata/_tab_index = 4
 metadata/_tab_name = "THE GAME"
 
 [node name="TheGame" parent="TheGame" unique_id=214319563 instance=ExtResource("9_fq0v7")]
-layout_mode = 0
+layout_mode = 1
 listing_card_scene = ExtResource("11_ptj2j")
 
 [node name="Hello Style" type="TabBar" parent="." unique_id=470457233]
