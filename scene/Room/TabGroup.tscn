@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
 [ext_resource type="PackedScene" path="res://scene/webpages/PlayerStore.tscn" id="5_player_store"]
 [ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
+[ext_resource type="Script" uid="uid://dfpl2es807mbk" path="res://script/UI/tab_group.gd" id="7_wm2om"]
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
 [ext_resource type="PackedScene" uid="uid://csh1fkorfnprn" path="res://scene/webpages/THE GAME/THE GAME.tscn" id="9_fq0v7"]
 [ext_resource type="PackedScene" uid="uid://bxjmi1drmuhuc" path="res://scene/webpages/Tune House/listing_card_tune_house.tscn" id="10_85vho"]
@@ -95,6 +96,7 @@ tab_3/icon = ExtResource("4_yq0yh")
 tab_4/title = "THE GAME"
 tab_4/icon = ExtResource("5_gdnx3")
 tab_5/icon = ExtResource("6_hke3p")
+script = ExtResource("7_wm2om")
 
 [node name="TabBar3" type="TabBar" parent="." unique_id=536439736]
 layout_mode = 2

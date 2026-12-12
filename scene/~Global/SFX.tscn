@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bpin102ygbhun"]
+
+[ext_resource type="Script" uid="uid://dpteogsrh5hsw" path="res://script/~Global/sfx.gd" id="1_jq8s3"]
+[ext_resource type="AudioStream" uid="uid://c0lc5jsv38xt1" path="res://asset/audio/sfx/ui/UI_Click.wav" id="2_1yhqn"]
+[ext_resource type="AudioStream" uid="uid://barwm3ns40n8v" path="res://asset/audio/sfx/ui/UI_Comfirm.wav" id="3_b6onh"]
+[ext_resource type="AudioStream" uid="uid://dclqmsm3krwqc" path="res://asset/audio/sfx/ui/UI_Error.wav" id="4_5hu3y"]
+[ext_resource type="AudioStream" uid="uid://ckfd2j1uwpx7f" path="res://asset/audio/sfx/ui/UI_Hover.wav" id="5_a1oyg"]
+[ext_resource type="AudioStream" uid="uid://bcn1y314ahy44" path="res://asset/audio/sfx/ui/UI_Notif.wav" id="6_qavf7"]
+[ext_resource type="AudioStream" uid="uid://dbulucdjqjjuh" path="res://asset/audio/sfx/ui/UI_Panel_Next_Back.wav" id="7_vobfg"]
+[ext_resource type="AudioStream" uid="uid://cvck8ddve3tf6" path="res://asset/audio/sfx/ui/UI_Panel_Open_Close.wav" id="8_fs1b4"]
+[ext_resource type="AudioStream" uid="uid://bwa7i4uhusiul" path="res://asset/audio/sfx/ui/UI_Popup.wav" id="9_7je38"]
+[ext_resource type="AudioStream" uid="uid://cb58pv6jvrne1" path="res://asset/audio/sfx/mechanics/Game_Lose.wav" id="10_t4r26"]
+[ext_resource type="AudioStream" uid="uid://8vy4ilpfvv3e" path="res://asset/audio/sfx/mechanics/Game_Win.wav" id="11_6ahlj"]
+[ext_resource type="AudioStream" uid="uid://buc8bwlygiuaw" path="res://asset/audio/sfx/mechanics/Market_List_Item.wav" id="12_rrygg"]
+[ext_resource type="AudioStream" uid="uid://dby33faco48l4" path="res://asset/audio/sfx/mechanics/Market_Offer.wav" id="13_y8e6n"]
+[ext_resource type="AudioStream" uid="uid://bxs78gdigfliv" path="res://asset/audio/sfx/mechanics/Market_Sale.wav" id="14_tlsux"]
+[ext_resource type="AudioStream" uid="uid://dvsm2rmfojmqa" path="res://asset/audio/sfx/mechanics/Money_Earn.wav" id="15_ramx0"]
+[ext_resource type="AudioStream" uid="uid://b0unvbhpi4hs2" path="res://asset/audio/sfx/mechanics/Money_Lose.wav" id="16_husae"]
+[ext_resource type="AudioStream" uid="uid://do4gwuftfu8na" path="res://asset/audio/sfx/mechanics/Multiplier_Up.wav" id="17_f0gj6"]
+[ext_resource type="AudioStream" uid="uid://bvxqg5q8a0jnd" path="res://asset/audio/sfx/mechanics/Shop_Coupon.wav" id="18_ccjkw"]
+[ext_resource type="AudioStream" uid="uid://kml54ayxduh8" path="res://asset/audio/sfx/mechanics/Shop_Deal.wav" id="19_3hjru"]
+[ext_resource type="AudioStream" uid="uid://bt3iwndpgvbqv" path="res://asset/audio/sfx/mechanics/Shop_Purchase.wav" id="20_jquti"]
+[ext_resource type="AudioStream" uid="uid://yv615pdl4you" path="res://asset/audio/sfx/mechanics/Shop_Sold_Out.wav" id="21_lmofy"]
+[ext_resource type="AudioStream" uid="uid://d2awi2gfxgs50" path="res://asset/audio/sfx/mechanics/Time_Warning.wav" id="22_h6n1s"]
+[ext_resource type="AudioStream" uid="uid://2bh66307k5rx" path="res://asset/audio/sfx/mechanics/Timer_Countdown.wav" id="23_428kn"]
+[ext_resource type="AudioStream" uid="uid://m6u7yk6t7i5n" path="res://asset/audio/sfx/mechanics/Timer_Countdown_Auctions.wav" id="24_hl4js"]
+[ext_resource type="AudioStream" uid="uid://d1d0nap782b2c" path="res://asset/audio/sfx/player/Computer_Shutdown.wav" id="25_y5j4y"]
+[ext_resource type="AudioStream" uid="uid://11jl8gttovcj" path="res://asset/audio/sfx/player/Computer_Start.wav" id="26_2i7vl"]
+[ext_resource type="AudioStream" uid="uid://y6iobin0w5mu" path="res://asset/audio/sfx/player/Door_Close.wav" id="27_ewq7f"]
+[ext_resource type="AudioStream" uid="uid://dwtk6pe63tpxr" path="res://asset/audio/sfx/player/Door_Open.wav" id="28_ej818"]
+[ext_resource type="AudioStream" uid="uid://cdhqapcmbe34j" path="res://asset/audio/sfx/player/Item_Give.wav" id="29_43e1q"]
+[ext_resource type="AudioStream" uid="uid://kvw71xp0j60t" path="res://asset/audio/sfx/player/Item_Receive.wav" id="30_qg8q5"]
+[ext_resource type="AudioStream" uid="uid://b16gmx6l2wsw8" path="res://asset/audio/sfx/player/Phone_Hangup.wav" id="31_ikgbh"]
+[ext_resource type="AudioStream" uid="uid://cciunmv6fjtog" path="res://asset/audio/sfx/player/Phone_Pickup.wav" id="32_1q1jo"]
+[ext_resource type="AudioStream" uid="uid://jeltwbed1jkk" path="res://asset/audio/sfx/player/Phone_Ring.wav" id="33_bfrvj"]
+
+[node name="Sfx" type="Node" unique_id=1903789615]
+script = ExtResource("1_jq8s3")
+sounds = Dictionary[StringName, AudioStream]({
+&"computer_shutdown": ExtResource("25_y5j4y"),
+&"computer_start": ExtResource("26_2i7vl"),
+&"door_close": ExtResource("27_ewq7f"),
+&"door_open": ExtResource("28_ej818"),
+&"game_lose": ExtResource("10_t4r26"),
+&"game_win": ExtResource("11_6ahlj"),
+&"item_give": ExtResource("29_43e1q"),
+&"item_receive": ExtResource("30_qg8q5"),
+&"market_list_item": ExtResource("12_rrygg"),
+&"market_offer": ExtResource("13_y8e6n"),
+&"market_sale": ExtResource("14_tlsux"),
+&"money_earn": ExtResource("15_ramx0"),
+&"money_lose": ExtResource("16_husae"),
+&"multiplier_up": ExtResource("17_f0gj6"),
+&"phone_hangup": ExtResource("31_ikgbh"),
+&"phone_pickup": ExtResource("32_1q1jo"),
+&"phone_ring": ExtResource("33_bfrvj"),
+&"shop_coupon": ExtResource("18_ccjkw"),
+&"shop_deal": ExtResource("19_3hjru"),
+&"shop_purchase": ExtResource("20_jquti"),
+&"shop_sold_out": ExtResource("21_lmofy"),
+&"time_warning": ExtResource("22_h6n1s"),
+&"timer_countdown": ExtResource("23_428kn"),
+&"timer_countdown_auctions": ExtResource("24_hl4js"),
+&"ui_click": ExtResource("2_1yhqn"),
+&"ui_confirm": ExtResource("3_b6onh"),
+&"ui_error": ExtResource("4_5hu3y"),
+&"ui_hover": ExtResource("5_a1oyg"),
+&"ui_notif": ExtResource("6_qavf7"),
+&"ui_panel_next_back": ExtResource("7_vobfg"),
+&"ui_panel_open_close": ExtResource("8_fs1b4"),
+&"ui_popup": ExtResource("9_7je38")
+})

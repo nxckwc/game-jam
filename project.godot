@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 GameManagerScene="*res://scene/~Global/MarketManager.tscn"
 PlayerStats="*res://script/~Global/player_stats.gd"
 PlayerInventory="*res://script/~Global/player_inventory.gd"
+SFX="*uid://bpin102ygbhun"
 
 [display]
 

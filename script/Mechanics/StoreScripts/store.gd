@@ -135,20 +135,31 @@ func _on_buy_pressed(panel: PanelContainer) -> void:
 
 	var listing := _listings_by_card.get(card) as Listing
 	if listing == null or listing.quantity < 1:
+		SFX.play(&"shop_sold_out")
 		card.shake()
 		return
 
 	var price := listing.current_price
+
 	if not is_finite(price) or price < 0.0:
 		push_error("Store cannot sell an item with an invalid price.")
+		SFX.play(&"ui_error")
 		card.shake()
 		return
+
 	if not GameManagerScene.try_remove_money(price):
+		SFX.play(&"ui_error")
 		card.shake()
 		return
+
 	if not site_inventory.purchase_item(listing, 1, "Player"):
 		PlayerStats.Money += price
+		SFX.play(&"ui_error")
 		card.shake()
 		return
+
 	if not PlayerInventory.add_purchased_item(listing, price):
 		push_error("Store could not transfer the purchased item to the player inventory.")
+		return
+
+	SFX.play(&"shop_purchase")

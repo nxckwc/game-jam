@@ -102,6 +102,8 @@ func _complete_text() -> void:
 
 
 func _next_page() -> void:
+	SFX.play(&"ui_panel_next_back")
+
 	_current_page += 1
 	_show_page()
 

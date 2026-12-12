@@ -171,6 +171,7 @@ func _refresh_close_button() -> void:
 
 ## Pop-in animation. Call after the ad has been sized and positioned.
 func appear() -> void:
+	SFX.play(&"ui_popup", true)
 	pivot_offset = size / 2.0
 	scale = Vector2(0.4, 0.4)
 	modulate.a = 0.0
@@ -181,13 +182,34 @@ func appear() -> void:
 
 func _on_body_clicked() -> void:
 	var rolled: Dictionary = data.get("outcome", {})
+
 	if _closing or rolled.is_empty():
 		return
-	var result := AdData.apply_outcome(rolled, self, get_parent())
+
+	var result := AdData.apply_outcome(
+		rolled, self, get_parent()
+	)
+
+	match result.get("type"):
+		AdData.Outcome.MONEY_REWARD:
+			SFX.play(&"money_earn")
+
+		AdData.Outcome.ITEM_REWARD:
+			if result.get("quantity", 0) > 0:
+				SFX.play(&"item_receive")
+			else:
+				SFX.play(&"ui_error")
+
+		AdData.Outcome.SCAM:
+			SFX.play(&"money_lose")
+
+		AdData.Outcome.BAIT:
+			SFX.play(&"ui_click")
+
 	outcome_triggered.emit(self, result)
+
 	if rolled.get("close_on_click", false):
 		close(true)
-
 
 func _on_close_pressed() -> void:
 	close()

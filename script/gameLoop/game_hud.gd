@@ -9,7 +9,12 @@ extends PanelContainer
 @onready var mini_quota_amount_label: Label = $ResponsiveArea/Page/MiniQuotaRow/MiniQuotaAmountLabel
 @onready var pay_button: Button = $ResponsiveArea/Page/MiniQuotaRow/PayButton
 @onready var deadline_progress: ProgressBar = $ResponsiveArea/Page/DeadlineProgress
+@export_category("Audio")
+@export var time_warning_seconds: int = 60
+@export var countdown_seconds: int = 10
+@export var mini_quota_countdown_seconds: int = 5
 
+var _last_mini_quota_seconds: int = -1
 var _game_manager: GameManager
 var _last_game_seconds: int = -1
 var _focused: bool = false
@@ -73,18 +78,56 @@ func _on_pay_button_pressed() -> void:
 func _update_clock() -> void:
 	if _game_manager.timer == null:
 		return
-	var game_seconds := int(ceil(maxf(_game_manager.timer.time_left, 0.0)))
+
+	var game_seconds := int(ceil(maxf(
+		_game_manager.timer.time_left, 0.0
+	)))
+
 	if game_seconds == _last_game_seconds:
 		return
+
 	_last_game_seconds = game_seconds
 	game_time_label.text = _format_time(game_seconds)
 
-func _update_mini_quota_deadline() -> void:
-	if _game_manager.has_active_mini_quota and _game_manager.mini_quota_timer != null:
-		var remaining := maxf(_game_manager.mini_quota_timer.time_left, 0.0)
-		deadline_progress.max_value = maxf(_game_manager.current_mini_quota_deadline_seconds, 1.0)
-		deadline_progress.value = clampf(remaining, 0.0, deadline_progress.max_value)
+	if _game_manager.is_game_over:
+		return
 
+	if game_seconds == time_warning_seconds:
+		SFX.play(&"time_warning")
+
+
+func _update_mini_quota_deadline() -> void:
+	if _game_manager.is_game_over:
+		return
+
+	if not _game_manager.has_active_mini_quota:
+		_last_mini_quota_seconds = -1
+		return
+
+	if _game_manager.mini_quota_timer == null:
+		return
+
+	var remaining := maxf(
+		_game_manager.mini_quota_timer.time_left, 0.0
+	)
+
+	deadline_progress.max_value = maxf(
+		_game_manager.current_mini_quota_deadline_seconds, 1.0
+	)
+
+	deadline_progress.value = clampf(
+		remaining, 0.0, deadline_progress.max_value
+	)
+
+	var seconds := ceili(remaining)
+
+	if seconds == _last_mini_quota_seconds:
+		return
+
+	_last_mini_quota_seconds = seconds
+
+	if seconds > 0 and seconds <= mini_quota_countdown_seconds:
+		SFX.play(&"timer_countdown_auctions")
 func _fit_content() -> void:
 	var available_size := responsive_area.size
 	if available_size.x <= 0.0 or available_size.y <= 0.0:
