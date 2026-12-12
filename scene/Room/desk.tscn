@@ -159,6 +159,7 @@ animations = [{
 script = ExtResource("5_8vu8e")
 title = "FREE ROBUX!!"
 headline = ""
+spawn_weight = 102.5
 body_texture = ExtResource("37_8r16e")
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
 
@@ -166,6 +167,7 @@ metadata/_custom_type_script = "uid://cauctoh7qglyw"
 script = ExtResource("5_8vu8e")
 title = "FREE STUFF"
 headline = ""
+spawn_weight = 145.5
 body_texture = ExtResource("39_m5pil")
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
 

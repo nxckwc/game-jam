@@ -5,6 +5,14 @@ signal game_over
 signal game_won
 signal quota_changed
 signal mini_quota_changed
+signal ending_triggered(result: EndingResult)
+
+enum EndingResult {
+	WON,
+	FINAL_QUOTA_FAILED,
+	MINI_QUOTA_FAILED
+}
+
 
 @export var game_duration: float = 60.0 * 12 # 12 minutes in seconds (length of the game)
 @export var mini_quota_settings: MiniQuotaSettings = MiniQuotaSettings.new()
@@ -100,7 +108,9 @@ func _on_mini_quota_timeout() -> void:
 	if has_active_mini_quota:
 		_end_game(
 			"Mini quota not paid. Required $%.2f, had $%.2f."
-			% [current_mini_quota_amount, PlayerStats.Money]
+			% [current_mini_quota_amount, PlayerStats.Money],
+			false,
+			true
 		)
 
 func _on_timer_timeout() -> void:
@@ -112,23 +122,48 @@ func _on_timer_timeout() -> void:
 			% [current_quota_target, PlayerStats.Money]
 		)
 
-func _end_game(reason: String, successful: bool = false) -> void:
+func _end_game(
+	reason: String,
+	successful: bool = false,
+	mini_quota_failed: bool = false
+) -> void:
 	if is_game_over:
 		return
+
 	is_game_over = true
+
 	if timer != null:
 		timer.stop()
+
 	if mini_quota_spawn_timer != null:
 		mini_quota_spawn_timer.stop()
+
 	if mini_quota_timer != null:
 		mini_quota_timer.stop()
+
 	if self != GameManagerScene:
-		GameManagerScene._end_game(reason, successful)
+		GameManagerScene._end_game(
+			reason,
+			successful,
+			mini_quota_failed
+		)
+
+		var result := EndingResult.FINAL_QUOTA_FAILED
+
+		if successful:
+			result = EndingResult.WON
+		elif mini_quota_failed:
+			result = EndingResult.MINI_QUOTA_FAILED
+
+		ending_triggered.emit(result)
 		return
-	emit_signal("game_over")
+
+	game_over.emit()
+
 	if successful:
 		game_won.emit()
 		print("Game Won! " + reason)
 	else:
 		print("Game Over! " + reason)
+
 	

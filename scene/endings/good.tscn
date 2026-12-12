@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cv85ueoeul8d4"]
+
+[ext_resource type="Texture2D" uid="uid://dvvq5ocntbt8i" path="res://asset/endings/goodend.png" id="1_ui8jp"]
+
+[node name="Good" type="Control" unique_id=746894921]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=698581145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ui8jp")

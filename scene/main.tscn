@@ -3,11 +3,15 @@
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="1_itxqv"]
 [ext_resource type="PackedScene" uid="uid://bwxqpmrfuxgng" path="res://scene/Room/desk.tscn" id="2_desk"]
 [ext_resource type="PackedScene" uid="uid://bcifc1iims13m" path="res://scene/tutorial/tutorial.tscn" id="3_wp4xf"]
+[ext_resource type="Script" uid="uid://6k3v7ayplf2l" path="res://script/gameLoop/ending_controller.gd" id="4_brvut"]
+[ext_resource type="PackedScene" uid="uid://cv85ueoeul8d4" path="res://scene/endings/good.tscn" id="5_4j5ol"]
+[ext_resource type="PackedScene" uid="uid://drl5x6nds67j" path="res://scene/endings/Bad.tscn" id="6_p1hux"]
 
 [node name="Main" type="Node2D" unique_id=1141848018]
 
 [node name="GameManager" type="Node" parent="." unique_id=1565540333]
 script = ExtResource("1_itxqv")
+game_duration = 5.0
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
 
@@ -18,5 +22,10 @@ script = ExtResource("1_itxqv")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1660721893]
 
 [node name="Tutorial" parent="CanvasLayer" unique_id=158333043 instance=ExtResource("3_wp4xf")]
+
+[node name="EndingController" type="CanvasLayer" parent="." unique_id=876215084]
+script = ExtResource("4_brvut")
+good_ending = ExtResource("5_4j5ol")
+bad_ending = ExtResource("6_p1hux")
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
