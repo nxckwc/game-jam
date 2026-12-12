@@ -1,14 +1,71 @@
 [gd_scene format=3 uid="uid://cv85ueoeul8d4"]
 
-[ext_resource type="Texture2D" uid="uid://dvvq5ocntbt8i" path="res://asset/endings/goodend.png" id="1_ui8jp"]
+[ext_resource type="Script" uid="uid://c7wtjaig2ywxr" path="res://scene/endings/good.gd" id="1_83bo7"]
+[ext_resource type="Texture2D" uid="uid://c2juucdh2wkh5" path="res://asset/endings/good_nobox.jpg" id="1_jyp04"]
+[ext_resource type="Texture2D" uid="uid://dhf5y111inuq6" path="res://asset/endings/box_close.png" id="2_83bo7"]
+[ext_resource type="Texture2D" uid="uid://dq27i0ip72lyl" path="res://asset/endings/box_open.png" id="3_hatlk"]
+[ext_resource type="Script" uid="uid://dk4i4iqdmy0gc" path="res://asset/endings/winbox.gd" id="4_lamvc"]
+[ext_resource type="Script" uid="uid://cmu1bcvyu278c" path="res://scene/endings/texture_rect_2.gd" id="6_hatlk"]
+[ext_resource type="Texture2D" uid="uid://d10xd8wht4i03" path="res://asset/endings/trophir.png" id="6_rve2u"]
+[ext_resource type="Script" uid="uid://pga81vmbpv4i" path="res://scene/endings/color_rect.gd" id="8_oa8hm"]
+[ext_resource type="Shader" uid="uid://0ux5ginkkibf" path="res://asset/endings/confetti.gdshader" id="8_rve2u"]
 
-[node name="Good" type="Control" unique_id=746894921]
+[sub_resource type="AtlasTexture" id="AtlasTexture_oa8hm"]
+atlas = ExtResource("2_83bo7")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rve2u"]
+atlas = ExtResource("3_hatlk")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grvn0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oa8hm")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rve2u")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oa8hm"]
+shader = ExtResource("8_rve2u")
+shader_parameter/progress = 0.0
+shader_parameter/lifetime = 2.5
+shader_parameter/rect_size = Vector2(1280, 720)
+shader_parameter/origin = Vector2(640, 480)
+shader_parameter/seed = 0.0
+shader_parameter/count = 110
+shader_parameter/speed_min = 400.0
+shader_parameter/speed_max = 1000.0
+shader_parameter/spread_degrees = 55.0
+shader_parameter/gravity = 1100.0
+shader_parameter/drag = 2.2
+shader_parameter/piece_size = 10.0
+
+[node name="Good" type="Control" unique_id=746894921 node_paths=PackedStringArray("box", "prize", "confetti")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_83bo7")
+box = NodePath("AnimatedSprite2D")
+prize = NodePath("TextureRect2")
+confetti = NodePath("ColorRect")
+reveal_delay = 0.11
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=698581145]
 layout_mode = 1
@@ -17,4 +74,40 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_ui8jp")
+texture = ExtResource("1_jyp04")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=959135049]
+position = Vector2(641, 359)
+sprite_frames = SubResource("SpriteFrames_grvn0")
+animation = &"open"
+script = ExtResource("4_lamvc")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=373339670]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.12200001
+anchor_bottom = 0.20500001
+offset_left = 575.0
+offset_top = 225.0
+offset_right = 561.83997
+offset_bottom = 303.4
+texture = ExtResource("6_rve2u")
+expand_mode = 1
+script = ExtResource("6_hatlk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2036449019]
+visible = false
+material = SubResource("ShaderMaterial_oa8hm")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 12.0
+offset_right = 3.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_oa8hm")

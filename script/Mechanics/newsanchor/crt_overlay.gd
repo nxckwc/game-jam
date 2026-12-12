@@ -9,6 +9,7 @@ signal boot_out_finished
 @export_range(0.0, 1.0, 0.01) var min_opacity := 0.16
 @export_range(0.0, 1.0, 0.01) var max_opacity := 0.30
 @export_range(0.0, 1.0, 0.01) var off_opacity := 0.05
+@export var static_texture: Texture2D
 
 var progress := 0.0
 var powering_off := false
@@ -19,6 +20,12 @@ var boot_material := ShaderMaterial.new()
 
 func _ready() -> void:
 	boot_material.shader = boot_shader
+	boot_material.set_shader_parameter(
+		"static_texture", static_texture
+	)
+
+	boot_mask.material = boot_material
+	boot_mask.color = Color.WHITE
 	boot_mask.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(boot_mask)
 	boot_mask.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,7 +48,13 @@ func play_boot() -> void:
 
 func set_idle() -> void:
 	set_process(false)
-	boot_mask.hide()
+
+	progress = 0.0
+	powering_off = false
+
+	boot_material.set_shader_parameter("progress", 0.0)
+	boot_mask.visible = boot_shader != null
+
 	self_modulate.a = off_opacity
 
 

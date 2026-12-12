@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dm8pfc416khqk" path="res://asset/game/news/overlays.jpg" id="4_j5hax"]
 [ext_resource type="Script" uid="uid://sf72eabhnixr" path="res://script/Mechanics/newsanchor/crt_overlay.gd" id="5_4l5yy"]
 [ext_resource type="Shader" uid="uid://dwvt5fmgk5jdp" path="res://asset/material/shader/news/crt_boot.gdshader" id="6_yq0dh"]
+[ext_resource type="Texture2D" uid="uid://btl3v2xg7clky" path="res://asset/game/news/satatic.png" id="8_j8dti"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j5hax"]
 atlas = ExtResource("1_ljqw6")
@@ -78,3 +79,4 @@ expand_mode = 1
 script = ExtResource("5_4l5yy")
 boot_shader = ExtResource("6_yq0dh")
 off_opacity = 0.15
+static_texture = ExtResource("8_j8dti")
